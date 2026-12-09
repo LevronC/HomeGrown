@@ -6,11 +6,17 @@ export const MOUNT_ELGON_COORDS = { lat: 1.42, lon: 34.55 } as const;
 
 const DEG = Math.PI / 180;
 
+/** C2-continuous quintic smootherstep: zero 1st & 2nd derivative at 0 and 1. */
+export function smootherstep(t: number): number {
+  const x = Math.max(0, Math.min(1, t));
+  return x * x * x * (x * (x * 6 - 15) + 10);
+}
+
 /**
- * Standard unit sphere direction on Earth before alignment:
+ * Unit sphere direction on Earth before alignment:
  * +Y = North pole, +Z = lon 0 (Prime Meridian), +X = lon +90E.
  */
-function latLonToEarthUnit(latDeg: number, lonDeg: number): THREE.Vector3 {
+export function latLonToEarthUnit(latDeg: number, lonDeg: number): THREE.Vector3 {
   const phi = latDeg * DEG;
   const lam = lonDeg * DEG;
   const cosPhi = Math.cos(phi);
@@ -22,53 +28,46 @@ function latLonToEarthUnit(latDeg: number, lonDeg: number): THREE.Vector3 {
 }
 
 /**
- * Builds the fixed rotation quaternion that rotates the Earth unit sphere
- * so DeLand sits at the top (+Y) with local North pointing along -Z
- * and local East pointing along +X — matching our stadium frame.
+ * Builds the rotation quaternion that places (lat, lon) at +Y (top of sphere),
+ * with local North pointing along -Z and local East along +X.
  */
-export function getDeLandAlignmentQuaternion(): THREE.Quaternion {
-  const up = latLonToEarthUnit(DELAND_COORDS.lat, DELAND_COORDS.lon); // local +Y
+export function getAlignmentQuaternionForCoords(
+  latDeg: number,
+  lonDeg: number
+): THREE.Quaternion {
+  const up = latLonToEarthUnit(latDeg, lonDeg);
   const northPole = new THREE.Vector3(0, 1, 0);
-  // Tangent North at DeLand: projection of North pole onto tangent plane
   const localNorth = northPole
     .clone()
     .sub(up.clone().multiplyScalar(northPole.dot(up)))
     .normalize();
-  const localSouth = localNorth.clone().negate(); // +Z in stadium frame
-  const localEast = new THREE.Vector3().crossVectors(up, localSouth).normalize(); // +X in stadium frame
+  const localSouth = localNorth.clone().negate();
+  const localEast = new THREE.Vector3().crossVectors(up, localSouth).normalize();
 
-  // Matrix whose columns in Earth space are (+X=East, +Y=Up, +Z=South);
-  // its transpose maps Earth space -> Stadium space!
   const earthBasis = new THREE.Matrix4().makeBasis(localEast, up, localSouth);
-  const earthToStadium = earthBasis.transpose();
-  return new THREE.Quaternion().setFromRotationMatrix(earthToStadium);
+  return new THREE.Quaternion().setFromRotationMatrix(earthBasis.transpose());
 }
 
-const ALIGN_QUAT = getDeLandAlignmentQuaternion();
+export const Q_ELGON_TOP = getAlignmentQuaternionForCoords(
+  MOUNT_ELGON_COORDS.lat,
+  MOUNT_ELGON_COORDS.lon
+);
+
+export const Q_DELAND_TOP = getAlignmentQuaternionForCoords(
+  DELAND_COORDS.lat,
+  DELAND_COORDS.lon
+);
 
 /**
- * Maps (lat, lon) onto the stylised globe positioned at center (0, -R, 0)
- * so DeLand (29.0201 N, -81.3000 W) touches (0, 0, 0).
+ * Samples the great-circle arc from Mount Elgon to DeLand in Earth-centered
+ * coordinates (sphere radius R, centered at origin).
  */
-export function latLonToGlobePoint(
-  latDeg: number,
-  lonDeg: number,
-  altitudeAboveSurfaceM = 0,
+export function buildEarthSpaceArcPoints(
+  segments = 96,
   radius = GLOBE_RADIUS_M
-): THREE.Vector3 {
-  const dir = latLonToEarthUnit(latDeg, lonDeg).applyQuaternion(ALIGN_QUAT);
-  return dir.multiplyScalar(radius + altitudeAboveSurfaceM).add(new THREE.Vector3(0, -radius, 0));
-}
-
-/**
- * Samples the great-circle arc from Mount Elgon to DeLand with a smooth
- * parabolic altitude bulge for the thin visual arc on the globe.
- */
-export function buildOriginArcPoints(segments = 96, radius = GLOBE_RADIUS_M): THREE.Vector3[] {
-  const uStart = latLonToEarthUnit(MOUNT_ELGON_COORDS.lat, MOUNT_ELGON_COORDS.lon).applyQuaternion(ALIGN_QUAT);
-  const uEnd = latLonToEarthUnit(DELAND_COORDS.lat, DELAND_COORDS.lon).applyQuaternion(ALIGN_QUAT);
-  const center = new THREE.Vector3(0, -radius, 0);
-
+): THREE.Vector3[] {
+  const uStart = latLonToEarthUnit(MOUNT_ELGON_COORDS.lat, MOUNT_ELGON_COORDS.lon);
+  const uEnd = latLonToEarthUnit(DELAND_COORDS.lat, DELAND_COORDS.lon);
   const omega = Math.acos(Math.max(-1, Math.min(1, uStart.dot(uEnd))));
   const sinOmega = Math.sin(omega);
 
@@ -83,59 +82,61 @@ export function buildOriginArcPoints(segments = 96, radius = GLOBE_RADIUS_M): TH
       const b = Math.sin(t * omega) / sinOmega;
       dir.copy(uStart).multiplyScalar(a).addScaledVector(uEnd, b).normalize();
     }
-    const arcLift = Math.sin(t * Math.PI) * 34 + 1.5;
-    pts.push(dir.multiplyScalar(radius + arcLift).add(center));
+    const arcLift = Math.sin(t * Math.PI) * 26 + 1.2;
+    pts.push(dir.multiplyScalar(radius + arcLift));
   }
   return pts;
 }
 
 /**
- * Continuous scroll-driven camera pose for Section 0 (Pre-match):
- * t = 0.0 -> high above Mount Elgon on the stylised globe
- * t = 0.5 -> sweeping across the Atlantic following the arc
- * t = 1.0 -> exact match with the `aerial` stadium preset (-78, 86, 98) -> (0, 0, 0)
+ * Computes both the globe's rotation quaternion and the level-horizon camera
+ * pose for Section 0 progress t in [0, 1].
+ *
+ * Rotating the sphere from Q_ELGON_TOP -> Q_DELAND_TOP keeps the camera above
+ * the +Y hemisphere at all times, guaranteeing a strictly level horizon (no roll)
+ * and a single smooth C2 descent into the `aerial` stadium preset.
  */
-export function sampleGlobeToStadiumCamera(
+export function sampleGlobeToStadiumTransition(
   tRaw: number,
   aerialPos: [number, number, number],
-  aerialTarget: [number, number, number],
-  radius = GLOBE_RADIUS_M
-): { position: THREE.Vector3; target: THREE.Vector3 } {
+  aerialTarget: [number, number, number]
+): {
+  globeQuaternion: THREE.Quaternion;
+  globeSinkY: number;
+  globeOpacity: number;
+  stadiumVisible: boolean;
+  cameraPosition: THREE.Vector3;
+  cameraTarget: THREE.Vector3;
+} {
   const t = Math.max(0, Math.min(1, tRaw));
-  const uStart = latLonToEarthUnit(MOUNT_ELGON_COORDS.lat, MOUNT_ELGON_COORDS.lon).applyQuaternion(ALIGN_QUAT);
-  const uEnd = latLonToEarthUnit(DELAND_COORDS.lat, DELAND_COORDS.lon).applyQuaternion(ALIGN_QUAT);
-  const center = new THREE.Vector3(0, -radius, 0);
+  const easeGlobe = smootherstep(Math.min(1, t / 0.88));
+  const easeCamera = smootherstep(t);
 
-  const omega = Math.acos(Math.max(-1, Math.min(1, uStart.dot(uEnd))));
-  const sinOmega = Math.sin(omega);
+  const globeQuaternion = Q_ELGON_TOP.clone().slerp(Q_DELAND_TOP, easeGlobe);
 
-  // Smooth ease for travel along the globe arc, finishing slightly early so final 20% settles into aerial view
-  const arcT = Math.min(1, t / 0.85);
-  const smoothArc = arcT * arcT * (3 - 2 * arcT);
-
-  const dir = new THREE.Vector3();
-  if (sinOmega < 1e-4) {
-    dir.copy(uStart).lerp(uEnd, smoothArc).normalize();
-  } else {
-    const a = Math.sin((1 - smoothArc) * omega) / sinOmega;
-    const b = Math.sin(smoothArc * omega) / sinOmega;
-    dir.copy(uStart).multiplyScalar(a).addScaledVector(uEnd, b).normalize();
-  }
-
-  // Camera altitude peaks over the Atlantic and descends smoothly toward aerial height
-  const alt = 220 * (1 - smoothArc) + Math.sin(smoothArc * Math.PI) * 140 + 115;
-  const globeCamPos = dir.clone().multiplyScalar(radius + alt).add(center);
-  const globeTarget = dir.clone().multiplyScalar(radius * 0.72).add(center);
-
-  // Blend smoothly into the exact aerial stadium preset over t in [0.68, 1.0]
-  const blendRaw = Math.max(0, Math.min(1, (t - 0.68) / 0.32));
-  const blend = blendRaw * blendRaw * (3 - 2 * blendRaw);
-
+  // Camera glides continuously from high above Mount Elgon down to `aerial`
+  const startPos = new THREE.Vector3(0, 290, 165);
+  const startTarget = new THREE.Vector3(0, -18, 0);
   const endPos = new THREE.Vector3(...aerialPos);
   const endTarget = new THREE.Vector3(...aerialTarget);
 
+  const cameraPosition = startPos.lerp(endPos, easeCamera);
+  const cameraTarget = startTarget.lerp(endTarget, easeCamera);
+
+  // Crossfade & sink globe subtly so the flat stadium ground never z-fights or pops
+  const fadeStart = 0.62;
+  const fadeEnd = 0.88;
+  const fadeT = smootherstep((t - fadeStart) / (fadeEnd - fadeStart));
+  const globeOpacity = t <= fadeStart ? 1 : t >= fadeEnd ? 0 : 1 - fadeT;
+  const globeSinkY = t <= fadeStart ? 0 : -1.8 * fadeT;
+  const stadiumVisible = t >= 0.56;
+
   return {
-    position: globeCamPos.lerp(endPos, blend),
-    target: globeTarget.lerp(endTarget, blend),
+    globeQuaternion,
+    globeSinkY,
+    globeOpacity,
+    stadiumVisible,
+    cameraPosition,
+    cameraTarget,
   };
 }

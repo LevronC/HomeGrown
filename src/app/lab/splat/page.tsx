@@ -6,5 +6,5 @@ export default function LabSplatPage() {
     notFound();
   }
 
-  return <SplatClientShell url="/lab/butterfly.spz" />;
+  return <SplatClientShell url="/lab/splat/asset" />;
 }

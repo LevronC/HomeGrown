@@ -4,14 +4,21 @@ import { useMemo } from "react";
 import * as THREE from "three";
 import countries110m from "@/lib/globe/ne-countries-110m.json";
 import {
-  buildOriginArcPoints,
+  buildEarthSpaceArcPoints,
   DELAND_COORDS,
   GLOBE_RADIUS_M,
-  latLonToGlobePoint,
+  latLonToEarthUnit,
   MOUNT_ELGON_COORDS,
 } from "@/lib/globe/geo";
 
-export function GlobeIntro({ opacity }: { opacity: number }) {
+interface GlobeIntroProps {
+  opacity: number;
+  quaternion: THREE.Quaternion;
+  sinkY?: number;
+}
+
+export function GlobeIntro({ opacity, quaternion, sinkY = 0 }: GlobeIntroProps) {
+  // Static Earth-centered geometry: rotated via the parent <group> quaternion
   const countryGeometry = useMemo(() => {
     const positions: number[] = [];
     const rings = countries110m as number[][][];
@@ -19,8 +26,8 @@ export function GlobeIntro({ opacity }: { opacity: number }) {
       for (let i = 0; i < ring.length - 1; i++) {
         const [lon1, lat1] = ring[i];
         const [lon2, lat2] = ring[i + 1];
-        const p1 = latLonToGlobePoint(lat1, lon1, 0.4, GLOBE_RADIUS_M);
-        const p2 = latLonToGlobePoint(lat2, lon2, 0.4, GLOBE_RADIUS_M);
+        const p1 = latLonToEarthUnit(lat1, lon1).multiplyScalar(GLOBE_RADIUS_M + 0.35);
+        const p2 = latLonToEarthUnit(lat2, lon2).multiplyScalar(GLOBE_RADIUS_M + 0.35);
         positions.push(p1.x, p1.y, p1.z, p2.x, p2.y, p2.z);
       }
     }
@@ -30,7 +37,7 @@ export function GlobeIntro({ opacity }: { opacity: number }) {
   }, []);
 
   const arcGeometry = useMemo(() => {
-    const pts = buildOriginArcPoints(96, GLOBE_RADIUS_M);
+    const pts = buildEarthSpaceArcPoints(96, GLOBE_RADIUS_M);
     const positions: number[] = [];
     for (let i = 0; i < pts.length - 1; i++) {
       positions.push(pts[i].x, pts[i].y, pts[i].z, pts[i + 1].x, pts[i + 1].y, pts[i + 1].z);
@@ -41,50 +48,74 @@ export function GlobeIntro({ opacity }: { opacity: number }) {
   }, []);
 
   const elgonPoint = useMemo(
-    () => latLonToGlobePoint(MOUNT_ELGON_COORDS.lat, MOUNT_ELGON_COORDS.lon, 1.2, GLOBE_RADIUS_M),
+    () =>
+      latLonToEarthUnit(MOUNT_ELGON_COORDS.lat, MOUNT_ELGON_COORDS.lon).multiplyScalar(
+        GLOBE_RADIUS_M + 1.0
+      ),
     []
   );
+
   const delandPoint = useMemo(
-    () => latLonToGlobePoint(DELAND_COORDS.lat, DELAND_COORDS.lon, 1.2, GLOBE_RADIUS_M),
+    () =>
+      latLonToEarthUnit(DELAND_COORDS.lat, DELAND_COORDS.lon).multiplyScalar(
+        GLOBE_RADIUS_M + 1.0
+      ),
     []
   );
 
   if (opacity <= 0.01) return null;
 
+  const isFading = opacity < 0.99;
+
   return (
-    <group name="stylised-globe">
-      {/* Matte paper/stone sphere tangent to (0, 0, 0) at DeLand */}
-      <mesh position={[0, -GLOBE_RADIUS_M, 0]}>
-        <sphereGeometry args={[GLOBE_RADIUS_M, 48, 36]} />
+    <group
+      name="stylised-globe"
+      position={[0, -GLOBE_RADIUS_M + sinkY, 0]}
+      quaternion={quaternion}
+    >
+      {/* Matte paper sphere */}
+      <mesh>
+        <sphereGeometry args={[GLOBE_RADIUS_M, 56, 40]} />
         <meshStandardMaterial
           color="#f5f1ec"
           emissive="#f5f1ec"
-          emissiveIntensity={0.45}
+          emissiveIntensity={0.42}
           roughness={0.96}
           metalness={0}
-          transparent
+          transparent={isFading}
           opacity={opacity}
+          depthWrite={!isFading}
         />
       </mesh>
 
-      {/* Natural Earth public-domain country outlines in Stetson green */}
+      {/* Natural Earth public-domain country outlines */}
       <lineSegments geometry={countryGeometry}>
-        <lineBasicMaterial color="#095540" transparent opacity={opacity * 0.72} />
+        <lineBasicMaterial
+          color="#095540"
+          transparent
+          opacity={opacity * 0.68}
+          depthWrite={false}
+        />
       </lineSegments>
 
-      {/* Thin great-circle arc from Mount Elgon to DeLand */}
+      {/* Thin Mount Elgon -> DeLand arc */}
       <lineSegments geometry={arcGeometry}>
-        <lineBasicMaterial color="#3b8729" transparent opacity={opacity} />
+        <lineBasicMaterial
+          color="#3b8729"
+          transparent
+          opacity={opacity * 0.92}
+          depthWrite={false}
+        />
       </lineSegments>
 
       {/* Origin & destination markers */}
       <mesh position={elgonPoint}>
-        <sphereGeometry args={[2.2, 12, 12]} />
-        <meshBasicMaterial color="#095540" transparent opacity={opacity} />
+        <sphereGeometry args={[2.0, 12, 12]} />
+        <meshBasicMaterial color="#095540" transparent={isFading} opacity={opacity} />
       </mesh>
       <mesh position={delandPoint}>
-        <sphereGeometry args={[2.2, 12, 12]} />
-        <meshBasicMaterial color="#3b8729" transparent opacity={opacity} />
+        <sphereGeometry args={[2.0, 12, 12]} />
+        <meshBasicMaterial color="#3b8729" transparent={isFading} opacity={opacity} />
       </mesh>
     </group>
   );

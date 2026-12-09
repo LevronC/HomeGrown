@@ -1,13 +1,15 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { DebugOverlay, type DebugTelemetry } from "@/components/chrome/DebugOverlay";
 import { QuickViewLink } from "@/components/chrome/QuickViewLink";
 import { Scorebug } from "@/components/chrome/Scorebug";
 import { LineupCard } from "@/components/overlays/LineupCard";
-import { BENCH_SUBSTITUTES, STARTING_XI } from "@/lib/pitch/formation";
+import type { ToneMappingMode } from "@/components/stadium/StadiumCanvas";
+import { BENCH_SUBSTITUTES, STARTING_XI, type FormationLine } from "@/lib/pitch/formation";
 import {
   type CameraPresetId,
   MATCH_SECTIONS,
@@ -26,18 +28,46 @@ interface MatchdayShellProps {
   initialPreset?: CameraPresetId | null;
   previewPassingMove?: boolean;
   stillCaptureMode?: boolean;
+  toneMapping?: ToneMappingMode;
+  debugEnabled?: boolean;
+  portraitSrc?: string | null;
 }
+
+function useReducedMotion(): boolean {
+  return useSyncExternalStore(
+    (onStoreChange) => {
+      const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+      mq.addEventListener("change", onStoreChange);
+      return () => mq.removeEventListener("change", onStoreChange);
+    },
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => false
+  );
+}
+
+const LINE_THRESHOLDS: Record<FormationLine, number> = {
+  gk: 0.0,
+  defence: 0.18,
+  midfield: 0.42,
+  attack: 0.68,
+};
 
 export function MatchdayShell({
   initialPreset = null,
   previewPassingMove = false,
   stillCaptureMode = false,
+  toneMapping = "agx",
+  debugEnabled = false,
+  portraitSrc = null,
 }: MatchdayShellProps) {
   const [activeSectionId, setActiveSectionId] = useState<string>(MATCH_SECTIONS[0].id);
   const [phaseProgress, setPhaseProgress] = useState(0);
   const [section0Progress, setSection0Progress] = useState(0);
+  const [teamSheetProgress, setTeamSheetProgress] = useState(0);
   const [sceneReady, setSceneReady] = useState(false);
+  const [telemetry, setTelemetry] = useState<DebugTelemetry | null>(null);
 
+  const reducedMotion = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -53,6 +83,19 @@ export function MatchdayShell({
           end: "bottom top",
           scrub: true,
           onUpdate: (self) => setSection0Progress(self.progress),
+        })
+      );
+    }
+
+    const teamSheetEl = document.getElementById("team-sheet");
+    if (teamSheetEl) {
+      triggers.push(
+        ScrollTrigger.create({
+          trigger: teamSheetEl,
+          start: "top 85%",
+          end: "top 15%",
+          scrub: true,
+          onUpdate: (self) => setTeamSheetProgress(self.progress),
         })
       );
     }
@@ -85,7 +128,7 @@ export function MatchdayShell({
     setActiveSectionId(sec.id);
     const el = document.getElementById(sec.id);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      el.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
     }
   }
 
@@ -101,6 +144,23 @@ export function MatchdayShell({
     return initialPreset === "high-tactical";
   }, [initialPreset, previewPassingMove]);
 
+  const effectiveTeamProgress =
+    reducedMotion || initialPreset ? 1 : Math.max(0.05, teamSheetProgress);
+
+  const scorebugVisible =
+    reducedMotion ||
+    Boolean(initialPreset) ||
+    activeSectionId !== "pre-match" ||
+    section0Progress >= 0.78;
+
+  // Section 0 copy timing: origin visible at start, destination visible as camera arrives
+  const originOpacity = reducedMotion
+    ? 1
+    : Math.max(0.15, Math.min(1, 1 - (section0Progress - 0.35) / 0.28));
+  const arrivalOpacity = reducedMotion
+    ? 1
+    : Math.max(0, Math.min(1, (section0Progress - 0.55) / 0.25));
+
   if (stillCaptureMode && initialPreset) {
     return (
       <div
@@ -111,11 +171,16 @@ export function MatchdayShell({
         <StadiumCanvas
           activeSectionId="team-sheet"
           section0Progress={initialPreset === "globe-elgon" ? 0 : 1}
+          teamSheetProgress={1}
           forcedPreset={initialPreset}
+          toneMapping={toneMapping}
+          debugEnabled={debugEnabled}
+          onTelemetry={setTelemetry}
           onSceneReady={() => setSceneReady(true)}
           showFormation={false}
           showPassingMove={false}
         />
+        {debugEnabled && <DebugOverlay telemetry={telemetry} />}
       </div>
     );
   }
@@ -125,7 +190,11 @@ export function MatchdayShell({
       <StadiumCanvas
         activeSectionId={activeSectionId}
         section0Progress={section0Progress}
+        teamSheetProgress={effectiveTeamProgress}
         forcedPreset={initialPreset}
+        toneMapping={toneMapping}
+        debugEnabled={debugEnabled}
+        onTelemetry={setTelemetry}
         onSceneReady={() => setSceneReady(true)}
         showFormation={showFormation}
         showPassingMove={showPassingMove}
@@ -134,18 +203,23 @@ export function MatchdayShell({
       <Scorebug
         activeSectionId={activeSectionId}
         phaseProgress={phaseProgress}
+        visible={scorebugVisible}
         onSelectSection={handleSelectSection}
       />
       <QuickViewLink />
+      {debugEnabled && <DebugOverlay telemetry={telemetry} />}
 
       <main id="main-content" className="relative z-10">
-        {/* Section 0: Pre-match */}
+        {/* Section 0: Pre-match (Mount Elgon -> Spec Martin continuous move) */}
         <section
           id="pre-match"
           aria-labelledby="pre-match-heading"
-          className="mx-auto flex min-h-[160vh] max-w-7xl flex-col justify-between px-4 pb-24 pt-28 sm:px-6 sm:pt-36"
+          className="mx-auto flex min-h-[195vh] max-w-7xl flex-col justify-between px-4 pb-24 pt-24 sm:px-6 sm:pt-32"
         >
-          <div className="max-w-xl rounded-2xl border border-black/10 bg-white p-6 shadow-[0_24px_80px_rgba(0,0,0,0.12)] sm:p-8">
+          <div
+            style={{ opacity: originOpacity }}
+            className="max-w-xl rounded-2xl border border-black/10 bg-white p-6 shadow-[0_24px_80px_rgba(0,0,0,0.12)] transition-opacity duration-300 sm:p-8"
+          >
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stetson sm:text-sm">
               00 · Pre-match
             </p>
@@ -155,20 +229,24 @@ export function MatchdayShell({
             >
               Kween, Uganda.
             </h1>
-            <p className="mt-3 text-lg leading-snug text-muted sm:text-xl">
-              Mount Elgon to DeLand, Florida. Home ground.
+            <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
+              On the slopes of Mount Elgon. Scroll to follow the line across the
+              Atlantic to the home ground.
             </p>
           </div>
 
-          <div className="max-w-md self-end rounded-2xl border border-black/10 bg-white p-6 shadow-sm sm:p-7">
+          <div
+            style={{ opacity: arrivalOpacity }}
+            className="max-w-md self-end rounded-2xl border border-black/10 bg-white p-6 shadow-[0_24px_80px_rgba(0,0,0,0.12)] transition-opacity duration-300 sm:p-7"
+          >
             <p className="font-broadcast tabular-nums-broadcast text-sm font-semibold uppercase tracking-[0.14em] text-stetson">
               KO 4:40 PM EDT · Oct 24, 2026
             </p>
-            <p className="mt-2 text-xl font-medium text-black sm:text-2xl">
-              Spec Martin Stadium.
+            <p className="mt-2 text-2xl font-medium leading-tight text-black sm:text-3xl">
+              DeLand, Florida. Home ground.
             </p>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              Scroll to follow the arc onto the pitch before kickoff.
+              Kickoff 4:40 p.m. EDT. Spec Martin Stadium.
             </p>
           </div>
         </section>
@@ -179,64 +257,71 @@ export function MatchdayShell({
           aria-labelledby="team-news-heading"
           className="mx-auto flex min-h-screen max-w-7xl items-center px-4 py-20 sm:px-6"
         >
-          <div className="w-full max-w-3xl">
+          <div className="w-full max-w-4xl">
             <h2 id="team-news-heading" className="sr-only">
               Team news
             </h2>
-            <LineupCard />
+            <LineupCard portraitMode="photo" portraitSrc={portraitSrc} />
           </div>
         </section>
 
-        {/* Section 2: Team sheet */}
+        {/* Section 2: Team sheet (4-3-3, back to front) */}
         <section
           id="team-sheet"
           aria-labelledby="team-sheet-heading"
-          className="mx-auto flex min-h-[120vh] max-w-7xl flex-col justify-between px-4 py-20 sm:px-6"
+          className="mx-auto flex min-h-[175vh] max-w-7xl flex-col justify-between px-4 pb-20 pt-28 sm:px-6 sm:pt-32"
         >
-          <div className="max-w-xl rounded-2xl border border-black/10 bg-white p-6 shadow-sm sm:p-8">
+          <div className="max-w-md rounded-2xl border border-black/10 bg-white p-5 shadow-sm sm:p-6">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stetson sm:text-sm">
               02 · Team sheet · 4-3-3
             </p>
             <h2
               id="team-sheet-heading"
-              className="mt-2 text-3xl font-medium leading-tight text-black sm:text-5xl"
+              className="mt-1.5 text-2xl font-medium leading-tight text-black sm:text-4xl"
             >
               Starting XI on the pitch.
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-muted">
-              Skills grouped by role from goalkeeper (testing and security) to
-              front three (interfaces and AI retrieval), with No. 27 in central
-              midfield.
+            <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
+              Built from the back: GK (testing), back four (data and infra),
+              midfield with No. 27 (backend), and front three (interfaces and AI).
             </p>
           </div>
 
-          {/* Semantic DOM team sheet for screen readers, mobile & non-3D legibility */}
           <div className="mt-8 rounded-2xl border border-black/10 bg-white p-6 shadow-sm">
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {STARTING_XI.map((slot) => (
-                <div
-                  key={slot.id}
-                  className="flex items-start gap-3 rounded-xl border border-black/10 bg-surface p-3"
-                >
-                  <span
-                    className={`font-broadcast tabular-nums-broadcast inline-flex h-8 min-w-8 shrink-0 items-center justify-center rounded-lg px-2 text-lg font-bold leading-none ${
+              {STARTING_XI.map((slot) => {
+                const revealed = effectiveTeamProgress >= LINE_THRESHOLDS[slot.line];
+                return (
+                  <div
+                    key={slot.id}
+                    className={`flex items-start gap-3 rounded-xl border p-3 transition-transform duration-300 ${
                       slot.isLevi
-                        ? "bg-hatter text-black"
-                        : slot.line === "gk"
-                        ? "bg-black text-white"
-                        : "bg-stetson text-white"
-                    }`}
+                        ? "border-hatter bg-surface ring-1 ring-hatter"
+                        : revealed
+                        ? "border-stetson/30 bg-surface"
+                        : "border-black/10 bg-surface"
+                    } ${revealed ? "translate-y-0" : "translate-y-1"}`}
                   >
-                    {slot.shirtNumber}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-black">
-                      {slot.id} · {slot.roleTitle}
-                    </p>
-                    <p className="mt-0.5 text-xs text-muted">{slot.skillsLabel}</p>
+                    <span
+                      className={`font-broadcast tabular-nums-broadcast inline-flex h-8 min-w-8 shrink-0 items-center justify-center rounded-lg px-2 text-lg font-bold leading-none ${
+                        slot.isLevi
+                          ? "bg-hatter text-black"
+                          : slot.line === "gk"
+                          ? "bg-black text-white"
+                          : "bg-stetson text-white"
+                      }`}
+                    >
+                      {slot.shirtNumber}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-black">
+                        {slot.id} · {slot.roleTitle}
+                      </p>
+                      <p className="mt-0.5 text-xs text-muted">{slot.skillsLabel}</p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             <div className="mt-4 border-t border-black/10 pt-4 text-sm text-muted">
@@ -246,27 +331,24 @@ export function MatchdayShell({
           </div>
         </section>
 
-        {/* Sections 3..8 placeholders (Phase 4) */}
+        {/* Sections 3..8 plain titled placeholders (Phase 4) */}
         {MATCH_SECTIONS.filter((s) => !s.implementedInSlice).map((section) => (
           <section
             key={section.id}
             id={section.id}
             aria-labelledby={`${section.id}-heading`}
-            className="mx-auto flex min-h-[70vh] max-w-7xl items-center px-4 py-16 sm:px-6"
+            className="mx-auto flex min-h-[55vh] max-w-7xl items-center px-4 py-12 sm:px-6"
           >
             <div className="max-w-xl rounded-2xl border border-black/10 bg-white p-6 shadow-xs sm:p-8">
               <p className="font-broadcast tabular-nums-broadcast text-xs font-semibold uppercase tracking-[0.16em] text-stetson">
-                {section.shortLabel} · Camera: {CAMERA_PRESETS[section.defaultPreset].label}
+                {section.shortLabel} · {CAMERA_PRESETS[section.defaultPreset].label}
               </p>
               <h2
                 id={`${section.id}-heading`}
-                className="mt-2 text-3xl font-medium text-black sm:text-4xl"
+                className="mt-2 text-2xl font-medium text-black sm:text-3xl"
               >
                 {section.label}
               </h2>
-              <p className="mt-2 text-sm text-muted">
-                Foundation shell active. Content and match sequences arrive in Phase 4.
-              </p>
             </div>
           </section>
         ))}

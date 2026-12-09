@@ -7,12 +7,14 @@ import { MATCH_SECTIONS, type MatchSectionDefinition } from "@/lib/sections/regi
 interface ScorebugProps {
   activeSectionId: string;
   phaseProgress: number;
+  visible?: boolean;
   onSelectSection?: (section: MatchSectionDefinition) => void;
 }
 
 export function Scorebug({
   activeSectionId,
   phaseProgress,
+  visible = true,
   onSelectSection,
 }: ScorebugProps) {
   const [open, setOpen] = useState(false);
@@ -52,12 +54,19 @@ export function Scorebug({
   }
 
   return (
-    <div className="fixed left-3 top-3 z-50 sm:left-6 sm:top-5">
+    <div
+      className={`fixed left-3 top-3 z-50 transition-all duration-500 ease-[var(--ease-out-expo)] sm:left-6 sm:top-5 ${
+        visible
+          ? "translate-y-0 opacity-100"
+          : "pointer-events-none -translate-y-2 opacity-0"
+      }`}
+    >
       <button
         ref={buttonRef}
         type="button"
         aria-expanded={open}
         aria-controls={menuId}
+        tabIndex={visible ? 0 : -1}
         onClick={() => setOpen((prev) => !prev)}
         className="inline-flex min-h-11 items-stretch overflow-hidden rounded-full border border-black/15 bg-white text-left shadow-sm transition-shadow duration-200 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stetson"
       >

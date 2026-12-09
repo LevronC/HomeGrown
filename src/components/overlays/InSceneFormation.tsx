@@ -1,49 +1,81 @@
 "use client";
 
 import { Html } from "@react-three/drei";
-import { STARTING_XI } from "@/lib/pitch/formation";
+import { STARTING_XI, type FormationLine } from "@/lib/pitch/formation";
 
 interface InSceneFormationProps {
   visible?: boolean;
   showLabels?: boolean;
+  /** Scroll progress [0, 1] for back-to-front line-by-line reveal. Default: 1 (all visible). */
+  revealProgress?: number;
+  /** Compact pills for narrow mobile viewports (390px) to prevent overlap. */
+  compactLabels?: boolean;
 }
+
+const LINE_THRESHOLDS: Record<FormationLine, number> = {
+  gk: 0.0,
+  defence: 0.18,
+  midfield: 0.42,
+  attack: 0.68,
+};
 
 export function InSceneFormation({
   visible = true,
   showLabels = true,
+  revealProgress = 1,
+  compactLabels = false,
 }: InSceneFormationProps) {
   if (!visible) return null;
 
   return (
     <group name="in-scene-formation" position={[0, 0.08, 0]}>
       {STARTING_XI.map((slot) => {
+        if (revealProgress < LINE_THRESHOLDS[slot.line]) {
+          return null;
+        }
+
         const isGk = slot.line === "gk";
         const isLevi = Boolean(slot.isLevi);
         const fill = isLevi ? "#3b8729" : isGk ? "#1d2733" : "#095540";
-        const radius = isLevi ? 1.55 : 1.2;
+        const radius = isLevi ? 1.7 : 1.15;
 
         return (
           <group key={slot.id} position={[slot.x, 0, slot.z]}>
-            {/* Outer white ring */}
+            {/* Outer white border */}
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]}>
-              <ringGeometry args={[radius, radius + 0.22, 28]} />
+              <ringGeometry args={[radius, radius + 0.24, 32]} />
               <meshBasicMaterial color="#ffffff" />
             </mesh>
+
+            {/* Quiet double-ring emphasis for No. 27 (no glow) */}
+            {isLevi && (
+              <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015, 0]}>
+                <ringGeometry args={[radius + 0.44, radius + 0.62, 32]} />
+                <meshBasicMaterial color="#3b8729" />
+              </mesh>
+            )}
+
             {/* Inner player disc */}
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}>
-              <circleGeometry args={[radius, 28]} />
+              <circleGeometry args={[radius, 32]} />
               <meshBasicMaterial color={fill} />
             </mesh>
 
             {showLabels && (
               <Html
-                position={[0, 0.6, 0]}
+                position={[0, 0.65, 0]}
                 center
-                distanceFactor={68}
+                distanceFactor={compactLabels ? 86 : 70}
                 zIndexRange={[10, 0]}
               >
-                <div className="pointer-events-none select-none whitespace-nowrap rounded-lg border border-black/15 bg-white/95 px-2 py-1 text-center shadow-sm">
-                  <div className="flex items-center justify-center gap-1.5">
+                <div
+                  className={`pointer-events-none select-none whitespace-nowrap rounded-lg border bg-white text-center shadow-sm ${
+                    isLevi
+                      ? "border-hatter px-2 py-1 ring-1 ring-hatter"
+                      : "border-black/15 px-1.5 py-0.5 sm:px-2 sm:py-1"
+                  }`}
+                >
+                  <div className="flex items-center justify-center gap-1">
                     <span
                       className={`font-broadcast tabular-nums-broadcast inline-flex h-4 min-w-4 items-center justify-center rounded px-1 text-[11px] font-bold leading-none ${
                         isLevi
@@ -59,9 +91,11 @@ export function InSceneFormation({
                       {slot.id}
                     </span>
                   </div>
-                  <p className="mt-0.5 text-[10px] font-medium leading-tight text-muted">
-                    {slot.skillsLabel}
-                  </p>
+                  {!compactLabels && (
+                    <p className="mt-0.5 text-[10px] font-medium leading-tight text-muted">
+                      {slot.skillsLabel}
+                    </p>
+                  )}
                 </div>
               </Html>
             )}

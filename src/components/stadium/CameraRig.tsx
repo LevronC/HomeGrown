@@ -3,7 +3,7 @@
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { sampleGlobeToStadiumCamera } from "@/lib/globe/geo";
+import { sampleGlobeToStadiumTransition } from "@/lib/globe/geo";
 import type { CameraPresetId } from "@/lib/sections/registry";
 import { CAMERA_PRESETS } from "@/lib/stadium/presets";
 
@@ -30,14 +30,19 @@ export function CameraRig({
 
   useFrame((state, delta) => {
     const persp = state.camera as THREE.PerspectiveCamera;
+    persp.up.set(0, 1, 0); // Strictly level horizon (zero camera roll)
     let targetFov = 42;
 
     if (forcedPreset) {
       if (forcedPreset === "globe-elgon") {
         const aerial = CAMERA_PRESETS.aerial;
-        const pose = sampleGlobeToStadiumCamera(0, aerial.position, aerial.target);
-        desiredPos.current.copy(pose.position);
-        desiredTarget.current.copy(pose.target);
+        const transition = sampleGlobeToStadiumTransition(
+          0,
+          aerial.position,
+          aerial.target
+        );
+        desiredPos.current.copy(transition.cameraPosition);
+        desiredTarget.current.copy(transition.cameraTarget);
         targetFov = 42;
       } else {
         const preset = CAMERA_PRESETS[forcedPreset];
@@ -58,13 +63,13 @@ export function CameraRig({
 
     if (activeSectionId === "pre-match") {
       const aerial = CAMERA_PRESETS.aerial;
-      const pose = sampleGlobeToStadiumCamera(
+      const transition = sampleGlobeToStadiumTransition(
         section0Progress,
         aerial.position,
         aerial.target
       );
-      desiredPos.current.copy(pose.position);
-      desiredTarget.current.copy(pose.target);
+      desiredPos.current.copy(transition.cameraPosition);
+      desiredTarget.current.copy(transition.cameraTarget);
       targetFov = aerial.fov;
     } else if (activeSectionId === "team-news") {
       const aerial = CAMERA_PRESETS.aerial;
@@ -72,10 +77,10 @@ export function CameraRig({
       desiredTarget.current.set(...aerial.target);
       targetFov = aerial.fov;
     } else if (activeSectionId === "team-sheet") {
-      const main = CAMERA_PRESETS.main;
-      desiredPos.current.set(...main.position);
-      desiredTarget.current.set(...main.target);
-      targetFov = main.fov;
+      const preset = CAMERA_PRESETS["high-tactical"];
+      desiredPos.current.set(...preset.position);
+      desiredTarget.current.set(...preset.target);
+      targetFov = preset.fov;
     } else {
       const fallback = CAMERA_PRESETS.main;
       desiredPos.current.set(...fallback.position);
@@ -87,6 +92,13 @@ export function CameraRig({
       currentPos.current.copy(desiredPos.current);
       currentTarget.current.copy(desiredTarget.current);
       initialized.current = true;
+    } else if (activeSectionId === "pre-match") {
+      // Section 0 camera is driven directly by the smootherstep spline for zero speed bumps
+      const alpha = 1 - Math.exp(-12 * Math.min(delta, 0.05));
+      currentPos.current.lerp(desiredPos.current, alpha);
+      currentTarget.current.lerp(desiredTarget.current, alpha);
+      persp.fov = THREE.MathUtils.lerp(persp.fov, targetFov, alpha);
+      persp.updateProjectionMatrix();
     } else {
       const alpha = 1 - Math.exp(-6 * Math.min(delta, 0.05));
       currentPos.current.lerp(desiredPos.current, alpha);
