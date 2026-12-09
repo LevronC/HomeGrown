@@ -16,8 +16,8 @@ The bar: a design-literate person scrolls it once and remembers it. It should fe
 
 ### 1.2 Scope
 
-- **v1:** sections 0 to 8 in section 4, procedural R3F stadium scene, splat portrait, filmed clips, no sound.
-- **v2 (later, separate phase):** the live "tactical cam" with Photorealistic 3D Tiles, inserted between sections 6 and 7. Optional sound. Nothing in v1 may depend on v2.
+- **v1:** sections 0 to 8 in section 4, procedural R3F stadium scene, stylised globe intro, splat portrait, filmed clips, no sound.
+- **v2 (later, separate phase):** a tactical cam: free, constrained orbit of our own stadium scene with broadcast camera presets as jump points, inserted between sections 6 and 7. No Google services or API key needed. Optional sound. Nothing in v1 may depend on v2.
 - **Later (optional):** one real Earth Studio fly-in over DeLand as a bonus shot. Nothing depends on it.
 
 ## 2. Non-negotiables
@@ -77,7 +77,7 @@ One continuous scroll. A slim broadcast scorebug in the top corner shows match t
 
 | # | Section | Football frame | Content | Primary visual |
 |---|---|---|---|---|
-| 0 | Pre-match | Travel to the ground | Origin: Kween, on Mount Elgon, Uganda, to DeLand. One line each | Aerial establishing camera preset descending onto the stylised stadium (plus optional later Earth Studio fly-in) |
+| 0 | Pre-match | Travel to the ground | Origin: Kween, on Mount Elgon, Uganda, to DeLand. One line each | Stylised matte globe (paper & Stetson-green palette, Natural Earth country outlines) with a thin arc from Mount Elgon to DeLand, followed continuously by the camera down into the first aerial view of the stadium |
 | 1 | Team news | Lineup graphic, player reveal | Name, No. 27, position, Stetson CS, minors | Gaussian-splat portrait of Levi in kit; broadcast lineup card |
 | 2 | Team sheet | Starting XI in a formation | Skills grouped by role on a correct 4-3-3 (6.4). Bench = secondary tools | Main-camera 3D view of the pitch + in-scene 4-3-3 formation |
 | 3 | First half | Three key moments with match minutes | Gripper, Mukwano, Floor-Level Localization. Each: what it is, his part, stack, result. Its architecture drawn as a passing move on the pitch | Live view from main camera, replay from a second camera preset with the passing move in 3D |

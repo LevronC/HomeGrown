@@ -1,0 +1,119 @@
+#!/usr/bin/env node
+/**
+ * Renders a static fallback still for every camera preset from the R3F scene
+ * into public/stills/<preset>.png, plus 1440x900 and 390x844 gate screenshots
+ * into docs/ref/presets/.
+ *
+ * Usage:
+ *   node scripts/render-preset-stills.mjs
+ */
+
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import { createRequire } from "node:module";
+import path from "node:path";
+
+const require = createRequire(import.meta.url);
+const playwrightPath = [
+  "/Users/levicheptoyek/Cheptoyek_Levi_Portfolio/node_modules/playwright",
+  "playwright",
+].find((p) => {
+  try {
+    require.resolve(p);
+    return true;
+  } catch {
+    return false;
+  }
+});
+
+if (!playwrightPath) {
+  console.error("Playwright not found.");
+  process.exit(1);
+}
+
+const { chromium } = require(playwrightPath);
+
+const PRESETS = [
+  "globe-elgon",
+  "aerial",
+  "main",
+  "tight",
+  "high-tactical",
+  "18yd-south",
+  "18yd-north",
+  "behind-goal-south",
+  "behind-goal-north",
+  "reverse",
+  "dusk",
+];
+
+const projDir = process.cwd();
+const stillsDir = path.join(projDir, "public/stills");
+const gateDir = path.join(projDir, "docs/ref/presets");
+fs.mkdirSync(stillsDir, { recursive: true });
+fs.mkdirSync(gateDir, { recursive: true });
+
+const port = 3098;
+if (!fs.existsSync(path.join(projDir, ".next/BUILD_ID"))) {
+  const { execSync } = await import("node:child_process");
+  execSync("npm run build", { cwd: projDir, stdio: "inherit" });
+}
+const srv = spawn("npx", ["next", "start", "-p", String(port)], {
+  cwd: projDir,
+  stdio: ["ignore", "pipe", "pipe"],
+});
+
+async function waitReady(url) {
+  for (let i = 0; i < 60; i++) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) return;
+    } catch {}
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  throw new Error("Dev server timed out");
+}
+
+try {
+  await waitReady(`http://127.0.0.1:${port}/`);
+
+  const browser = await chromium.launch({
+    args: ["--enable-webgl"],
+  });
+
+  const ctxDesktop = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const pageDesktop = await ctxDesktop.newPage();
+
+  const ctxMobile = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const pageMobile = await ctxMobile.newPage();
+
+  for (const preset of PRESETS) {
+    // 1. Clean still for public/stills/<preset>.png (fallback for reduced motion / no-WebGL)
+    const stillUrl = `http://127.0.0.1:${port}/?preset=${preset}&still=1`;
+    await pageDesktop.goto(stillUrl, { waitUntil: "networkidle" });
+    await pageDesktop.waitForSelector('[data-still-ready="true"]', { timeout: 15000 });
+    await pageDesktop.waitForTimeout(400);
+    await pageDesktop.screenshot({ path: path.join(stillsDir, `${preset}.png`) });
+
+    // 2. Desktop 1440 gate screenshot with full shell & overlays
+    const extra =
+      preset === "high-tactical" ? "&passingMove=1" : "";
+    const gateUrl = `http://127.0.0.1:${port}/?preset=${preset}${extra}`;
+    await pageDesktop.goto(gateUrl, { waitUntil: "networkidle" });
+    await pageDesktop.waitForTimeout(550);
+    await pageDesktop.screenshot({ path: path.join(gateDir, `${preset}-1440.png`) });
+
+    // 3. Mobile 390 gate screenshot
+    await pageMobile.goto(gateUrl, { waitUntil: "networkidle" });
+    await pageMobile.waitForTimeout(550);
+    await pageMobile.screenshot({ path: path.join(gateDir, `${preset}-390.png`) });
+
+    console.log(`Rendered preset: ${preset}`);
+  }
+
+  await ctxDesktop.close();
+  await ctxMobile.close();
+  await browser.close();
+} finally {
+  srv.kill("SIGTERM");
+}

@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+  --muted: #454545;
+  --surface: #f5f1ec;
+  --primary: #000000;
+  --stetson-green: #095540;
+  --stetson-green-dark: #063b2c;
+  --hatter-green: #3b8729;
+  --rule: rgba(0, 0, 0, 0.1);
+  --rule-strong: rgba(0, 0, 0, 0.15);
+  --ease-out-expo: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-ui: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-primary: var(--primary);
+  --color-stetson: var(--stetson-green);
+  --color-stetson-dark: var(--stetson-green-dark);
+  --color-hatter: var(--hatter-green);
+  --font-sans: var(--font-hanken), Helvetica, Arial, sans-serif;
+  --font-broadcast: var(--font-barlow), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  min-height: 100%;
+}
+
+.font-broadcast {
+  font-family: var(--font-broadcast);
+}
+
+.tabular-nums-broadcast {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.skip-link:focus {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  width: auto;
+  height: auto;
+  padding: 0.75rem 1rem;
+  background: var(--foreground);
+  color: #ffffff;
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

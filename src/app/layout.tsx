@@ -1,0 +1,65 @@
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import "./globals.css";
+
+const hankenGrotesk = localFont({
+  src: [
+    { path: "./fonts/hanken-grotesk-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/hanken-grotesk-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/hanken-grotesk-latin-600-normal.woff2", weight: "600", style: "normal" },
+  ],
+  variable: "--font-hanken",
+  display: "swap",
+});
+
+const barlowCondensed = localFont({
+  src: [
+    { path: "./fonts/barlow-condensed-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/barlow-condensed-latin-700-normal.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-barlow",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Matchday 27 — Levi Cheptoyek",
+  description:
+    "Matchday portfolio for Levi Cheptoyek at Spec Martin Stadium, DeLand, Florida.",
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: {
+      index: false,
+      follow: false,
+      noimageindex: true,
+    },
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${hankenGrotesk.variable} ${barlowCondensed.variable} h-full`}
+    >
+      <body className="min-h-full bg-background text-foreground antialiased">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+      </body>
+    </html>
+  );
+}

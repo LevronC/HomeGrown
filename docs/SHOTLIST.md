@@ -13,11 +13,20 @@ Coordinates are in **metres from the centre mark `(0, 0, 0)`** (`+X` = East, `-X
 
 ---
 
-## 2. Broadcast Camera Presets (`BRIEF.md` 6.5)
+## 2. Section 0 Continuous Globe-to-Stadium Move
+
+- **Visual:** Stylised matte globe (paper `#FFFFFF` / `#F5F1EC` land, Stetson green `#095540` sea/accents, Natural Earth public-domain country outlines) oriented so DeLand, FL (`29.0201° N, 81.3000° W`) aligns with the stadium's centre-mark origin `(0, 0, 0)`.
+- **Arc:** Thin curve drawn from Mount Elgon, Kween District, Uganda (`1.4200° N, 34.5500° E`) to Spec Martin Stadium, DeLand (`29.0201° N, -81.3000° W`).
+- **Camera move:** One continuous scroll-driven camera curve starting framed above East Africa (`globe-start`), tracking along the great-circle arc across the Atlantic (`globe-mid`), and descending into the `aerial` stadium preset `(-78, 86, 98)` -> `(0, 0, 0)` as the globe cleanly crossfades into the stadium ground plane.
+
+---
+
+## 3. Broadcast Camera Presets (`BRIEF.md` 6.5)
 
 | Preset ID | Broadcast Role | Position `(x, y, z)` m | Look-At Target `(x, y, z)` m | FOV (`deg`) | Section(s) |
 |---|---|---|---|---|---|
-| `aerial` | Aerial / blimp establishing | `(-78, 86, 98)` | `(0, 0, 0)` | `42` | `0` Pre-match (scrolls down toward stadium), `5` Second half, `6` Home end (pulls wide) |
+| `globe-elgon` | Section 0 start (over Mount Elgon on stylised globe) | Continuous spline start over `(1.42° N, 34.55° E)` | Globe tangent toward DeLand | `42` | `0` Pre-match (scroll start) |
+| `aerial` | Aerial / blimp establishing | `(-78, 86, 98)` | `(0, 0, 0)` | `42` | `0` Pre-match (arrival), `5` Second half, `6` Home end (pulls wide) |
 | `main` | Main camera (West halfway press box) | `(-64, 24, 0)` | `(0, 0, 0)` | `46` | `2` Team sheet, `3` First half live opening |
 | `tight` | Tight camera (beside main, ball-carrier view) | `(-46, 16, 6)` | `(4, 0, -6)` | `34` | Available in camera rig; `7` Stoppage time touchline framing |
 | `high-tactical` | High tactical camera (full outfield shape) | `(-82, 46, 0)` | `(0, 0, 0)` | `48` | `3` First half: `12'` Gripper showpiece replay |
@@ -26,7 +35,7 @@ Coordinates are in **metres from the centre mark `(0, 0, 0)`** (`+X` = East, `-X
 | `behind-goal-south` | High behind-goal (South end, looking North) | `(0, 28, 76)` | `(0, 0, -8)` | `50` | `3` First half: `44'` Floor-Level Localization replay |
 | `behind-goal-north` | High behind-goal (North end, looking South) | `(0, 28, -76)` | `(0, 0, 8)` | `50` | Available in camera rig (`BRIEF.md` 6.5) |
 | `reverse` | Reverse angle (East stand — **replays only**) | `(66, 26, 0)` | `(0, 0, 0)` | `46` | `3` First half: `31'` Mukwano replay (never used for live play) |
-| `dusk` | Dusk establishing (Full time) | `(52, 22, 68)` | `(-6, 4, -8)` | `44` | `8` Full time |
+| `dusk` | Dusk establishing (Full time) | `(34, 18, 66)` | `(-4, 4, -10)` | `46` | `8` Full time |
 
 ---
 

@@ -6,15 +6,12 @@ Neutrals, typography, spacing, layout rhythm, rules, radii, and motion come from
 
 ---
 
-## 1. Fonts
+## 1. Fonts (Finalized Choice: B2 + C)
 
-| Token | Value | Weight(s) | Source |
-|---|---|---|---|
-| `--font-sans` | `Helvetica, Arial, sans-serif` | `400` (body), `500` (headings, buttons, nav), `600` (eyebrows, section headings) | MoConsulting `globals.css` (`@theme inline`) and computed `body` |
-| `--font-serif` | `Helvetica, Arial, sans-serif` | `400`, `500` | MoConsulting `globals.css` |
-| `--font-mono` (broadcast clock / telemetry) | `ui-monospace, SFMono-Regular, Menlo, monospace` with `font-variant-numeric: tabular-nums` | `500`, `600` | Recommended for scorebug clock (`00:00`, `45+2`) so digits do not jitter |
-
-> Note for Phase 1: MoConsulting does not import a Google Font via `next/font` — it uses `Helvetica, Arial, sans-serif` directly. Per `BRIEF.md` 3.1 ("Keep its neutrals and its fonts"), keep `Helvetica, Arial, sans-serif` for `--font-sans`. If `next/font` is used only for a tabular monospace broadcast readout (e.g., `JetBrains_Mono`), or omitted in favour of system Helvetica/Arial, confirm before changing body typography.
+| Token | Font | Weight(s) | Subset | Use |
+|---|---|---|---|---|
+| `--font-sans` | **Hanken Grotesk** (`next/font/google`) | `400` (body), `500` (headings, buttons, nav), `600` (eyebrows, section subheads) | `latin` | All UI, headings, lineup copy, and body text |
+| `--font-broadcast` | **Barlow Condensed** (`next/font/google`, `tabular-nums lining-nums`) | `600` (clock, match minutes, stat figures), `700` (kit number `27`) | `latin` | **Broadcast numbers only** (scorebug clock, match minutes, kit `#27`, stat strip figures). Nothing else uses Barlow. |
 
 ---
 

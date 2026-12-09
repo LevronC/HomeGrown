@@ -1,0 +1,133 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import { formatMatchClock } from "@/lib/sections/clock";
+import { MATCH_SECTIONS, type MatchSectionDefinition } from "@/lib/sections/registry";
+
+interface ScorebugProps {
+  activeSectionId: string;
+  phaseProgress: number;
+  onSelectSection?: (section: MatchSectionDefinition) => void;
+}
+
+export function Scorebug({
+  activeSectionId,
+  phaseProgress,
+  onSelectSection,
+}: ScorebugProps) {
+  const [open, setOpen] = useState(false);
+  const menuId = useId();
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  const activeSection =
+    MATCH_SECTIONS.find((s) => s.id === activeSectionId) ?? MATCH_SECTIONS[0];
+
+  const clock = formatMatchClock({
+    phase: activeSection.phase,
+    phaseProgress,
+  });
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  function handleSelect(section: MatchSectionDefinition) {
+    setOpen(false);
+    if (onSelectSection) {
+      onSelectSection(section);
+      return;
+    }
+    const target = document.getElementById(section.id);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  return (
+    <div className="fixed left-3 top-3 z-50 sm:left-6 sm:top-5">
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls={menuId}
+        onClick={() => setOpen((prev) => !prev)}
+        className="inline-flex min-h-11 items-stretch overflow-hidden rounded-full border border-black/15 bg-white text-left shadow-sm transition-shadow duration-200 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stetson"
+      >
+        <span className="flex items-center bg-stetson px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white sm:px-3.5 sm:text-xs">
+          HOME
+        </span>
+        <span className="font-broadcast tabular-nums-broadcast flex items-center bg-black px-3 py-2 text-sm font-semibold tracking-[0.04em] text-white sm:text-base">
+          {clock}
+        </span>
+        <span className="flex items-center gap-2 px-3 py-2 text-xs font-medium text-black sm:px-3.5 sm:text-sm">
+          <span className="max-w-[96px] truncate sm:max-w-none">
+            {activeSection.label}
+          </span>
+          <span className="sr-only">Open matchday section navigation</span>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 12 12"
+            className={`h-3 w-3 shrink-0 transition-transform duration-200 ${
+              open ? "rotate-180" : ""
+            }`}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
+          </svg>
+        </span>
+      </button>
+
+      {open && (
+        <nav
+          id={menuId}
+          aria-label="Matchday sections"
+          className="mt-2 w-64 rounded-2xl border border-black/15 bg-white p-2 shadow-[0_24px_80px_rgba(0,0,0,0.16)]"
+        >
+          <p className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
+            Matchday Programme
+          </p>
+          <ul className="mt-1 space-y-0.5">
+            {MATCH_SECTIONS.map((section) => {
+              const isCurrent = section.id === activeSection.id;
+              return (
+                <li key={section.id}>
+                  <button
+                    type="button"
+                    onClick={() => handleSelect(section)}
+                    aria-current={isCurrent ? "step" : undefined}
+                    className={`flex min-h-10 w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-stetson ${
+                      isCurrent
+                        ? "bg-stetson font-medium text-white"
+                        : "text-black hover:bg-surface"
+                    }`}
+                  >
+                    <span>{section.label}</span>
+                    <span
+                      className={`font-broadcast tabular-nums-broadcast text-xs font-semibold tracking-[0.06em] ${
+                        isCurrent ? "text-white/90" : "text-muted"
+                      }`}
+                    >
+                      {section.shortLabel}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      )}
+    </div>
+  );
+}
