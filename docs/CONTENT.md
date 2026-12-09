@@ -120,9 +120,9 @@ Player stats (broadcast stat strip under the card): <!-- src: ~/Cheptoyek_Levi_P
 - Stack: Python, JavaScript.
 - Results: `68.3%` vs `50.2%` per-step accuracy at high sensor noise (`18` percentage point gain, growing to `43` points on longer floor stays); banded Viterbi runs in `O(F^2 + TF)`; `38` Python `unittest` tests (`README.md`).
 - Links:
-  - Case study / simulator: `https://cheptoyek-levi-portfolio.vercel.app/projects/floor-level-localization/` (note: `content.ts#L459` lists `simulationUrl: '/projects/floor-localization/'`)
+  - Case study: `https://cheptoyek-levi-portfolio.vercel.app/projects/floor-level-localization/`
   - Code: `https://github.com/LevronC/Floor---Level-Localization`
-- Embed: the existing interactive simulator (`simulator/index.html` or portfolio embed), lazy-loaded.
+- Embed: `https://cheptoyek-levi-portfolio.vercel.app/projects/floor-localization/` (bare simulator, lazy-loaded).
 - Passing move (5 nodes, verified against `/refs/Floor---Level-Localization/README.md`, `simulation.py`, `hmm_model.py`):
   `Barometer, GPS and turn readings -> Garage simulator (with GPS dropout) -> Banded HMM log-emission model -> Viterbi dynamic-programming decoder -> MAP floor path estimate`
 - Draft copy: "44'. Floor-Level Localization. Which floor did you park on? Barometer, GPS and turn readings decoded into the most likely floor sequence with a banded Hidden Markov Model. Built with Cornelius Mulyokela; my part was the naive baseline and the simulator."
@@ -140,17 +140,15 @@ Facts:
 
 ### Section 5: Second half (transfers and loan spells)
 
-Parent club: Stetson University. Internships are shown as loan spells; ongoing roles at Stetson are first-team.
-<!-- src: ~/Cheptoyek_Levi_Portfolio/src/content.ts#L234-288 -->
+Parent club: Stetson University (joined Sep 2024). Airtel Uganda (May to Aug 2024) is shown as his first club in Uganda before transferring to Stetson; internships after joining Stetson are shown as loan spells, and ongoing roles at Stetson are first-team.
+<!-- src: ~/Cheptoyek_Levi_Portfolio/src/content.ts#L234-288; Levi Section A framing -->
 
 | Window | Club | Role | Type | One line (from `content.ts`) |
 |---|---|---|---|---|
-| May to Aug 2024 | Airtel Uganda (Remote / Kampala) | Data Engineering Intern | Loan | Automated SQL pipelines tracking 10 KPIs, cutting manual reporting by 10 hours a week; Python Bluetooth/serial tools cutting device setup time by 60% across 50+ devices |
+| May to Aug 2024 | Airtel Uganda (Remote / Kampala) | Data Engineering Intern | First club (Uganda) -> Transfer to Stetson | Automated SQL pipelines tracking 10 KPIs, cutting manual reporting by `[CONFIRM: 10 hrs/week (content.ts) vs 22 hrs/week (resume.pdf)]`; Python Bluetooth/serial tools cutting device setup time by 60% across 50+ devices |
 | May to Aug 2025 | `[CONFIRM: The Salvation Army / AdventHealth Enterprise IT / both]` | `[CONFIRM: IT Intern / Enterprise IT Intern]` | Loan | `content.ts`: The Salvation Army, authentication, access management, website maintenance and donation-tracking system reliability. `resume.pdf`: AdventHealth Enterprise IT Intern, supported nurses and hospital staff, designed RAG framework for troubleshooting guides |
 | Jun to Aug 2026 | AdventHealth (DeLand, FL) | Software Engineering Intern | Loan | RAG assistant inside ServiceNow for 5 to 10 IT staff across a 50+ hospital system, cutting resolution from 30 to 12 minutes; raised test coverage from 10% to 60%; HIPAA-oriented role checks |
 | Sep 2024 to present | Stetson Honors Scholarship Program | Senior Digital Media & IT Manager | First team | Built and run the student portal (Honors Nexus) for 100+ honors students; trained 20+ students in web development and deployment |
-
-- Airtel Uganda marked as first move abroad from Uganda. `[CONFIRM: framing]`
 
 Also played for (client and web work, compact list): <!-- src: ~/Cheptoyek_Levi_Portfolio/src/content.ts#L374-390 -->
 - Honors Nexus: student portal for the Stetson Honors Scholarship Program (`https://www.honorsnexus.com/`)
@@ -195,18 +193,18 @@ Armband (leadership; captain's armband graphic on the left arm): <!-- src: ~/Che
 - Final score graphic: `"FT"` only, no score (`Levi Section E`).
 - Copy: "Full time. Open to Summer 2027 software engineering internships." <!-- src: ~/Cheptoyek_Levi_Portfolio/src/content.ts#L201 -->
 - Links: email (`kweritlevi@gmail.com` with copy button), LinkedIn, GitHub, resume PDF, Quick view.
-- Footer: all Earth Studio and Google attributions; "Built by Levi Cheptoyek."
+- Footer: "Built by Levi Cheptoyek." (add Google/Earth Studio attribution only if the optional bonus fly-in or v2 tactical cam is enabled).
 
 ---
 
 ### Open `[CONFIRM]` items remaining for Levi
 
 1. Summer 2025 internship: The Salvation Army (`content.ts`), AdventHealth Enterprise IT (`resume.pdf`), or both?
-2. Leadership titles: keep `content.ts` titles as listed above, and clarify `AI Council and Stetson Honor Council (President)`?
-3. Algoverse AI Research Program (2026) current status.
-4. Section 0 origin line wording (`Kween, Uganda.` / `DeLand, Florida. Home ground.`).
-5. Section 4 Half-time copy (2 to 4 sentences in your own words on why software and how you work) and whether family athletic heritage is included.
-6. Section 5 Airtel Uganda "first move abroad" framing.
+2. Airtel Uganda hours saved: `10 hours a week` (`content.ts`) vs `22 hrs/week` (`resume.pdf`).
+3. Leadership titles: keep `content.ts` titles as listed above, and clarify `AI Council and Stetson Honor Council (President)`?
+4. Algoverse AI Research Program (2026) current status.
+5. Section 0 origin line wording (`Kween, Uganda.` / `DeLand, Florida. Home ground.`).
+6. Section 4 Half-time copy (2 to 4 sentences in your own words on why software and how you work) and whether family athletic heritage is included.
 7. Section 6 Bonner Program one-liner and Home End tone (`"Work done for people in this town, not for a grade."`).
 8. Section 7 Stoppage time: what you are working on right now.
 9. CivicPulse AI visibility: stays off (`SHOW_CIVIC_PULSE_AI = false` in `content.ts`) unless you want it toggled on.

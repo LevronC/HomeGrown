@@ -1,0 +1,157 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Matchday 27 · Camera previz</title>
+<style>body{margin:0;background:#141b19;color:#f2f0e8;font:15px system-ui}header{padding:18px 28px;display:flex;gap:18px;align-items:center;border-bottom:1px solid #53645c}h1{font-size:20px;margin:0}select,button,input{font:inherit}main{max-width:1280px;margin:20px auto}canvas{width:100%;aspect-ratio:16/9;background:#28332e}footer{display:flex;gap:20px;align-items:center;margin-top:16px}p{color:#bac8bf;line-height:1.5}#status{font-variant-numeric:tabular-nums}label{white-space:nowrap}</style>
+<header><h1>Matchday 27 / framing lab</h1><select id="shot" aria-label="Shot"></select><label>FOV axis <select id="axis"><option>horizontal</option><option>vertical</option></select></label><label>Altitude error <input id="dh" type="number" value="0" min="-10" max="10" style="width:50px"> m</label><label>FOV error <input id="df" type="number" value="0" min="-5" max="5" style="width:40px">°</label></header>
+<main><canvas id="view" width="1280" height="720"></canvas><footer><button id="play">Play</button><input id="frame" aria-label="Timeline frame" type="range" step="any" min="0" value="0" style="flex:1"><span id="status"></span><label id="panoControl" hidden>Pano heading <input id="panoHeading" type="range" min="0" max="360" value="0" aria-label="Pano heading offset"></label></footer><p id="detail"></p><p>Framing study, not an Earth Studio render. Cyan: measured turf. Orange dots: conservative turf-envelope corners. White: fitted Law 1 pitch. Dashed frame: 5% safe margin. Stand/press-box heights are assumptions. Untextured ground has no supplied imagery. Attribution from the original remains on its ground texture and is repeated here for legibility.</p></main>
+<script>
+const $=id=>document.getElementById(id),ctx=$('view').getContext('2d');let data,img,active,playing=false,last,playhead=0;
+const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),mul=(a,s)=>a.map(v=>v*s),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>mul(a,1/Math.hypot(...a));
+let project;
+function at(frame){let ks=active.keyframes,i=ks.findIndex(k=>k.frame>=frame);if(i<=0)return ks[Math.max(0,i)];let a=ks[i-1],b=ks[i],t=(frame-a.frame)/(b.frame-a.frame);return {...a,position:a.position.map((v,i)=>v+(b.position[i]-v)*t),target:a.target.map((v,i)=>v+(b.target[i]-v)*t),fov:a.fov+(b.fov-a.fov)*t,verticalFov:a.verticalFov+(b.verticalFov-a.verticalFov)*t,latitude:a.latitude+(b.latitude-a.latitude)*t,longitude:a.longitude+(b.longitude-a.longitude)*t,altitudeKm:a.altitudeKm+(b.altitudeKm-a.altitudeKm)*t};}
+function line(points,color,width=2,close=false){const p=points.map(project);if(p.some(x=>!x))return;ctx.beginPath();p.forEach((v,i)=>i?ctx.lineTo(...v):ctx.moveTo(...v));if(close)ctx.closePath();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}
+function planePixel(x,y){let m=data.measurement,dx=x-m.pixelCenter[0],dy=y-m.pixelCenter[1],b=m.bearingDeg*Math.PI/180;return [(dx*Math.cos(b)+dy*Math.sin(b))/m.pixelsPerMetre[0],(dx*Math.sin(b)-dy*Math.cos(b))/m.pixelsPerMetre[1],0];}
+function triangle(src,dst){if(dst.some(v=>!v))return;let [s0,s1,s2]=src,[d0,d1,d2]=dst;let x1=s1[0]-s0[0],y1=s1[1]-s0[1],x2=s2[0]-s0[0],y2=s2[1]-s0[1],det=x1*y2-x2*y1;if(!det)return;let ux=d1[0]-d0[0],uy=d1[1]-d0[1],vx=d2[0]-d0[0],vy=d2[1]-d0[1];let a=(ux*y2-vx*y1)/det,b=(uy*y2-vy*y1)/det,c=(vx*x1-ux*x2)/det,d=(vy*x1-uy*x2)/det;ctx.save();ctx.beginPath();dst.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.clip();ctx.setTransform(a,b,c,d,d0[0]-a*s0[0]-c*s0[1],d0[1]-b*s0[0]-d*s0[1]);ctx.drawImage(img,0,0);ctx.restore();}
+function globe(k){
+ const radians=Math.PI/180;
+ const lat0=k.latitude*radians,lon0=k.longitude*radians;
+ const view=(lat,lon)=>{
+  const phi=lat*radians,dl=lon*radians-lon0;
+  const depth=Math.sin(lat0)*Math.sin(phi)+Math.cos(lat0)*Math.cos(phi)*Math.cos(dl);
+  if(depth<0)return null;
+  return [640+266*Math.cos(phi)*Math.sin(dl),360-266*(Math.cos(lat0)*Math.sin(phi)-Math.sin(lat0)*Math.cos(phi)*Math.cos(dl))];
+ };
+ function path(points,color,width){
+  ctx.beginPath();
+  let visible=false;
+  for(const [lat,lon] of points){
+   const point=view(lat,lon);
+   if(!point){visible=false;continue;}
+   if(visible)ctx.lineTo(...point);else ctx.moveTo(...point);
+   visible=true;
+  }
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+ }
+ ctx.fillStyle='#172522';ctx.fillRect(0,0,1280,720);
+ ctx.beginPath();ctx.arc(640,360,266,0,2*Math.PI);ctx.fillStyle='#354e45';ctx.fill();
+ for(let lat=-60;lat<=60;lat+=30)path(Array.from({length:121},(_,i)=>[lat,i*3-180]),'#637d72',1);
+ for(let lon=-180;lon<180;lon+=30)path(Array.from({length:61},(_,i)=>[i*3-90,lon]),'#637d72',1);
+ const route=active.keyframes.filter(k=>k.globalView&&k.frame%15===0);
+ path(route.map(k=>[k.latitude,k.longitude]),'#ffbf51',3);
+ for(const [label,key] of [['Mount Elgon',route[0]],['DeLand',route.at(-1)]]){
+  const point=view(key.latitude,key.longitude);
+  if(!point)continue;
+  ctx.beginPath();ctx.arc(...point,6,0,2*Math.PI);ctx.fillStyle='#ffbf51';ctx.fill();
+  ctx.fillStyle='#fff';ctx.font='17px system-ui';ctx.fillText(label,point[0]+10,point[1]-8);
+ }
+ ctx.strokeStyle='#fff';ctx.lineWidth=1;
+ ctx.beginPath();ctx.arc(640,360,11,0,2*Math.PI);ctx.stroke();
+ ctx.fillStyle='#fff';ctx.font='20px system-ui';
+ ctx.fillText('Great circle route · schematic',80,655);
+ ctx.font='15px system-ui';
+ ctx.fillText(`Camera ${k.latitude.toFixed(4)}°, ${k.longitude.toFixed(4)}° · ${k.altitudeKm.toFixed(1)} km altitude`,80,680);
+}
+
+function landmark(point,label){
+ const m=data.measurement;
+ const e=(point[1]-m.origin[1])*m.metresPerDegree[1];
+ const n=(point[0]-m.origin[0])*m.metresPerDegree[0];
+ const b=m.bearingDeg*Math.PI/180;
+ const pixel=project([e*Math.cos(b)-n*Math.sin(b),e*Math.sin(b)+n*Math.cos(b),0]);
+ if(!pixel)return;
+ const [x,y]=pixel;
+ if(x<64||x>1216||y<36||y>684)return;
+ ctx.fillStyle='#ffbf51';ctx.beginPath();ctx.arc(x,y,5,0,2*Math.PI);ctx.fill();
+ ctx.font='17px system-ui';ctx.textAlign='right';ctx.fillText(label,x-10,y-10);ctx.textAlign='left';
+}
+function render(){if(!data)return;const frame=playing?playhead:+$('frame').value,k=at(frame);ctx.clearRect(0,0,1280,720);ctx.fillStyle='#273831';ctx.fillRect(0,0,1280,720);
+const horizontal=$('axis').value==='horizontal';
+const fov=horizontal?k.fov:k.verticalFov;
+if(active.id==='shot-0-prematch'&&frame<1800){globe(k)}else{
+ let c=[...k.position];c[2]+=+$('dh').value;let f=norm(sub(k.target,k.position));
+ if(active.type==='PANO'){
+  const turn=+$('panoHeading').value*Math.PI/180;
+  f=[f[0]*Math.cos(turn)+f[1]*Math.sin(turn),f[1]*Math.cos(turn)-f[0]*Math.sin(turn),f[2]];
+ }
+ let right=norm(cross(f,[0,0,1]));
+ if(!Number.isFinite(right[0])){
+  const heading=(k.pan-data.measurement.bearingDeg)*Math.PI/180;
+  right=[Math.cos(heading),-Math.sin(heading),0];
+ }
+ const up=cross(right,f),t=Math.tan((fov+(+$('df').value))*Math.PI/360);
+ const tx=horizontal?t:t*16/9,ty=horizontal?t*9/16:t;
+ project=p=>{let q=sub(p,c),z=dot(q,f);if(z<.1)return null;return [640+640*dot(q,right)/z/tx,360-360*dot(q,up)/z/ty]};
+ // Small triangles provide perspective-correct ground texture to subpixel precision at this resolution.
+ for(let y=0;y<2160;y+=90)for(let x=0;x<3840;x+=120){let a=[x,y],b=[Math.min(x+120,3840),y],c=[Math.min(x+120,3840),Math.min(y+90,2160)],d=[x,Math.min(y+90,2160)];for(let s of [[a,b,c],[a,c,d]])triangle(s,s.map(p=>project(planePixel(...p))));}
+ for(let s of [...data.stands].sort((a,b)=>Math.hypot(...sub([...b.footprint[0],0],c))-Math.hypot(...sub([...a.footprint[0],0],c)))){
+ let bottom=s.footprint.map(p=>[...p,0]),top=s.footprint.map(p=>[...p,s.height]);for(let face of [top,...bottom.map((p,i)=>[p,bottom[(i+1)%4],top[(i+1)%4],top[i]])]){let q=face.map(project);if(q.some(v=>!v))continue;ctx.beginPath();q.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fillStyle='#b4b0a0aa';ctx.fill();ctx.strokeStyle='#f2dfae';ctx.stroke();}}
+ line(data.measurement.outlineLocalM.map(p=>[...p,0]),'#52e8e3',3,true);
+ let g=data.pitch.markings,off=data.measurement.pitchOffsetNorthM,pt=p=>[p[0]+data.measurement.pitchOffsetEastM,p[1]+off,.08];
+ for(let v of [...g.touchlines,...g.goalLines,g.halfwayLine])line([pt(v.from),pt(v.to)],'#fff',2);
+ for(let group of [g.goalAreas,g.penaltyAreas])for(let v of Object.values(group))line([[v.xMin,v.yMin],[v.xMax,v.yMin],[v.xMax,v.yMax],[v.xMin,v.yMax]].map(pt),'#fff',2,true);
+ function arc(origin,radius,from,to){
+  return Array.from({length:33},(_,i)=>{
+   const angle=from+(to-from)*i/32;
+   return pt([origin[0]+radius*Math.cos(angle),origin[1]+radius*Math.sin(angle)]);
+  });
+ }
+ line(arc(g.centreCircle.center,g.centreCircle.radiusM,0,2*Math.PI),'#fff',2);
+ for(const [end,part] of Object.entries(g.penaltyArcs)){
+  const peak=end==='own'?Math.PI/2:-Math.PI/2;
+  const half=part.halfSweepDeg*Math.PI/180;
+  line(arc(part.center,part.radiusM,peak-half,peak+half),'#fff',2);
+ }
+ g.cornerArcs.forEach((part,i)=>line(arc(part.corner,part.radiusM,-(i+1)*Math.PI/2,-i*Math.PI/2),'#fff',2));
+ for(const mark of [g.centreMark,...Object.values(g.penaltyMarks)]){
+  const q=project(pt(mark));if(!q)continue;
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(...q,2.5,0,2*Math.PI);ctx.fill();
+ }
+ if(active.id==='shot-6-homeend'){
+  landmark(data.elizabethHall,'Elizabeth Hall');
+  landmark(data.woodland,'Woodland Boulevard');
+ }
+ data.turfEnvelopeCorners.forEach((p,i)=>{let q=project(p);if(!q)return;ctx.fillStyle='#ffbf51';ctx.beginPath();ctx.arc(...q,7,0,7);ctx.fill();ctx.font='17px system-ui';ctx.fillText(['NW','NE','SE','SW'][i],q[0]+10,q[1]-10)});
+}
+ctx.setLineDash([10,8]);ctx.strokeStyle='#ffd15c';ctx.lineWidth=2;ctx.strokeRect(64,36,1152,648);ctx.setLineDash([]);ctx.fillStyle='#101713e0';ctx.fillRect(20,20,420,74);ctx.fillStyle='#fff';ctx.font='22px system-ui';ctx.fillText(active.id,35,50);ctx.font='15px system-ui';ctx.fillText(`Frame ${Math.floor(frame)} · ${fov.toFixed(1)}° FOV · ${$('axis').value}`,35,77);ctx.fillStyle='#fff';ctx.font='16px system-ui';ctx.fillText('Google Earth · Vexcel Imaging US, Inc. | source imagery',800,701);
+$('status').textContent=`${Math.floor(frame)} / ${active.frames-1}`;$('detail').textContent=active.note+` Worst tested graphic margin: ${active.worstMargin===null?'not applicable':(active.worstMargin*100).toFixed(2)+'%'}. Model heights: west/east stand 9 m; press box 18 m. Confirm in Earth Studio.`;
+}
+function select(id){active=data.shots.find(s=>s.id===id);
+ $('panoControl').hidden=active.type!=='PANO';
+ $('panoHeading').value=0;
+ $('play').disabled=active.frames===1;
+ playing=false;
+ $('play').textContent='Play';
+ $('shot').value=id;$('frame').max=Math.max(0,active.frames-1);$('frame').value=0;render();}
+window.setShot=(id,frame=0)=>{select(id);$('frame').value=frame;render()};window.preVizReady=false;
+(async()=>{data=await(await fetch('shots.json')).json();img=new Image();img.src='/footage/raw/TOPDOWN/still.png';await img.decode();for(let s of data.shots){let o=document.createElement('option');o.value=o.textContent=s.id;$('shot').append(o)}select('TEST');window.preVizReady=true})();
+$('shot').onchange=()=>select($('shot').value);
+for(const id of ['axis','dh','df','panoHeading'])$(id).oninput=render;
+$('frame').oninput=()=>{
+ playhead=+$('frame').value;
+ render();
+};
+$('play').onclick=()=>{
+ playing=!playing;
+ if(playing){
+  playhead=+$('frame').value;
+  if(playhead>=active.frames-1)playhead=0;
+ }
+ $('play').textContent=playing?'Pause':'Play';
+ last=performance.now();
+ render();
+};
+function tick(t){
+ if(playing&&active){
+  playhead+=(t-last)*.03;
+  if(active.id==='ORBIT')playhead%=active.frames;
+  else if(playhead>=active.frames-1){
+   playhead=active.frames-1;
+   playing=false;
+   $('play').textContent='Play';
+  }
+  $('frame').value=Math.min(playhead,active.frames-1);
+  render();
+ }
+ last=t;
+ requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>

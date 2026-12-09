@@ -6,30 +6,22 @@
 |---|---|---|---|
 | `next` | `16.5.1` | React 19 (`^19.0.0`), App Router | Framework & static/ISR deploy on Vercel |
 | `react` / `react-dom` | `19.3.1` | — | UI runtime |
-| `@react-three/fiber` | `9.8.2` | `react >=19 <19.4`, `three >=0.156` | Canvas host for Gaussian-splat portrait only |
-| `@react-three/drei` | `10.7.9` | `react ^19`, `@react-three/fiber ^9`, `three >=0.159` | Camera/orbit helpers (and fallback `<Splat>`) |
-| `three` | `0.187.0` | — | Core WebGL context for splat only |
-| `gsap` | `3.15.1` | Includes `gsap/ScrollTrigger` | Scrubbing `MOVING` sequences, splat orbit, replay transitions |
+| `@react-three/fiber` | `9.8.2` | `react >=19 <19.4`, `three >=0.156` | Shared procedural stadium scene & splat portrait host |
+| `@react-three/drei` | `10.7.9` | `react ^19`, `@react-three/fiber ^9`, `three >=0.159` | Camera/text/environment helpers |
+| `three` | `0.187.0` | — | Core WebGL engine |
+| `gsap` | `3.15.1` | Includes `gsap/ScrollTrigger` | Scroll-driven camera preset transitions & replay wipes |
 | `lenis` | `1.3.30` | `lenis/react` (`ReactLenis`) | Smooth scroll, disabled on `prefers-reduced-motion` |
 
-*(Per `BRIEF.md` section 5 as amended: `3d-tiles-renderer` is **not** installed in v1; it is deferred to v2.)*
+*(Per `BRIEF.md` section 5 as amended: no Earth Studio pipeline, no four-point homography, and no `3d-tiles-renderer` in v1.)*
 
 ### Gaussian-Splat Renderer Evaluation & Choice
 
 | Candidate | Latest Version | Last Modified | Formats | Decision |
 |---|---|---|---|---|
-| **`@sparkjsdev/spark`** | `2.4.0` | `2026-10-20` | `.spz`, `.splat`, `.ply` | **Recommended.** Actively maintained Three.js splat renderer (`three >=0.180.0`), native `.spz` compressed format (~10x smaller than `.ply` for mobile transfer budgets), fast GPU/worker sorting, integrates directly into R3F scenes. |
-| `@mkkellogg/gaussian-splats-3d` | `0.4.7` | `2025-01-25` | `.ksplat`, `.splat`, `.ply` | Rejected: stale maintenance (no release since Jan 2025) and no native `.spz`. |
+| **`@sparkjsdev/spark`** | `2.4.0` | `2026-10-20` | `.spz`, `.splat`, `.ply` | **Recommended.** Actively maintained Three.js splat renderer (`three >=0.180.0`), native `.spz` compressed format (~10x smaller than `.ply`), integrates directly into R3F scenes. |
+| `@mkkellogg/gaussian-splats-3d` | `0.4.7` | `2025-01-25` | `.ksplat`, `.splat`, `.ply` | Rejected: stale maintenance and no native `.spz`. |
 | `gsplat` | `1.2.9` | `2025-07-12` | `.splat`, `.ply` | Rejected: standalone WebGL engine, not Three.js/R3F native. |
 | `@react-three/drei` `<Splat>` | `10.7.9` | `2026-12-03` | `.splat` | Backup only if Spark hits a bundler edge case in Next.js 16. |
-
-### Four-Point Homography Choice
-
-| Candidate | Status | Decision |
-|---|---|---|
-| `perspective-transform` | `1.1.3` (2022) | Rejected: unmaintained, CommonJS, untyped. |
-| `homography` | `1.8.1` (2023) | Rejected: heavier dependency for a 4-point planar map. |
-| **Custom `lib/pitch/homography.ts`** | ~45 lines TS | **Recommended.** Exact 8x8 linear system (Gaussian elimination with partial pivoting, `h33 = 1`), zero runtime dependencies, `< 1 KB` gzipped, fully unit-tested with Vitest (corner round-trip `< 1e-6 px`, projective interpolation, collinear-point rejection). |
 
 ---
 
@@ -48,83 +40,80 @@ matchday-27/
 │   ├── PITCH.md
 │   ├── SHOTLIST.md
 │   ├── PLAN.md
-│   ├── ref/                     # MoConsulting screenshots + stadium refs
-│   └── align/                   # Phase 1+ alignment verification images
+│   ├── archive/                 # Archived Earth Studio, homography, and georef docs/scripts
+│   └── ref/                     # MoConsulting reference screenshots & /lab/type screenshots
 ├── scripts/
-│   ├── compute-pitch.mjs        # Phase 0: 4 corners -> Law 1 geometry JSON
-│   └── ingest-footage.mjs       # Phase 1: Earth Studio -> AVIF/WebP/MP4/WebM + manifests
+│   └── render-preset-stills.mjs # Renders static fallback still per camera preset from the 3D scene
 ├── public/
 │   ├── robots.txt               # Disallow: /
-│   ├── footage/                 # Ingested shots + corners.json + manifest.json
+│   ├── stills/                  # Pre-rendered camera preset stills for reduced motion & no-WebGL
 │   └── capture/                 # Compressed .spz splat + alpha video clips
 ├── src/
 │   ├── app/
 │   │   ├── layout.tsx           # noindex/nofollow, tokens, Lenis, Scorebug, QuickView
-│   │   ├── page.tsx             # Continuous matchday scroll driven by section registry
+│   │   ├── page.tsx             # Matchday scroll driven by section registry
 │   │   ├── globals.css          # Tailwind v4 @theme + CSS vars from DESIGN_TOKENS.md
-│   │   ├── lab/splat/page.tsx   # Phase 1 isolated splat test route (excluded from prod nav)
-│   │   └── dev/align/page.tsx   # Dev-only homography corner picker + live SVG Law 1 preview
+│   │   ├── lab/type/page.tsx    # Phase 1 step 1 dev-only typography comparison
+│   │   └── lab/splat/page.tsx   # Phase 1 dev-only splat renderer harness
 │   ├── content/
 │   │   └── matchday.ts          # Typed content module mirroring docs/CONTENT.md
 │   ├── lib/
 │   │   ├── sections/registry.ts # Ordered insertable section registry + clock calculator
 │   │   ├── pitch/
-│   │   │   ├── law1.ts          # Parametric Law 1 model in centre-mark metres
-│   │   │   ├── homography.ts    # 4-point planar homography solver & point projector
+│   │   │   ├── law1.ts          # Parametric 105 x 68 m Law 1 model in centre-mark metres
 │   │   │   └── formation.ts     # 4-3-3 team-perspective coordinates & role mapping
+│   │   ├── stadium/
+│   │   │   └── presets.ts       # Broadcast camera presets (position, target, fov, replayOnly)
 │   │   └── motion/tokens.ts     # Easing curves & ScrollTrigger helpers
 │   └── components/
 │       ├── chrome/              # Scorebug, ScorebugNav, QuickViewLink, AttributionFooter
-│       ├── media/               # ScrubSequencePlayer (MOVING), GraphicStage (GRAPHIC)
-│       ├── pitch/               # PitchSvgOverlay, FormationOverlay, PassingMoveOverlay
-│       ├── splat/               # SplatPortrait (lazy R3F + Spark), LineupCard
+│       ├── stadium/             # StadiumScene, PitchMesh, Stands, Floodlights, CameraRig, StillFallback
+│       ├── overlays/            # InSceneFormation, InScenePassingMove, LineupCard
+│       ├── splat/               # SplatPortrait (lazy R3F + Spark)
 │       └── sections/            # Section renderers 0..8
 └── tests/
     ├── clock.test.ts
     ├── pitch.test.ts
-    ├── homography.test.ts
-    └── formation.test.ts
+    ├── formation.test.ts
+    └── presets.test.ts
 ```
 
 ---
 
 ## 3. Section Registry Design (Insertable for v2)
 
-Instead of hardcoded indices `0..8`, `src/lib/sections/registry.ts` exports an ordered array of section definitions with stable string IDs (`pre-match`, `team-news`, `team-sheet`, `first-half`, `half-time`, `second-half`, `home-end`, `stoppage-time`, `full-time`).
+`src/lib/sections/registry.ts` exports an ordered array of section definitions with stable string IDs (`pre-match`, `team-news`, `team-sheet`, `first-half`, `half-time`, `second-half`, `home-end`, `stoppage-time`, `full-time`).
 
 Each entry specifies:
-- `id`: stable slug used for anchor links, scorebug selection, and analytics-free scroll tracking.
-- `label`: display name shown in the scorebug (`Pre-match`, `Team news`, etc.).
+- `id`: stable slug for anchor links, scorebug navigation, and scroll triggers.
+- `label`: display name shown in the scorebug.
 - `phase`: `'pre_match' | 'first_half' | 'half_time' | 'second_half' | 'stoppage' | 'full_time'`.
+- `presetId`: default camera preset from `SHOTLIST.md`.
 - `clockSpec`:
-  - `pre_match`: displays kickoff time (`4:40 p.m. EDT`).
-  - `first_half`: maps section scroll progress `[0, 1]` to `00:00`..`45:00`, then `45+1` / `45+2` near the end of section 3.
-  - `half_time`: displays `HT`.
+  - `pre_match`: displays `"KO 4:40 PM"` during sections 0 to 2.
+  - `first_half`: maps section scroll progress `[0, 1]` to `0:00`..`45:00`, then `45+1` / `45+2` before half-time.
+  - `half_time`: displays `"HT"`.
   - `second_half`: restarts at `45:00` and maps progress across `second-half` + `home-end` to `90:00`.
-  - `stoppage`: displays `90+n` (fourth official board).
-  - `full_time`: displays `FT`.
+  - `stoppage`: displays `"90+n"`.
+  - `full_time`: displays `"FT"`.
 
-Inserting v2's `tactical-cam` between `home-end` and `stoppage-time` requires adding one entry to the registry array; no section indices or clock formulas break.
+Inserting v2's `tactical-cam` between `home-end` and `stoppage-time` requires adding one entry to the registry array without renumbering any code.
 
 ---
 
-## 4. Footage, Homography & Dev Alignment Data Flow
+## 4. Shared R3F Stadium, Overlays & Fallback Data Flow
 
-### `MOVING` shots (`shot-0-prematch`, `shot-5-secondhalf`, `shot-6-homeend`, `shot-8-fulltime`)
-1. Raw frames in `/footage/raw/<shot-id>/` -> `scripts/ingest-footage.mjs` -> desktop `1920x1080` AVIF/WebP sequence (scrubbed) or short-GOP MP4/VP9 WebM (passive), plus mobile lighter variant and poster still, plus `public/footage/<shot-id>/manifest.json`.
-2. `ScrubSequencePlayer` renders frames onto `<canvas>` synced to GSAP `ScrollTrigger` with priority preloading and `createImageBitmap` off-main-thread decoding where supported; `prefers-reduced-motion` and mobile fallback swap to crossfaded stills or passive video.
-3. Carries DOM text only — never pitch graphics.
-
-### `GRAPHIC` shots (`TEST`, `shot-2-teamsheet`, `shot-3a-gripper`, `shot-3b-mukwano`, `shot-3c-localization`)
-1. Raw `3840x2160` still -> `scripts/ingest-footage.mjs` -> crisp `3840x2160` (desktop high-DPI) and `1920x1080` / mobile WebP/AVIF stills, keeping burned-in Earth Studio attribution intact.
-2. **Dev-only alignment tool (`/dev/align`, disabled/excluded in production builds):**
-   - Loads the ingested `GRAPHIC` still in an interactive viewport.
-   - Lets Levi either **click the 4 playing-surface corners** (`NW`, `NE`, `SE`, `SW`, zoomed loupe for sub-pixel accuracy) OR **import Earth Studio track-point JSON** if exported.
-   - Computes the four-point homography against `surfaceDimensionsM.cornersLocalM` (`docs/PITCH.md`) in real time and overlays the Law 1 SVG pitch lines live so alignment can be checked by eye.
-   - Saves `public/footage/<shot-id>/corners.json` (`{ nw: [u, v], ne: [u, v], se: [u, v], sw: [u, v], referenceWidth: 3840, referenceHeight: 2160 }`).
-3. **`GraphicStage` runtime component:**
-   - Renders the still image and a matching `viewBox="0 0 3840 2160"` `<svg>` overlay inside **one shared wrapper**.
-   - Any slow broadcast push-in or pan transforms that single shared wrapper (`transform: scale(...) translate3d(...)`), guaranteeing zero drift between imagery and SVG telestration.
+1. **One shared R3F `<Canvas>`** sits fixed behind the scroll container (`pointer-events: none` on passive scroll; interactive controls only when explicitly triggered).
+2. **Stadium geometry:**
+   - `105 x 68 m` Law 1 pitch (`law1.ts`) with `12 cm` crisp white markings, `7.32 x 2.44 m` goals with nets, and procedural mowing-stripe turf + apron (`115 x 78 m`).
+   - West main stand with central press box, East stand, clean end walls, and four corner floodlight towers — low draw calls, instanced/merged static geometry, plus a `mobile` detail tier (no shadows / lower geometry density).
+   - One directional sun at the kickoff angle (`elev 24.7°`, `az 238.9°`, WSW) with soft shadows and subtle matte ambient/hemisphere fill (`BRIEF.md` 3.5).
+3. **In-scene overlays:**
+   - **Formation board (`4-3-3`):** 3D markers and crisp HTML/SDF labels directly on the `105 x 68 m` pitch (`own goal` at `+Z`, attacking `-Z`, right-sided players at `+X`), with `27` in `RCM`, `React + Next.js` in `RW`, and `D3.js` on the bench.
+   - **Passing-move component:** ordered nodes pinned to pitch coordinates with animated 3D arcs and crisp labels; guaranteed aligned from every camera preset (`main`, `high-tactical`, `reverse`, `behind-goal`).
+4. **Camera rig & preset still fallback:**
+   - GSAP `ScrollTrigger` interpolates between named presets in `src/lib/stadium/presets.ts`.
+   - `scripts/render-preset-stills.mjs` uses Playwright against the live scene to save one still per camera preset into `public/stills/`. When `prefers-reduced-motion` is active or WebGL is unavailable/disabled, the shell crossfades those pre-rendered stills with zero WebGL overhead.
 
 ---
 
@@ -132,32 +121,7 @@ Inserting v2's `tactical-cam` between `home-end` and `stoppage-time` requires ad
 
 | Risk | Impact | Mitigation |
 |---|---|---|
-| Mobile transfer > `25 MB` | Fails performance budget | Desktop-only scrubbed sequences; mobile uses compressed passive video/stills and a lighter `.spz` splat. Fail the ingest script if budgets are exceeded. |
-| Initial JS > `200 KB` gzipped before 3D | Slow first paint | Dynamic `import()` for `SplatPortrait` (`three` + `@sparkjsdev/spark`), `FloorLocalizationEmbed`, and GSAP plugins only after hero poster is visible. |
-| Spec Martin surface corners occluded by stand roof/shadow in steep angles | Homography error | `SHOTLIST.md` enforces high-tactical / elevated angles keeping all 4 corners in frame + optional Earth Studio `NW/NE/SE/SW` track points. |
-| `--hatter-green` (`#3B8729`) contrast on white (`4.48:1`) | Fails WCAG AA normal text | Use `--stetson-green` (`#095540`, `8.80:1`) for all normal text on white/stone; use `#3B8729` only with `#000000` ink (`4.68:1`) or large graphics/pitch highlights. |
-| Earth Studio approval delay | Blocks Phase 2 real renders | Build Phase 1 against synthetic/test geometry and validate `TEST` still first as soon as access arrives. |
-
----
-
-## 6. Brief vs. Reality / Open Discrepancies Noted in Phase 0
-
-1. **Fonts (`BRIEF.md` 3.1 vs Phase 1 prompt):** MoConsulting uses system `Helvetica, Arial, sans-serif` (no `next/font`). Keep `Helvetica, Arial, sans-serif` for UI/editorial copy; only introduce `next/font` if desired for a tabular monospace match clock (`--font-mono`).
-2. **`--hatter-green` AA contrast (`BRIEF.md` 3.2 vs 5):** `#3B8729` on `#FFFFFF` is `4.48:1` (fails 4.5:1 AA normal text). Documented strict rule in `DESIGN_TOKENS.md`.
-3. **Spec Martin width (`BRIEF.md` 6.1):** Gridiron width (`~48.8 m`) fits IFAB Law 1 general width (`45–90 m`) rather than international width (`64–75 m`).
-4. **Portfolio internal link discrepancy:** `~/Cheptoyek_Levi_Portfolio/src/content.ts#L341` uses `/projects/floor-level-localization/` while `content.ts#L459` uses `/projects/floor-localization/`. Verify the live portfolio URL before Phase 4 embeds it.
-5. **Repo vs. Resume content differences:**
-   - Summer 2025: `content.ts` lists **The Salvation Army (IT Intern)**; `refs/resume.pdf` lists **AdventHealth (Enterprise IT Intern)**. Kept `[CONFIRM]`.
-   - Minors (`Finance, Civic and Social Responsibility`) and `D3.js` appear in `refs/resume.pdf` but not `content.ts`.
-   - Airtel Uganda hours saved: `content.ts` says `10 hours a week`; `resume.pdf` says `22 hrs/week`. Kept `content.ts` per Phase 0 rule.
-   - Gripper tests: `pytest --collect-only -q` collected **409** tests (`198` unit passed, `210` integration, `2` model with 1 overlap), vs `400+` in `content.ts` and `401` in `resume.pdf`.
-
-## Shot-design pass — 9 December 2026 (no Phase 1)
-
-- Source render gathered from Downloads, copied into `footage/raw/TOPDOWN/`. Newest `(2)` is a rejected panoramic baseball view; `(1)` is the selected valid overhead football view. All originals remain untouched.
-- `PITCH.md`, `SHOTLIST.md`, `SHOT_CARDS.md`, `EARTH_STUDIO.md` replace provisional camera assumptions with image measurements, tested local framing and explicit calibration gates. See `docs/ref/stadium/measurements.json` and `docs/previz/validation.json` for reproducible evidence.
-- **OpenStreetMap used for geometry only (ODbL). Nothing from OSM is displayed on the product site.** Source polygon and road data are retained only in the private measurement/authoring materials. Source attribution: © OpenStreetMap contributors, https://www.openstreetmap.org/copyright. The Overpass endpoints did not return the stadium polygon. The public map API supplied way 171896208. No OSM map tiles are displayed. This note is provenance, not a substitute for ODbL obligations if derived geometry is later distributed.
-- Standalone `/lab/previz/` is served only by `scripts/serve-previz.py` on loopback. It is outside all product app/public folders; do not copy the lab or raw footage into deployment. No product framework/app was created or changed.
-- Reproduce: `.venv/bin/python scripts/measure-stadium.py`; `node scripts/compute-pitch.mjs --file docs/ref/stadium/corners.json > docs/ref/stadium/pitch-geometry.json`; `.venv/bin/python scripts/design-shots.py`; `.venv/bin/python scripts/validate-shots.py`; `.venv/bin/python scripts/write-shot-docs.py`; run local server, then `node scripts/capture-previz.cjs`.
-- Local measurement dependencies: NumPy, Pillow, SciPy in repo `.venv`; Playwright in `lab/previz/node_modules`. They are dev-only. Screenshot script uses installed Chrome. Raw binaries, virtual environment and browser temporary data should stay untracked.
-- Remaining approvals/checks: actual altitude datum and G, FOV axis, press-box identity, real occlusion, rounded-turf tracing, and 80 s fly-in / 60 s town-pan pacing tradeoffs. The global preview is a schematic and the town preview uses labelled geographic points beyond the source imagery; those appearances still need Earth Studio checks. No ESPs generated without a valid original schema. Do not treat these limits as permission to start Phase 1.
+| Mobile FPS < 30 or initial JS > 200 KB before 3D | Fails performance budget | Dynamic `import()` for R3F stadium & `@sparkjsdev/spark`; lower-detail mobile tier (reduced shadow map / DPR cap `1.5`); fallback stills when WebGL/GPU is constrained. |
+| Label legibility in perspective 3D views | Hard to read on mobile | Project 3D anchor points cleanly or use crisp high-DPI SDF/DOM labels with `clamp()` sizing and high contrast on dark/green backing pills. |
+| `--hatter-green` (`#3B8729`) contrast on white (`4.48:1`) | Fails WCAG AA normal text | Use `--stetson-green` (`#095540`, `8.80:1`) for all text and links on light backgrounds; keep `--hatter-green` for pitch highlights, graphics, and fills behind `#000000` ink (`4.68:1`). |
+| Unresolved `[CONFIRM]` copy items | Placeholder text in production | Keep explicit `[CONFIRM]` flags in `CONTENT.md` and `matchday.ts` until Levi resolves them prior to Phase 4. |
