@@ -12,6 +12,13 @@ interface InSceneFormationProps {
   compactLabels?: boolean;
 }
 
+const RING_ARGS_STANDARD: [number, number, number] = [1.15, 1.39, 32];
+const CIRCLE_ARGS_STANDARD: [number, number] = [1.15, 32];
+const RING_ARGS_LEVI: [number, number, number] = [1.7, 1.94, 32];
+const HALO_ARGS_LEVI: [number, number, number] = [2.14, 2.32, 32];
+const CIRCLE_ARGS_LEVI: [number, number] = [1.7, 32];
+const FORMATION_GROUP_POS: [number, number, number] = [0, 0.08, 0];
+
 const LINE_THRESHOLDS: Record<FormationLine, number> = {
   gk: 0.0,
   defence: 0.18,
@@ -28,7 +35,7 @@ export function InSceneFormation({
   if (!visible) return null;
 
   return (
-    <group name="in-scene-formation" position={[0, 0.08, 0]}>
+    <group name="in-scene-formation" position={FORMATION_GROUP_POS}>
       {STARTING_XI.map((slot) => {
         if (revealProgress < LINE_THRESHOLDS[slot.line]) {
           return null;
@@ -37,27 +44,26 @@ export function InSceneFormation({
         const isGk = slot.line === "gk";
         const isLevi = Boolean(slot.isLevi);
         const fill = isLevi ? "#3b8729" : isGk ? "#1d2733" : "#095540";
-        const radius = isLevi ? 1.7 : 1.15;
 
         return (
           <group key={slot.id} position={[slot.x, 0, slot.z]}>
             {/* Outer white border */}
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]}>
-              <ringGeometry args={[radius, radius + 0.24, 32]} />
+              <ringGeometry args={isLevi ? RING_ARGS_LEVI : RING_ARGS_STANDARD} />
               <meshBasicMaterial color="#ffffff" />
             </mesh>
 
             {/* Quiet double-ring emphasis for No. 27 (no glow) */}
             {isLevi && (
               <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015, 0]}>
-                <ringGeometry args={[radius + 0.44, radius + 0.62, 32]} />
+                <ringGeometry args={HALO_ARGS_LEVI} />
                 <meshBasicMaterial color="#3b8729" />
               </mesh>
             )}
 
             {/* Inner player disc */}
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}>
-              <circleGeometry args={[radius, 32]} />
+              <circleGeometry args={isLevi ? CIRCLE_ARGS_LEVI : CIRCLE_ARGS_STANDARD} />
               <meshBasicMaterial color={fill} />
             </mesh>
 

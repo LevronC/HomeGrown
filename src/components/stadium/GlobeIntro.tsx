@@ -11,6 +11,9 @@ import {
   MOUNT_ELGON_COORDS,
 } from "@/lib/globe/geo";
 
+const GLOBE_SPHERE_ARGS: [number, number, number] = [GLOBE_RADIUS_M, 56, 40];
+const MARKER_SPHERE_ARGS: [number, number, number] = [2.0, 12, 12];
+
 interface GlobeIntroProps {
   opacity: number;
   quaternion: THREE.Quaternion;
@@ -75,7 +78,7 @@ export function GlobeIntro({ opacity, quaternion, sinkY = 0 }: GlobeIntroProps) 
     >
       {/* Matte paper sphere */}
       <mesh>
-        <sphereGeometry args={[GLOBE_RADIUS_M, 56, 40]} />
+        <sphereGeometry args={GLOBE_SPHERE_ARGS} />
         <meshStandardMaterial
           color="#f5f1ec"
           emissive="#f5f1ec"
@@ -110,11 +113,11 @@ export function GlobeIntro({ opacity, quaternion, sinkY = 0 }: GlobeIntroProps) 
 
       {/* Origin & destination markers */}
       <mesh position={elgonPoint}>
-        <sphereGeometry args={[2.0, 12, 12]} />
+        <sphereGeometry args={MARKER_SPHERE_ARGS} />
         <meshBasicMaterial color="#095540" transparent={isFading} opacity={opacity} />
       </mesh>
       <mesh position={delandPoint}>
-        <sphereGeometry args={[2.0, 12, 12]} />
+        <sphereGeometry args={MARKER_SPHERE_ARGS} />
         <meshBasicMaterial color="#3b8729" transparent={isFading} opacity={opacity} />
       </mesh>
     </group>

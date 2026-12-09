@@ -92,8 +92,8 @@ export function MatchdayShell({
       triggers.push(
         ScrollTrigger.create({
           trigger: teamSheetEl,
-          start: "top 85%",
-          end: "top 15%",
+          start: "top 90%",
+          end: "top 25%",
           scrub: true,
           onUpdate: (self) => setTeamSheetProgress(self.progress),
         })
@@ -269,25 +269,32 @@ export function MatchdayShell({
         <section
           id="team-sheet"
           aria-labelledby="team-sheet-heading"
-          className="mx-auto flex min-h-[175vh] max-w-7xl flex-col justify-between px-4 pb-20 pt-28 sm:px-6 sm:pt-32"
+          className="mx-auto flex max-w-7xl flex-col px-4 pb-20 pt-24 sm:px-6 sm:pt-32"
         >
-          <div className="max-w-md rounded-2xl border border-black/10 bg-white p-5 shadow-sm sm:p-6">
+          <div className="max-w-xs rounded-2xl border border-black/10 bg-white px-4 py-3 shadow-sm sm:max-w-md sm:p-6">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stetson sm:text-sm">
               02 · Team sheet · 4-3-3
             </p>
             <h2
               id="team-sheet-heading"
-              className="mt-1.5 text-2xl font-medium leading-tight text-black sm:text-4xl"
+              className="mt-1 text-xl font-medium leading-tight text-black sm:mt-1.5 sm:text-4xl"
             >
               Starting XI on the pitch.
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
+            <p className="mt-2 hidden text-sm leading-relaxed text-muted sm:block sm:text-base">
               Built from the back: GK (testing), back four (data and infra),
               midfield with No. 27 (backend), and front three (interfaces and AI).
             </p>
           </div>
 
-          <div className="mt-8 rounded-2xl border border-black/10 bg-white p-6 shadow-sm">
+          {/* Open pitch window so the 3D 4-3-3 formation reads first above the cards */}
+          <div className="pointer-events-none h-[64vh] sm:h-[46vh]" aria-hidden="true" />
+
+          <div className="rounded-2xl border border-black/10 bg-white p-5 shadow-sm sm:p-6">
+            <p className="mb-3 text-sm leading-relaxed text-muted sm:hidden">
+              Built from the back: GK (testing), back four (data and infra),
+              midfield with No. 27 (backend), and front three (interfaces and AI).
+            </p>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {STARTING_XI.map((slot) => {
                 const revealed = effectiveTeamProgress >= LINE_THRESHOLDS[slot.line];

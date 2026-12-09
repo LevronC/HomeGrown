@@ -17,6 +17,19 @@ import { StillFallback } from "./StillFallback";
 
 export type ToneMappingMode = "aces" | "agx";
 
+const BG_COLOR_ARGS: [string] = ["#ece8e0"];
+const FOG_ARGS: [string, number, number] = ["#ece8e0", 280, 860];
+const HEMI_ARGS: [string, string, number] = ["#ffffff", "#d8d2c7", 0.62];
+const SHADOW_MAP_SIZE: [number, number] = [1024, 1024];
+const CAMERA_DEFAULTS = {
+  position: [-78, 86, 98] as [number, number, number],
+  fov: 42,
+  near: 0.5,
+  far: 1500,
+};
+const DPR_MOBILE: [number, number] = [1, 1.25];
+const DPR_DESKTOP: [number, number] = [1, 1.5];
+
 interface StadiumCanvasProps {
   activeSectionId: string;
   section0Progress: number;
@@ -163,13 +176,17 @@ export function StadiumCanvas({
   );
 
   return (
-    <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
+    <div
+      className="fixed inset-0 z-0 pointer-events-none bg-[#ece8e0]"
+      aria-hidden="true"
+    >
       <Canvas
         key={toneMapping}
-        shadows={isMobile ? false : "soft"}
-        dpr={isMobile ? [1, 1.25] : [1, 1.5]}
-        camera={{ position: [-78, 86, 98], fov: 42, near: 0.5, far: 1500 }}
+        shadows={!isMobile}
+        dpr={isMobile ? DPR_MOBILE : DPR_DESKTOP}
+        camera={CAMERA_DEFAULTS}
         gl={{
+          alpha: false,
           antialias: true,
           powerPreference: "high-performance",
           preserveDrawingBuffer: true,
@@ -181,8 +198,8 @@ export function StadiumCanvas({
         }}
         onCreated={() => onSceneReady?.()}
       >
-        <color attach="background" args={["#ece8e0"]} />
-        <fog attach="fog" args={["#ece8e0", 280, 860]} />
+        <color attach="background" args={BG_COLOR_ARGS} />
+        <fog attach="fog" args={FOG_ARGS} />
 
         <RendererTuning
           debugEnabled={debugEnabled}
@@ -191,13 +208,13 @@ export function StadiumCanvas({
         />
 
         {/* Calm editorial matte daylight + kickoff WSW sun */}
-        <hemisphereLight args={["#ffffff", "#d8d2c7", 0.62]} />
+        <hemisphereLight args={HEMI_ARGS} />
         <directionalLight
           position={KICKOFF_SUN_POSITION}
           intensity={1.32}
           color="#fff5e4"
           castShadow={!isMobile}
-          shadow-mapSize={[1024, 1024]}
+          shadow-mapSize={SHADOW_MAP_SIZE}
           shadow-radius={3}
           shadow-camera-near={10}
           shadow-camera-far={300}
@@ -212,6 +229,7 @@ export function StadiumCanvas({
           activeSectionId={activeSectionId}
           section0Progress={section0Progress}
           forcedPreset={forcedPreset}
+          isMobile={isMobile}
         />
 
         <GlobeIntro

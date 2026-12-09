@@ -11,12 +11,14 @@ interface CameraRigProps {
   activeSectionId: string;
   section0Progress: number;
   forcedPreset?: CameraPresetId | null;
+  isMobile?: boolean;
 }
 
 export function CameraRig({
   activeSectionId,
   section0Progress,
   forcedPreset,
+  isMobile = false,
 }: CameraRigProps) {
   const currentPos = useRef(new THREE.Vector3());
   const currentTarget = useRef(new THREE.Vector3());
@@ -77,10 +79,17 @@ export function CameraRig({
       desiredTarget.current.set(...aerial.target);
       targetFov = aerial.fov;
     } else if (activeSectionId === "team-sheet") {
-      const preset = CAMERA_PRESETS["high-tactical"];
-      desiredPos.current.set(...preset.position);
-      desiredTarget.current.set(...preset.target);
-      targetFov = preset.fov;
+      if (isMobile) {
+        // Portrait frame behind own goal (south) so all 4 lines fit bottom-to-top
+        desiredPos.current.set(0, 48, 86);
+        desiredTarget.current.set(0, 0, -2);
+        targetFov = 52;
+      } else {
+        const preset = CAMERA_PRESETS["high-tactical"];
+        desiredPos.current.set(...preset.position);
+        desiredTarget.current.set(...preset.target);
+        targetFov = preset.fov;
+      }
     } else {
       const fallback = CAMERA_PRESETS.main;
       desiredPos.current.set(...fallback.position);

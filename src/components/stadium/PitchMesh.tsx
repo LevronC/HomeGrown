@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import * as THREE from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { buildLaw1Markings, PITCH_DIMENSIONS } from "@/lib/pitch/law1";
 
 function createMowingStripeTexture(): THREE.DataTexture {
@@ -10,7 +11,6 @@ function createMowingStripeTexture(): THREE.DataTexture {
   const height = 4;
   const data = new Uint8Array(width * height * 4);
 
-  // Subtle, matte editorial mowing bands (no high-contrast video-game stripes)
   const darkTurf = [48, 92, 52];
   const lightTurf = [53, 100, 57];
 
@@ -36,149 +36,208 @@ function createMowingStripeTexture(): THREE.DataTexture {
   return tex;
 }
 
+function transformGeo(
+  geo: THREE.BufferGeometry,
+  pos: [number, number, number],
+  euler: [number, number, number] = [0, 0, 0]
+): THREE.BufferGeometry {
+  const g = geo.index ? geo.toNonIndexed() : geo;
+  if (g.hasAttribute("uv")) g.deleteAttribute("uv");
+  const mat = new THREE.Matrix4().compose(
+    new THREE.Vector3(...pos),
+    new THREE.Quaternion().setFromEuler(new THREE.Euler(...euler)),
+    new THREE.Vector3(1, 1, 1)
+  );
+  g.applyMatrix4(mat);
+  return g;
+}
+
+function mergeBatch(geos: THREE.BufferGeometry[]): THREE.BufferGeometry {
+  const merged = mergeGeometries(geos, false);
+  for (const g of geos) g.dispose();
+  return merged;
+}
+
 export function PitchMesh({ lowDetail = false }: { lowDetail?: boolean }) {
-  const markings = useMemo(() => buildLaw1Markings(), []);
   const stripeTexture = useMemo(() => createMowingStripeTexture(), []);
 
-  const lineW = PITCH_DIMENSIONS.lineWidthM;
+  const { markingsGeo, postsGeo, stanchionsGeo, netsGeo } = useMemo(() => {
+    const markings = buildLaw1Markings();
+    const lineW = PITCH_DIMENSIONS.lineWidthM;
+
+    const lineParts: THREE.BufferGeometry[] = [];
+    for (const seg of markings.segments) {
+      const dx = seg.x2 - seg.x1;
+      const dz = seg.z2 - seg.z1;
+      const len = Math.hypot(dx, dz) + lineW;
+      const angle = Math.atan2(dx, dz);
+      const cx = (seg.x1 + seg.x2) / 2;
+      const cz = (seg.z1 + seg.z2) / 2;
+      lineParts.push(
+        transformGeo(new THREE.PlaneGeometry(lineW, len), [cx, 0.015, cz], [
+          -Math.PI / 2,
+          0,
+          angle,
+        ])
+      );
+    }
+
+    for (const c of markings.circles) {
+      lineParts.push(
+        transformGeo(
+          new THREE.RingGeometry(
+            c.radius - lineW / 2,
+            c.radius + lineW / 2,
+            lowDetail ? 48 : 72
+          ),
+          [c.cx, 0.015, c.cz],
+          [-Math.PI / 2, 0, 0]
+        )
+      );
+    }
+
+    for (const s of markings.spots) {
+      lineParts.push(
+        transformGeo(new THREE.CircleGeometry(s.radius, 16), [s.cx, 0.016, s.cz], [
+          -Math.PI / 2,
+          0,
+          0,
+        ])
+      );
+    }
+
+    for (const arc of markings.arcs) {
+      const sweep = arc.endAngle - arc.startAngle;
+      lineParts.push(
+        transformGeo(
+          new THREE.RingGeometry(
+            arc.radius - lineW / 2,
+            arc.radius + lineW / 2,
+            lowDetail ? 20 : 32,
+            1,
+            -arc.endAngle,
+            sweep
+          ),
+          [arc.cx, 0.015, arc.cz],
+          [-Math.PI / 2, 0, 0]
+        )
+      );
+    }
+
+    const postParts: THREE.BufferGeometry[] = [];
+    const stanchionParts: THREE.BufferGeometry[] = [];
+    const netParts: THREE.BufferGeometry[] = [];
+    const postRadius = 0.06;
+    const barLen = PITCH_DIMENSIONS.goalWidthM + postRadius * 2;
+
+    for (const goal of markings.goals) {
+      const depth = Math.abs(goal.zBack - goal.zLine);
+      const midBackZ = (goal.zLine + goal.zBack) / 2;
+      const sign = goal.end === "north" ? -1 : 1;
+
+      postParts.push(
+        transformGeo(
+          new THREE.CylinderGeometry(postRadius, postRadius, goal.heightM, 10),
+          [goal.leftPostX, goal.heightM / 2, goal.zLine]
+        ),
+        transformGeo(
+          new THREE.CylinderGeometry(postRadius, postRadius, goal.heightM, 10),
+          [goal.rightPostX, goal.heightM / 2, goal.zLine]
+        ),
+        transformGeo(
+          new THREE.CylinderGeometry(postRadius, postRadius, barLen, 10),
+          [0, goal.heightM, goal.zLine],
+          [0, 0, Math.PI / 2]
+        )
+      );
+
+      stanchionParts.push(
+        transformGeo(
+          new THREE.CylinderGeometry(0.04, 0.04, goal.heightM, 8),
+          [goal.leftPostX, goal.heightM / 2, goal.zBack]
+        ),
+        transformGeo(
+          new THREE.CylinderGeometry(0.04, 0.04, goal.heightM, 8),
+          [goal.rightPostX, goal.heightM / 2, goal.zBack]
+        )
+      );
+
+      netParts.push(
+        transformGeo(
+          new THREE.PlaneGeometry(PITCH_DIMENSIONS.goalWidthM, depth),
+          [0, goal.heightM, midBackZ],
+          [-Math.PI / 2, 0, 0]
+        ),
+        transformGeo(
+          new THREE.PlaneGeometry(PITCH_DIMENSIONS.goalWidthM, goal.heightM),
+          [0, goal.heightM / 2, goal.zBack],
+          [0, sign > 0 ? Math.PI : 0, 0]
+        ),
+        transformGeo(
+          new THREE.PlaneGeometry(depth, goal.heightM),
+          [goal.leftPostX, goal.heightM / 2, midBackZ],
+          [0, Math.PI / 2, 0]
+        ),
+        transformGeo(
+          new THREE.PlaneGeometry(depth, goal.heightM),
+          [goal.rightPostX, goal.heightM / 2, midBackZ],
+          [0, Math.PI / 2, 0]
+        )
+      );
+    }
+
+    return {
+      markingsGeo: mergeBatch(lineParts),
+      postsGeo: mergeBatch(postParts),
+      stanchionsGeo: mergeBatch(stanchionParts),
+      netsGeo: mergeBatch(netParts),
+    };
+  }, [lowDetail]);
+
   const totalL = PITCH_DIMENSIONS.lengthM + PITCH_DIMENSIONS.apronWidthM * 2;
   const totalW = PITCH_DIMENSIONS.widthM + PITCH_DIMENSIONS.apronWidthM * 2;
+  const apronPlaneArgs = useMemo<[number, number]>(
+    () => [totalW + 8, totalL + 10],
+    [totalW, totalL]
+  );
+  const turfPlaneArgs = useMemo<[number, number]>(
+    () => [totalW, totalL],
+    [totalW, totalL]
+  );
 
   return (
     <group name="pitch">
       {/* Outer stadium turf apron */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow={!lowDetail}>
-        <planeGeometry args={[totalW + 8, totalL + 10]} />
+        <planeGeometry args={apronPlaneArgs} />
         <meshStandardMaterial color="#2c5631" roughness={0.97} metalness={0} />
       </mesh>
 
       {/* Main turf with subtle 18 mowing stripes */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow={!lowDetail}>
-        <planeGeometry args={[totalW, totalL]} />
+        <planeGeometry args={turfPlaneArgs} />
         <meshStandardMaterial map={stripeTexture} roughness={0.95} metalness={0} />
       </mesh>
 
-      {/* Law 1 straight line segments (12 cm wide) */}
-      {markings.segments.map((seg, idx) => {
-        const dx = seg.x2 - seg.x1;
-        const dz = seg.z2 - seg.z1;
-        const len = Math.hypot(dx, dz) + lineW;
-        const angle = Math.atan2(dx, dz);
-        const cx = (seg.x1 + seg.x2) / 2;
-        const cz = (seg.z1 + seg.z2) / 2;
-        return (
-          <mesh
-            key={`seg-${idx}`}
-            position={[cx, 0.015, cz]}
-            rotation={[-Math.PI / 2, 0, angle]}
-          >
-            <planeGeometry args={[lineW, len]} />
-            <meshBasicMaterial color="#f5f5f0" />
-          </mesh>
-        );
-      })}
+      {/* Merged Law 1 pitch markings (1 draw call) */}
+      <mesh geometry={markingsGeo}>
+        <meshBasicMaterial color="#f5f5f0" />
+      </mesh>
 
-      {/* Centre circle */}
-      {markings.circles.map((c, idx) => (
-        <mesh
-          key={`circle-${idx}`}
-          position={[c.cx, 0.015, c.cz]}
-          rotation={[-Math.PI / 2, 0, 0]}
-        >
-          <ringGeometry args={[c.radius - lineW / 2, c.radius + lineW / 2, lowDetail ? 48 : 72]} />
-          <meshBasicMaterial color="#f5f5f0" />
-        </mesh>
-      ))}
+      {/* Merged goal frames (1 draw call) */}
+      <mesh geometry={postsGeo} castShadow={!lowDetail}>
+        <meshStandardMaterial color="#f8f8f5" roughness={0.78} metalness={0} />
+      </mesh>
 
-      {/* Centre & penalty spots */}
-      {markings.spots.map((s, idx) => (
-        <mesh
-          key={`spot-${idx}`}
-          position={[s.cx, 0.016, s.cz]}
-          rotation={[-Math.PI / 2, 0, 0]}
-        >
-          <circleGeometry args={[s.radius, 16]} />
-          <meshBasicMaterial color="#f5f5f0" />
-        </mesh>
-      ))}
+      {/* Merged back stanchions (1 draw call) */}
+      <mesh geometry={stanchionsGeo}>
+        <meshStandardMaterial color="#d9d9d4" roughness={0.85} metalness={0} />
+      </mesh>
 
-      {/* Penalty arcs & corner arcs */}
-      {markings.arcs.map((arc, idx) => {
-        const sweep = arc.endAngle - arc.startAngle;
-        return (
-          <mesh
-            key={`arc-${idx}`}
-            position={[arc.cx, 0.015, arc.cz]}
-            rotation={[-Math.PI / 2, 0, 0]}
-          >
-            <ringGeometry
-              args={[
-                arc.radius - lineW / 2,
-                arc.radius + lineW / 2,
-                lowDetail ? 20 : 32,
-                1,
-                -arc.endAngle,
-                sweep,
-              ]}
-            />
-            <meshBasicMaterial color="#f5f5f0" />
-          </mesh>
-        );
-      })}
-
-      {/* Goals (7.32 m x 2.44 m with matte nets) */}
-      {markings.goals.map((goal) => {
-        const postRadius = 0.06;
-        const barLen = PITCH_DIMENSIONS.goalWidthM + postRadius * 2;
-        const depth = Math.abs(goal.zBack - goal.zLine);
-        const midBackZ = (goal.zLine + goal.zBack) / 2;
-        const sign = goal.end === "north" ? -1 : 1;
-
-        return (
-          <group key={`goal-${goal.end}`} name={`goal-${goal.end}`}>
-            <mesh position={[goal.leftPostX, goal.heightM / 2, goal.zLine]} castShadow={!lowDetail}>
-              <cylinderGeometry args={[postRadius, postRadius, goal.heightM, 10]} />
-              <meshStandardMaterial color="#f8f8f5" roughness={0.78} metalness={0} />
-            </mesh>
-            <mesh position={[goal.rightPostX, goal.heightM / 2, goal.zLine]} castShadow={!lowDetail}>
-              <cylinderGeometry args={[postRadius, postRadius, goal.heightM, 10]} />
-              <meshStandardMaterial color="#f8f8f5" roughness={0.78} metalness={0} />
-            </mesh>
-            <mesh
-              position={[0, goal.heightM, goal.zLine]}
-              rotation={[0, 0, Math.PI / 2]}
-              castShadow={!lowDetail}
-            >
-              <cylinderGeometry args={[postRadius, postRadius, barLen, 10]} />
-              <meshStandardMaterial color="#f8f8f5" roughness={0.78} metalness={0} />
-            </mesh>
-            <mesh position={[goal.leftPostX, goal.heightM / 2, goal.zBack]}>
-              <cylinderGeometry args={[0.04, 0.04, goal.heightM, 8]} />
-              <meshStandardMaterial color="#d9d9d4" roughness={0.85} metalness={0} />
-            </mesh>
-            <mesh position={[goal.rightPostX, goal.heightM / 2, goal.zBack]}>
-              <cylinderGeometry args={[0.04, 0.04, goal.heightM, 8]} />
-              <meshStandardMaterial color="#d9d9d4" roughness={0.85} metalness={0} />
-            </mesh>
-            <mesh position={[0, goal.heightM, midBackZ]} rotation={[-Math.PI / 2, 0, 0]}>
-              <planeGeometry args={[PITCH_DIMENSIONS.goalWidthM, depth]} />
-              <meshBasicMaterial color="#ffffff" transparent opacity={0.18} side={THREE.DoubleSide} />
-            </mesh>
-            <mesh position={[0, goal.heightM / 2, goal.zBack]} rotation={[0, sign > 0 ? Math.PI : 0, 0]}>
-              <planeGeometry args={[PITCH_DIMENSIONS.goalWidthM, goal.heightM]} />
-              <meshBasicMaterial color="#ffffff" transparent opacity={0.18} side={THREE.DoubleSide} />
-            </mesh>
-            <mesh position={[goal.leftPostX, goal.heightM / 2, midBackZ]} rotation={[0, Math.PI / 2, 0]}>
-              <planeGeometry args={[depth, goal.heightM]} />
-              <meshBasicMaterial color="#ffffff" transparent opacity={0.14} side={THREE.DoubleSide} />
-            </mesh>
-            <mesh position={[goal.rightPostX, goal.heightM / 2, midBackZ]} rotation={[0, Math.PI / 2, 0]}>
-              <planeGeometry args={[depth, goal.heightM]} />
-              <meshBasicMaterial color="#ffffff" transparent opacity={0.14} side={THREE.DoubleSide} />
-            </mesh>
-          </group>
-        );
-      })}
+      {/* Merged goal nets (1 draw call) */}
+      <mesh geometry={netsGeo}>
+        <meshBasicMaterial color="#ffffff" transparent opacity={0.18} side={THREE.DoubleSide} />
+      </mesh>
     </group>
   );
 }
