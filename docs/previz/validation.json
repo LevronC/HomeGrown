@@ -1,0 +1,61 @@
+{
+  "graphicFraming": [
+    {
+      "shot": "TEST",
+      "worstMargin": 0.06145627183505198
+    },
+    {
+      "shot": "shot-2-teamsheet",
+      "worstMargin": 0.06145627183505198
+    },
+    {
+      "shot": "shot-3a-gripper",
+      "worstMargin": 0.11270615376447429
+    },
+    {
+      "shot": "shot-3b-mukwano",
+      "worstMargin": 0.07528603349810736
+    },
+    {
+      "shot": "shot-3c-localization",
+      "worstMargin": 0.14990602813527
+    },
+    {
+      "shot": "18-yard-north",
+      "worstMargin": 0.13124032584094236
+    },
+    {
+      "shot": "18-yard-south",
+      "worstMargin": 0.13686528803996656
+    },
+    {
+      "shot": "behind-goal-north",
+      "worstMargin": 0.08884240642368202
+    }
+  ],
+  "orbitFullStadiumWorstMargin": 0.09166251727844033,
+  "orbitFrames": 3600,
+  "orbitEndpointKey": 3600,
+  "orbitRenderedLastFrame": 3599,
+  "proxyCornerRisks": {
+    "TEST": [],
+    "shot-0-prematch": [],
+    "shot-2-teamsheet": [],
+    "shot-3a-gripper": [],
+    "shot-3b-mukwano": [],
+    "shot-3c-localization": [],
+    "18-yard-north": [],
+    "18-yard-south": [],
+    "behind-goal-north": [],
+    "shot-5-secondhalf": [],
+    "shot-8-fulltime": [],
+    "ORBIT": [],
+    "shot-6-homeend": [],
+    "PANO-MAIN": []
+  },
+  "limitations": [
+    "No verified obstacle heights or terrain elevation.",
+    "Global and town imagery not available in local plane.",
+    "\u00b110m/\u00b15deg test is conditional on the stated altitude baseline and camera model."
+  ]
+}

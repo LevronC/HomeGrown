@@ -1,0 +1,261 @@
+{
+  "center": {
+    "lat": 29.0199739,
+    "lon": -81.2999958
+  },
+  "bearingDeg": 0.61,
+  "surfaceDimensionsM": {
+    "lengthM": 106,
+    "widthM": 63,
+    "edgesM": {
+      "north": 63,
+      "south": 63,
+      "west": 106,
+      "east": 106
+    },
+    "cornersLocalM": {
+      "nw": [
+        -31.5,
+        53
+      ],
+      "ne": [
+        31.5,
+        53
+      ],
+      "se": [
+        31.5,
+        -53
+      ],
+      "sw": [
+        -31.5,
+        -53
+      ]
+    }
+  },
+  "fittedPitchM": {
+    "lengthM": 100,
+    "widthM": 57,
+    "runoffLengthM": 3,
+    "runoffWidthM": 3,
+    "law1Compliant": true,
+    "internationalCompliant": false,
+    "warnings": []
+  },
+  "markings": {
+    "frame": "Origin (0,0) at centre mark; +x = team right; +y = attack direction (metres)",
+    "lineWidthMaxM": 0.12,
+    "corners": {
+      "attackLeft": [
+        -28.5,
+        50
+      ],
+      "attackRight": [
+        28.5,
+        50
+      ],
+      "ownRight": [
+        28.5,
+        -50
+      ],
+      "ownLeft": [
+        -28.5,
+        -50
+      ]
+    },
+    "touchlines": [
+      {
+        "from": [
+          -28.5,
+          -50
+        ],
+        "to": [
+          -28.5,
+          50
+        ]
+      },
+      {
+        "from": [
+          28.5,
+          -50
+        ],
+        "to": [
+          28.5,
+          50
+        ]
+      }
+    ],
+    "goalLines": [
+      {
+        "from": [
+          -28.5,
+          -50
+        ],
+        "to": [
+          28.5,
+          -50
+        ]
+      },
+      {
+        "from": [
+          -28.5,
+          50
+        ],
+        "to": [
+          28.5,
+          50
+        ]
+      }
+    ],
+    "halfwayLine": {
+      "from": [
+        -28.5,
+        0
+      ],
+      "to": [
+        28.5,
+        0
+      ]
+    },
+    "centreMark": [
+      0,
+      0
+    ],
+    "centreCircle": {
+      "center": [
+        0,
+        0
+      ],
+      "radiusM": 9.15
+    },
+    "goals": {
+      "own": {
+        "posts": [
+          [
+            -3.66,
+            -50
+          ],
+          [
+            3.66,
+            -50
+          ]
+        ],
+        "crossbarHeightM": 2.44
+      },
+      "attack": {
+        "posts": [
+          [
+            -3.66,
+            50
+          ],
+          [
+            3.66,
+            50
+          ]
+        ],
+        "crossbarHeightM": 2.44
+      }
+    },
+    "goalAreas": {
+      "own": {
+        "xMin": -9.16,
+        "xMax": 9.16,
+        "yMin": -50,
+        "yMax": -44.5
+      },
+      "attack": {
+        "xMin": -9.16,
+        "xMax": 9.16,
+        "yMin": 44.5,
+        "yMax": 50
+      }
+    },
+    "penaltyAreas": {
+      "own": {
+        "xMin": -20.16,
+        "xMax": 20.16,
+        "yMin": -50,
+        "yMax": -33.5
+      },
+      "attack": {
+        "xMin": -20.16,
+        "xMax": 20.16,
+        "yMin": 33.5,
+        "yMax": 50
+      }
+    },
+    "penaltyMarks": {
+      "own": [
+        0,
+        -39
+      ],
+      "attack": [
+        0,
+        39
+      ]
+    },
+    "penaltyArcs": {
+      "own": {
+        "center": [
+          0,
+          -39
+        ],
+        "radiusM": 9.15,
+        "startPoint": [
+          -7.3125,
+          -33.5
+        ],
+        "endPoint": [
+          7.3125,
+          -33.5
+        ],
+        "halfSweepDeg": 53.05
+      },
+      "attack": {
+        "center": [
+          0,
+          39
+        ],
+        "radiusM": 9.15,
+        "startPoint": [
+          -7.3125,
+          33.5
+        ],
+        "endPoint": [
+          7.3125,
+          33.5
+        ],
+        "halfSweepDeg": 53.05
+      }
+    },
+    "cornerArcs": [
+      {
+        "corner": [
+          -28.5,
+          50
+        ],
+        "radiusM": 1
+      },
+      {
+        "corner": [
+          28.5,
+          50
+        ],
+        "radiusM": 1
+      },
+      {
+        "corner": [
+          28.5,
+          -50
+        ],
+        "radiusM": 1
+      },
+      {
+        "corner": [
+          -28.5,
+          -50
+        ],
+        "radiusM": 1
+      }
+    ]
+  }
+}

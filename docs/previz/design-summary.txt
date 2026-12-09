@@ -1,0 +1,14 @@
+TEST: FOV 91, worst margin 0.06145627183505198, peak angular speed 0.00
+shot-0-prematch: FOV 55, worst margin None, peak angular speed 3.04
+shot-2-teamsheet: FOV 91, worst margin 0.06145627183505198, peak angular speed 0.00
+shot-3a-gripper: FOV 72, worst margin 0.11270615376447429, peak angular speed 0.00
+shot-3b-mukwano: FOV 80, worst margin 0.07528603349810736, peak angular speed 0.00
+shot-3c-localization: FOV 80, worst margin 0.14990602813527, peak angular speed 0.00
+18-yard-north: FOV 85, worst margin 0.13124032584094236, peak angular speed 0.00
+18-yard-south: FOV 85, worst margin 0.13686528803996656, peak angular speed 0.00
+behind-goal-north: FOV 80, worst margin 0.08884240642368202, peak angular speed 0.00
+shot-5-secondhalf: FOV 65, worst margin None, peak angular speed 2.22
+shot-8-fulltime: FOV 65, worst margin None, peak angular speed 1.11
+ORBIT: FOV 73, worst margin None, peak angular speed 3.00
+shot-6-homeend: FOV 65, worst margin None, peak angular speed 3.86
+PANO-MAIN: FOV 85, worst margin None, peak angular speed 0.00

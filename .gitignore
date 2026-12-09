@@ -1,0 +1,23 @@
+# Environment & secrets
+.env*.local
+.env
+
+# Dependencies & build
+node_modules/
+.next/
+out/
+dist/
+.venv/
+__pycache__/
+
+# Footage, captures & read-only reference clones
+/footage/raw/
+/capture/
+/refs/
+
+# OS & editor
+.DS_Store
+*.swp
+
+# Local previz browser state
+/lab/previz/.tmp/

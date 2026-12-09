@@ -1,0 +1,2 @@
+frame,latitude_deg,longitude_deg,altitude_km,pan_deg,tilt_deg,horizontal_fov_deg,vertical_fov_deg,target_latitude_deg,target_longitude_deg,target_altitude_km,interpolation
+0,29.0199840,-81.3010742,0.070000,90.61172,54.75000,91.00000,59.57400,29.0199758,-81.3002028,0.010000,hold
