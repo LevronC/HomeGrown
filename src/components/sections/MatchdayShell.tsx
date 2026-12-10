@@ -9,7 +9,11 @@ import { QuickViewLink } from "@/components/chrome/QuickViewLink";
 import { Scorebug } from "@/components/chrome/Scorebug";
 import { LineupCard } from "@/components/overlays/LineupCard";
 import { Eyebrow, Panel } from "@/components/overlays/primitives";
-import { SceneCaption } from "@/components/overlays/SceneCaption";
+import { DescentCaptions } from "@/components/descent/DescentCaptions";
+import { DescentStill } from "@/components/descent/DescentStill";
+import { StillFallback } from "@/components/stadium/StillFallback";
+import { useScrollSelector } from "@/lib/scroll/useScrollSelector";
+import { HANDOVER } from "@/lib/descent/path";
 import { TeamSheetList } from "@/components/overlays/TeamSheetList";
 import type { ToneMappingMode } from "@/components/stadium/StadiumCanvas";
 import { MATCH_SECTIONS, type CameraPresetId } from "@/lib/sections/registry";
@@ -24,6 +28,8 @@ const StadiumCanvas = dynamic(
   () => import("@/components/stadium/StadiumCanvas").then((m) => m.StadiumCanvas),
   { ssr: false }
 );
+
+const DescentMap = dynamic(() => import("@/components/descent/DescentMap").then(m => m.DescentMap), { ssr: false });
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -131,6 +137,10 @@ export function MatchdayShell({
   const [sceneReady, setSceneReady] = useState(false);
   const [telemetry, setTelemetry] = useState<DebugTelemetry | null>(null);
   const reducedMotion = useReducedMotion();
+  const [noWebGL, setNoWebGL] = useState(false);
+  const prepareStadium = useScrollSelector(s => s.globe > 0.72, false);
+  const arrived = useScrollSelector(s => s.globe >= HANDOVER, false);
+  const mapVisible = !initialPreset && (!arrived || (!sceneReady && !reducedMotion && !noWebGL));
   // Triggers run whenever the page scrolls (reduced motion included: the still
   // fallback and the scorebug still follow the section). Motion layout (pinned
   // stage, caption fades) is off with reduced motion.
@@ -184,7 +194,7 @@ export function MatchdayShell({
 
   return (
     <div className="relative min-h-screen">
-      <StadiumCanvas
+      {(initialPreset || (prepareStadium && !reducedMotion && !noWebGL)) && <StadiumCanvas
         forcedPreset={initialPreset}
         formation={formationMode}
         showPassingMove={showPassingMove}
@@ -192,7 +202,10 @@ export function MatchdayShell({
         debugEnabled={debugEnabled}
         onTelemetry={setTelemetry}
         onSceneReady={() => setSceneReady(true)}
-      />
+      />}
+      {mapVisible && <DescentStill posterOnly={!reducedMotion && !noWebGL} />}
+      {mapVisible && !reducedMotion && !noWebGL && <DescentMap onUnavailable={() => setNoWebGL(true)} />}
+      {!mapVisible && (reducedMotion || noWebGL) && <StillFallback presetId="aerial" />}
 
       <Scorebug forceVisible={!scrollDriven} />
       <QuickViewLink />
@@ -204,42 +217,9 @@ export function MatchdayShell({
           id="pre-match"
           tabIndex={-1}
           aria-labelledby="pre-match-heading"
-          className={scrollDriven ? "relative h-[270svh] focus:outline-none" : "relative focus:outline-none"}
+          className="relative h-[750svh] focus:outline-none"
         >
-          <div
-            className={
-              scrollDriven
-                ? "sticky top-0 mx-auto flex h-svh max-w-7xl flex-col justify-between px-4 pb-8 pt-20 sm:px-6 sm:pb-12 sm:pt-24"
-                : "mx-auto flex max-w-7xl flex-col gap-6 px-4 pb-16 pt-20 sm:px-6 sm:pt-24"
-            }
-          >
-            <SceneCaption fadeOut={[0.3, 0.52]} enabled={scrollDriven}>
-              <Panel className="max-w-xl p-6 sm:p-8">
-                <Eyebrow>00 · Pre-match</Eyebrow>
-                <h1
-                  id="pre-match-heading"
-                  className="mt-3 text-4xl font-medium leading-[1.02] tracking-tight text-black sm:text-6xl"
-                >
-                  Kween, Uganda.
-                </h1>
-                <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
-                  On the slopes of Mount Elgon.
-                </p>
-              </Panel>
-            </SceneCaption>
-
-            <SceneCaption fadeIn={[0.88, 0.98]} enabled={scrollDriven} className="sm:self-end">
-              <Panel className="max-w-md p-6 sm:p-7">
-                <Eyebrow>Saturday, October 24, 2026</Eyebrow>
-                <p className="mt-2 text-3xl font-medium leading-tight tracking-tight text-black sm:text-4xl">
-                  DeLand, Florida.
-                </p>
-                <p className="mt-2 text-base leading-relaxed text-muted">
-                  Kickoff 4:40 p.m. EDT. Spec Martin Stadium, the home ground.
-                </p>
-              </Panel>
-            </SceneCaption>
-          </div>
+          <div className="sticky top-0 h-svh"><DescentCaptions /></div>
         </section>
 
         {/* Section 1: Team news */}
@@ -306,6 +286,7 @@ export function MatchdayShell({
           </section>
         ))}
       </main>
+      <footer className="relative z-10 bg-white px-4 py-6 text-xs text-black">Imagery: USGS The National Map (NASA Blue Marble, USDA NAIP). Boundaries: US Census Bureau.</footer>
     </div>
   );
 }

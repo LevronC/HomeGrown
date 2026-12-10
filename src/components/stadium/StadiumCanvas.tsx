@@ -13,7 +13,7 @@ import { KICKOFF_SUN_POSITION } from "@/lib/stadium/presets";
 import { markingsReveal } from "./PitchMesh";
 import { currentGlobeProgress, useGlobeState } from "./useGlobeState";
 import { CameraRig } from "./CameraRig";
-import { GlobeIntro } from "./GlobeIntro";
+import { AerialGround } from "./AerialGround";
 import { PitchMesh } from "./PitchMesh";
 import { StandsAndLights } from "./StandsAndLights";
 import { StillFallback } from "./StillFallback";
@@ -175,6 +175,8 @@ function HandoverProbe() {
     };
     visit(globe, () => (globeVisible = true));
     visit(stadium, () => (stadiumVisible = true));
+    globeVisible = Boolean(document.querySelector('[data-map="descent"]'));
+    if (globeVisible) stadiumVisible = false; // The opaque map covers the entire stadium canvas.
     (window as unknown as { __handoverProbe?: unknown }).__handoverProbe = {
       globeVisible,
       stadiumVisible,
@@ -303,7 +305,7 @@ export function StadiumCanvas({
         }}
         onCreated={({ gl, scene, camera }) => {
           gl.compile(scene, camera);
-          onSceneReady?.();
+          if (forcedPreset) onSceneReady?.();
         }}
       >
         <color attach="background" args={BG_COLOR_ARGS} />
@@ -338,7 +340,7 @@ export function StadiumCanvas({
           onPresetChange={debugEnabled ? setRigPresetId : undefined}
         />
 
-        <GlobeIntro forcedPreset={forcedPreset} />
+        {!forcedPreset && <AerialGround onReady={onSceneReady} />}
 
         <group ref={stadiumGroupRef} name="stadium-root">
           <MemoPitchMesh lowDetail={isMobile} />

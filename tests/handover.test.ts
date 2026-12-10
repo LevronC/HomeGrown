@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { globeRotationShare } from "@/lib/globe/geo";
 import { GLOBE_HIDE_AT, LINE_REVEAL_MAX_M, sampleHandover } from "@/lib/stadium/handover";
 
-const STEPS = 2000;
+const STEPS = 10000;
 const ts = Array.from({ length: STEPS + 1 }, (_, i) => i / STEPS);
 const stadiumShown = (h: ReturnType<typeof sampleHandover>) =>
   h.groundVisible || h.pitchSurface > 0 || h.lineRadiusM > 0 || h.goals > 0 || h.stands > 0 || h.floodlights > 0;

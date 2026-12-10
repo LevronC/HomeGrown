@@ -43,6 +43,7 @@ export function CameraRig({ forcedPreset = null, onPresetChange }: CameraRigProp
     const isCut =
       !current.current ||
       Boolean(forcedPreset) ||
+      scroll.globe < 1 ||
       lastResolvedPos.current.distanceTo(shot.position) > CUT_DISTANCE_M;
     lastResolvedPos.current.copy(shot.position);
 
@@ -59,7 +60,8 @@ export function CameraRig({ forcedPreset = null, onPresetChange }: CameraRigProp
       current.current.fov = THREE.MathUtils.lerp(current.current.fov, shot.fov, alpha);
     }
 
-    persp.up.set(0, 1, 0); // level horizon, zero roll
+    if (!forcedPreset && scroll.globe <= 0.93) persp.up.set(0, 0, -1);
+    else persp.up.set(0, 1, 0); // north-up overhead, then level broadcast horizon
     persp.position.copy(current.current.pos);
     persp.lookAt(current.current.target);
     if (Math.abs(persp.fov - current.current.fov) > 0.01) {

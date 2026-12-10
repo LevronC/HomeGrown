@@ -10,19 +10,18 @@ The bar: a design-literate person scrolls it once and remembers it. It should fe
 
 ### 1.1 Priorities when time is short
 
-1. The first 15 seconds: the fly-in to the lineup reveal. Most viewers decide here.
+1. The first 15 seconds take the visitor from Kween to Spec Martin; the lineup reveal follows immediately.
 2. One passing-move replay (section 3) executed perfectly. This is the idea people remember.
 3. Everything else is "good", not "perfect".
 
 ### 1.2 Scope
 
-- **v1:** sections 0 to 8 in section 4, procedural R3F stadium scene, stylised globe intro, splat portrait, filmed clips, no sound.
+- **v1:** sections 0 to 8 in section 4, procedural R3F stadium scene, real-imagery staged globe descent, splat portrait, filmed clips, no sound.
 - **v2 (later, separate phase):** a tactical cam: free, constrained orbit of our own stadium scene with broadcast camera presets as jump points, inserted between sections 6 and 7. No Google services or API key needed. Optional sound. Nothing in v1 may depend on v2.
-- **Later (optional):** one real Earth Studio fly-in over DeLand as a bonus shot. Nothing depends on it.
 
 ## 2. Non-negotiables
 
-1. **Built-in-code stadium.** The stadium is a stylised 3D scene built in code (React Three Fiber), inspired by Spec Martin Stadium: two long side stands, the press box and main stand on the WEST, the field running north-south, four floodlight towers. No downloaded stadium models and no Google imagery in v1.
+1. **Built-in-code stadium.** The stadium is a stylised 3D scene built in code (React Three Fiber), inspired by Spec Martin Stadium: two long side stands, the press box and main stand on the WEST, the field following the real field bearing, four floodlight towers. No downloaded stadium models. Section 0 may use public-domain real imagery from USGS, NASA and USDA, and US Census Bureau boundaries. No Google products. The stadium stays procedural.
 2. **Levi's real face.** A Gaussian-splat capture for the portrait moment and real filmed clips (alpha video) for motion. No generic or AI-generated avatar, no rigged 3D body, no cartoon.
 3. **Football must be correct.** See section 6. If unsure about a rule, position or broadcast convention, check the IFAB Laws of the Game or ask; do not guess.
 4. **Everything readable without the 3D.** All text is real DOM text, never baked into canvas or video. The site works with 3D disabled (using pre-rendered preset stills), on a phone, and with `prefers-reduced-motion`.
@@ -78,7 +77,7 @@ One continuous scroll. A slim broadcast scorebug in the top corner shows match t
 
 | # | Section | Football frame | Content | Primary visual |
 |---|---|---|---|---|
-| 0 | Pre-match | Travel to the ground | Origin: Kween, on Mount Elgon, Uganda, to DeLand. One line each | Stylised matte globe (paper & Stetson-green palette, Natural Earth country outlines) with a thin arc from Mount Elgon to DeLand, followed continuously by the camera down into the first aerial view of the stadium |
+| 0 | Pre-match | Travel to the ground | Kween, Uganda. Florida. Volusia County. DeLand. Spec Martin Stadium. Home ground. | Real-imagery globe and a raised great-circle arc from Mount Elgon to DeLand; a continuous descent through Florida, Volusia County and DeLand with Census outlines and plain DOM captions; north-up Spec Martin aerial followed by the procedural stadium assembling over the photo, which fades to paper |
 | 1 | Team news | Lineup graphic, player reveal | Name, No. 27, position, Stetson CS, minors | Gaussian-splat portrait of Levi in kit; broadcast lineup card |
 | 2 | Team sheet | Starting XI in a formation | Skills grouped by role on a correct 4-3-3 (6.4). Bench = secondary tools | High behind-goal 3D view from our own end (own goal at the bottom, per 6.4) + in-scene 4-3-3 formation |
 | 3 | First half | Three key moments with match minutes | Gripper, Mukwano, Floor-Level Localization. Each: what it is, his part, stack, result. Its architecture drawn as a passing move on the pitch | Live view from main camera, replay from a second camera preset with the passing move in 3D |
@@ -94,8 +93,8 @@ Content source: `docs/CONTENT.md` (seeded from the live recruiter portfolio, wit
 
 ## 5. Technical direction
 
-- **Stack:** Next.js (current stable, App Router), TypeScript strict, Tailwind with tokens from Phase 0, React Three Fiber + drei (shared stadium scene and splat portrait), GSAP ScrollTrigger, Lenis smooth scroll, and one maintained three.js Gaussian-splat renderer (chosen in Phase 0). Deploy on Vercel.
-- **Scene & camera pipeline:** One shared R3F scene. Pitch lines, formation dots, passing moves and labels are objects in the scene, so they stay aligned in every camera. Scroll drives camera moves between named presets (`docs/SHOTLIST.md`). Keep the splat portrait (section 1) and filmed alpha video clips (section 4 / walk-out). A build/script generates still renders of each camera preset for reduced motion and no-WebGL fallback.
+- **Stack:** Next.js (current stable, App Router), TypeScript strict, Tailwind with tokens from Phase 0, React Three Fiber + drei (shared stadium scene and splat portrait), MapLibre GL JS v5+ for section 0, GSAP ScrollTrigger, Lenis smooth scroll, and one maintained three.js Gaussian-splat renderer (chosen in Phase 0). Deploy on Vercel.
+- **Scene & camera pipeline:** One shared R3F stadium scene, preceded by a MapLibre globe in section 0. Destroy the map and release its WebGL context after handover. Pitch lines, formation dots, passing moves and labels are objects in the scene, so they stay aligned in every camera. Scroll drives camera moves between named presets (`docs/SHOTLIST.md`). Keep the splat portrait (section 1) and filmed alpha video clips (section 4 / walk-out). A build/script generates still renders of each camera preset for reduced motion and no-WebGL fallback.
 - **Performance budgets:** initial JS before 3D under 200 KB gzipped; hero poster visible under 2.5 s on fast 4G; 60 fps on a recent laptop, no worse than 30 fps on a mid-range phone (lower-detail mobile mode); full mobile scroll under 25 MB transferred.
 - **Accessibility:** semantic landmarks, keyboard-reachable scorebug nav, visible focus, captions on any clip with speech, alt text for every still, AA contrast, `prefers-reduced-motion` and no-WebGL modes crossfade pre-rendered preset stills.
 - **No sound in v1.**

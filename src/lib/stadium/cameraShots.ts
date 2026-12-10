@@ -1,4 +1,6 @@
 import * as THREE from "three";
+import { aerialHeight } from "@/lib/descent/alignment";
+import { smooth } from "@/lib/descent/path";
 import { sampleGlobeToStadiumTransition, smootherstep } from "@/lib/globe/geo";
 import type { CameraPresetId, MatchSectionDefinition } from "@/lib/sections/registry";
 import { CAMERA_PRESETS, getPresetFrame } from "./presets";
@@ -32,18 +34,14 @@ export function resolveCameraShot(
   aspect: number
 ): ResolvedShot {
   const aerial = getPresetFrame("aerial", aspect);
-  const globe = sampleGlobeToStadiumTransition(
-    globeProgress,
-    aerial.position,
-    aerial.target,
-    globeStartScale(aspect)
-  );
-
+  const height = typeof window === "undefined" ? 900 : window.innerHeight;
+  const mpp = aspect < 1 ? 0.40 : 0.32;
+  const blend = smooth((globeProgress - 0.93) / 0.07);
   const pose: ResolvedShot = {
-    position: globe.cameraPosition.clone(),
-    target: globe.cameraTarget.clone(),
+    position: new THREE.Vector3(0, aerialHeight(height, mpp, aerial.fov), 0.00001).lerp(new THREE.Vector3(...aerial.position), blend),
+    target: new THREE.Vector3(...aerial.target),
     fov: aerial.fov,
-    presetId: globeProgress < 0.5 ? "globe-elgon" : "aerial",
+    presetId: globeProgress < 0.86 ? "globe-elgon" : "aerial",
   };
 
   for (const section of sections) {

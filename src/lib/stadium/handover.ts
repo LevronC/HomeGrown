@@ -20,14 +20,14 @@ import { smootherstep } from "@/lib/globe/geo";
 type Window = readonly [start: number, end: number];
 
 export const GLOBE_ROTATION_END = 0.6;
-export const GLOBE_BLEND: Window = [0.48, 0.64];
+export const GLOBE_BLEND: Window = [0.84, 0.86];
 export const GLOBE_HIDE_AT = GLOBE_BLEND[1];
 
-export const PITCH_SURFACE: Window = [0.64, 0.72];
-export const PITCH_LINES: Window = [0.7, 0.82];
-export const GOALS: Window = [0.79, 0.85];
-export const STANDS: Window = [0.78, 0.9];
-export const FLOODLIGHTS: Window = [0.88, 0.97];
+export const PITCH_SURFACE: Window = [0.86, 0.90];
+export const PITCH_LINES: Window = [0.885, 0.93];
+export const GOALS: Window = [0.92, 0.95];
+export const STANDS: Window = [0.915, 0.965];
+export const FLOODLIGHTS: Window = [0.95, 0.99];
 
 /** Reveal metric for pitch markings: m = |z| + LINE_REVEAL_X_WEIGHT * |x| (metres). */
 export const LINE_REVEAL_X_WEIGHT = 0.35;

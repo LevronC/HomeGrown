@@ -21,3 +21,7 @@ __pycache__/
 
 # Local previz browser state
 /lab/previz/.tmp/
+
+# Reproducible source downloads and tool caches
+.cache/
+.tnm-*.json

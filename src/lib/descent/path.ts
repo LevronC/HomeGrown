@@ -1,0 +1,56 @@
+/** Shared by the renderer, tile-cover recorder and numerical tests. No browser dependencies. */
+export const EARTH_CIRCUMFERENCE = 40075016.68557849;
+export const KWEEN: [number, number] = [34.55, 1.42];
+export const FIELD: [number, number] = [-81.3, 29.0201];
+export const HANDOVER = 0.86;
+export const STAGES = [
+  { id: 'kween', caption: 'Kween, Uganda.', start: 0, end: 0.17, capture: 0.035 },
+  { id: 'arc', caption: 'Kween to DeLand.', start: 0.17, end: 0.32, capture: 0.24 },
+  { id: 'florida', caption: 'Florida.', start: 0.32, end: 0.49, capture: 0.39 },
+  { id: 'volusia', caption: 'Volusia County.', start: 0.49, end: 0.64, capture: 0.55 },
+  { id: 'deland', caption: 'DeLand.', start: 0.64, end: 0.76, capture: 0.69 },
+  { id: 'spec-martin', caption: 'Spec Martin Stadium. Home ground.', start: 0.76, end: HANDOVER, capture: 0.85 },
+  { id: 'handover', caption: 'Spec Martin Stadium. Home ground.', start: HANDOVER, end: 1, capture: 0.93 },
+] as const;
+export function clamp(x: number) { return Math.max(0, Math.min(1, x)); }
+export function smooth(x: number) { const t = clamp(x); return t*t*t*(t*(6*t-15)+10); }
+// Nonzero endpoint speed keeps the descent continuous: one acceleration and deceleration per segment.
+export function travel(x: number) { return 0.12 * clamp(x) + 0.88 * smooth(x); }
+export function mercator([lon, lat]: readonly number[]): [number, number] {
+  return [(lon+180)/360, (1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2];
+}
+export function lngLat([x,y]: readonly number[]): [number,number] {
+  return [x*360-180, Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI];
+}
+export function groundMpp(lat: number, zoom: number) {
+  return EARTH_CIRCUMFERENCE*Math.cos(lat*Math.PI/180)/(512*2**zoom);
+}
+export function zoomForMpp(lat: number, mpp: number) {
+  return Math.log2(EARTH_CIRCUMFERENCE*Math.cos(lat*Math.PI/180)/(512*mpp));
+}
+export function greatCircle(t: number): [number, number] {
+  const unit = ([lon,lat]: number[]) => { const a=lat*Math.PI/180,b=lon*Math.PI/180; return [Math.cos(a)*Math.cos(b),Math.cos(a)*Math.sin(b),Math.sin(a)]; };
+  const a=unit(KWEEN),b=unit(FIELD),w=Math.acos(a.reduce((s,v,i)=>s+v*b[i],0));
+  const p=a.map((v,i)=>(v*Math.sin((1-t)*w)+b[i]*Math.sin(t*w))/Math.sin(w));
+  return [Math.atan2(p[1],p[0])*180/Math.PI,Math.atan2(p[2],Math.hypot(p[0],p[1]))*180/Math.PI];
+}
+export function stageAt(t: number) { return STAGES.find(s=>t<s.end) ?? STAGES[STAGES.length-1]; }
+export function cameraAt(tRaw: number, width: number, height: number) {
+  const t=Math.min(HANDOVER,clamp(tRaw)), mobile=width<768;
+  const finalMpp=mobile ? 0.40 : 0.32;
+  const finalZoom=zoomForMpp(FIELD[1],finalMpp);
+  const keys: {t:number; c:[number,number]; z:number}[]=[
+    {t:0,c:KWEEN,z:mobile?0.2:1.1},
+    {t:0.16,c:greatCircle(0.22),z:mobile?0.35:1.3},
+    {t:0.31,c:[-77,30],z:mobile?2.6:3.2},
+    {t:0.42,c:[-83.2,28.3],z:mobile?4.7:5.2},
+    {t:0.56,c:[-81.18,29.05],z:mobile?7.4:8.0},
+    {t:0.70,c:[-81.30,29.035],z:mobile?10.8:11.3},
+    {t:0.77,c:FIELD,z:14.9},
+    {t:HANDOVER,c:FIELD,z:finalZoom},
+  ];
+  let i=keys.findIndex(k=>k.t>=t); if(i<1)i=1;
+  const a=keys[i-1],b=keys[i],p=travel((t-a.t)/(b.t-a.t));
+  const am=mercator(a.c),bm=mercator(b.c);
+  return {center:lngLat(am.map((v,j)=>v+(bm[j]-v)*p)),zoom:a.z+(b.z-a.z)*p,bearing:0,pitch:0,roll:0, width,height};
+}
