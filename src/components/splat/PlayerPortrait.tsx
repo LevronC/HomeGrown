@@ -70,7 +70,7 @@ export function PlayerPortrait({
 }: PlayerPortraitProps) {
   return (
     <div
-      className={`relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-black/10 bg-surface ${className}`}
+      className={`relative aspect-[4/5] w-full overflow-hidden rounded-xl border sm:rounded-2xl border-black/10 bg-surface ${className}`}
     >
       {mode === "splat" ? (
         <SplatHarness url={splatUrl} />
@@ -79,7 +79,7 @@ export function PlayerPortrait({
           src={photoSrc}
           alt={alt}
           fill
-          sizes="(min-width: 768px) 280px, 100vw"
+          sizes="(min-width: 768px) 200px, (min-width: 640px) 160px, 96px"
           className="object-cover object-top"
         />
       ) : (

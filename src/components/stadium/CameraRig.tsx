@@ -1,123 +1,71 @@
 "use client";
 
 import { useFrame } from "@react-three/fiber";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import * as THREE from "three";
-import { sampleGlobeToStadiumTransition } from "@/lib/globe/geo";
-import type { CameraPresetId } from "@/lib/sections/registry";
-import { CAMERA_PRESETS } from "@/lib/stadium/presets";
+import { MATCH_SECTIONS, type CameraPresetId } from "@/lib/sections/registry";
+import { getScrollState } from "@/lib/scroll/scrollStore";
+import { resolveCameraShot, resolveForcedShot } from "@/lib/stadium/cameraShots";
 
 interface CameraRigProps {
-  activeSectionId: string;
-  section0Progress: number;
   forcedPreset?: CameraPresetId | null;
-  isMobile?: boolean;
+  onPresetChange?: (id: CameraPresetId) => void;
 }
 
-export function CameraRig({
-  activeSectionId,
-  section0Progress,
-  forcedPreset,
-  isMobile = false,
-}: CameraRigProps) {
-  const currentPos = useRef(new THREE.Vector3());
-  const currentTarget = useRef(new THREE.Vector3());
-  const desiredPos = useRef(new THREE.Vector3());
-  const desiredTarget = useRef(new THREE.Vector3());
-  const initialized = useRef(false);
+/** A resolved pose that jumps further than this in one frame is a cut: no smoothing. */
+const CUT_DISTANCE_M = 20;
 
-  useEffect(() => {
-    initialized.current = false;
-  }, [forcedPreset]);
+/**
+ * Shared camera rig for every section. The pose is a pure function of scroll
+ * state (see `resolveCameraShot`); the rig only adds a short critically damped
+ * follow so wheel and touch input never step visibly. It reads the scroll store
+ * inside `useFrame`, so scrolling does not re-render React.
+ */
+export function CameraRig({ forcedPreset = null, onPresetChange }: CameraRigProps) {
+  const current = useRef<{ pos: THREE.Vector3; target: THREE.Vector3; fov: number } | null>(null);
+  const lastResolvedPos = useRef(new THREE.Vector3());
+  const lastPreset = useRef<CameraPresetId | null>(null);
 
   useFrame((state, delta) => {
     const persp = state.camera as THREE.PerspectiveCamera;
-    persp.up.set(0, 1, 0); // Strictly level horizon (zero camera roll)
-    let targetFov = 42;
+    const aspect = state.size.width / Math.max(1, state.size.height);
+    const scroll = getScrollState();
 
-    if (forcedPreset) {
-      if (forcedPreset === "globe-elgon") {
-        const aerial = CAMERA_PRESETS.aerial;
-        const transition = sampleGlobeToStadiumTransition(
-          0,
-          aerial.position,
-          aerial.target
-        );
-        desiredPos.current.copy(transition.cameraPosition);
-        desiredTarget.current.copy(transition.cameraTarget);
-        targetFov = 42;
-      } else {
-        const preset = CAMERA_PRESETS[forcedPreset];
-        desiredPos.current.set(...preset.position);
-        desiredTarget.current.set(...preset.target);
-        targetFov = preset.fov;
-      }
-      currentPos.current.copy(desiredPos.current);
-      currentTarget.current.copy(desiredTarget.current);
-      persp.position.copy(currentPos.current);
-      persp.lookAt(currentTarget.current);
-      if (Math.abs(persp.fov - targetFov) > 0.05) {
-        persp.fov = targetFov;
-        persp.updateProjectionMatrix();
-      }
-      return;
+    const shot = forcedPreset
+      ? resolveForcedShot(forcedPreset, aspect)
+      : resolveCameraShot(MATCH_SECTIONS, scroll.globe, scroll.enter, aspect);
+
+    if (shot.presetId !== lastPreset.current) {
+      lastPreset.current = shot.presetId;
+      onPresetChange?.(shot.presetId);
     }
 
-    if (activeSectionId === "pre-match") {
-      const aerial = CAMERA_PRESETS.aerial;
-      const transition = sampleGlobeToStadiumTransition(
-        section0Progress,
-        aerial.position,
-        aerial.target
-      );
-      desiredPos.current.copy(transition.cameraPosition);
-      desiredTarget.current.copy(transition.cameraTarget);
-      targetFov = aerial.fov;
-    } else if (activeSectionId === "team-news") {
-      const aerial = CAMERA_PRESETS.aerial;
-      desiredPos.current.set(...aerial.position);
-      desiredTarget.current.set(...aerial.target);
-      targetFov = aerial.fov;
-    } else if (activeSectionId === "team-sheet") {
-      if (isMobile) {
-        // Portrait frame behind own goal (south) so all 4 lines fit bottom-to-top
-        desiredPos.current.set(0, 48, 86);
-        desiredTarget.current.set(0, 0, -2);
-        targetFov = 52;
-      } else {
-        const preset = CAMERA_PRESETS["high-tactical"];
-        desiredPos.current.set(...preset.position);
-        desiredTarget.current.set(...preset.target);
-        targetFov = preset.fov;
-      }
+    const isCut =
+      !current.current ||
+      Boolean(forcedPreset) ||
+      lastResolvedPos.current.distanceTo(shot.position) > CUT_DISTANCE_M;
+    lastResolvedPos.current.copy(shot.position);
+
+    if (isCut || !current.current) {
+      current.current = {
+        pos: shot.position.clone(),
+        target: shot.target.clone(),
+        fov: shot.fov,
+      };
     } else {
-      const fallback = CAMERA_PRESETS.main;
-      desiredPos.current.set(...fallback.position);
-      desiredTarget.current.set(...fallback.target);
-      targetFov = fallback.fov;
+      const alpha = 1 - Math.exp(-14 * Math.min(delta, 0.05));
+      current.current.pos.lerp(shot.position, alpha);
+      current.current.target.lerp(shot.target, alpha);
+      current.current.fov = THREE.MathUtils.lerp(current.current.fov, shot.fov, alpha);
     }
 
-    if (!initialized.current) {
-      currentPos.current.copy(desiredPos.current);
-      currentTarget.current.copy(desiredTarget.current);
-      initialized.current = true;
-    } else if (activeSectionId === "pre-match") {
-      // Section 0 camera is driven directly by the smootherstep spline for zero speed bumps
-      const alpha = 1 - Math.exp(-12 * Math.min(delta, 0.05));
-      currentPos.current.lerp(desiredPos.current, alpha);
-      currentTarget.current.lerp(desiredTarget.current, alpha);
-      persp.fov = THREE.MathUtils.lerp(persp.fov, targetFov, alpha);
-      persp.updateProjectionMatrix();
-    } else {
-      const alpha = 1 - Math.exp(-6 * Math.min(delta, 0.05));
-      currentPos.current.lerp(desiredPos.current, alpha);
-      currentTarget.current.lerp(desiredTarget.current, alpha);
-      persp.fov = THREE.MathUtils.lerp(persp.fov, targetFov, alpha);
+    persp.up.set(0, 1, 0); // level horizon, zero roll
+    persp.position.copy(current.current.pos);
+    persp.lookAt(current.current.target);
+    if (Math.abs(persp.fov - current.current.fov) > 0.01) {
+      persp.fov = current.current.fov;
       persp.updateProjectionMatrix();
     }
-
-    persp.position.copy(currentPos.current);
-    persp.lookAt(currentTarget.current);
   });
 
   return null;

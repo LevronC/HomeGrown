@@ -1,14 +1,16 @@
 "use client";
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { memo, useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react";
+import { memo, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import * as THREE from "three";
 import type { DebugTelemetry } from "@/components/chrome/DebugOverlay";
 import { InSceneFormation } from "@/components/overlays/InSceneFormation";
 import { InScenePassingMove } from "@/components/overlays/InScenePassingMove";
-import { sampleGlobeToStadiumTransition } from "@/lib/globe/geo";
-import type { CameraPresetId } from "@/lib/sections/registry";
-import { CAMERA_PRESETS, KICKOFF_SUN_POSITION } from "@/lib/stadium/presets";
+import { MATCH_SECTIONS, type CameraPresetId } from "@/lib/sections/registry";
+import { useScrollSelector } from "@/lib/scroll/useScrollSelector";
+import { resolveCameraShot } from "@/lib/stadium/cameraShots";
+import { KICKOFF_SUN_POSITION } from "@/lib/stadium/presets";
+import { useGlobeState } from "./useGlobeState";
 import { CameraRig } from "./CameraRig";
 import { GlobeIntro } from "./GlobeIntro";
 import { PitchMesh } from "./PitchMesh";
@@ -30,12 +32,12 @@ const CAMERA_DEFAULTS = {
 const DPR_MOBILE: [number, number] = [1, 1.25];
 const DPR_DESKTOP: [number, number] = [1, 1.5];
 
+export type FormationMode = "auto" | "on" | "off";
+
 interface StadiumCanvasProps {
-  activeSectionId: string;
-  section0Progress: number;
-  teamSheetProgress?: number;
   forcedPreset?: CameraPresetId | null;
-  showFormation?: boolean;
+  /** `auto`: shown and revealed by team-sheet scroll; `on`: fully shown; `off`: hidden. */
+  formation?: FormationMode;
   showPassingMove?: boolean;
   stillCaptureMode?: boolean;
   toneMapping?: ToneMappingMode;
@@ -102,39 +104,36 @@ function applyStadiumOpacity(group: THREE.Object3D, opacity: number) {
         m.needsUpdate = true;
       }
       m.opacity = baseOp * opacity;
-      m.depthWrite = opacity >= 0.999 ? baseDw : false;
+      // Keep depth writes on while fading so the translucent stadium hides its
+      // own back faces (no x-ray look through the stands during the handover).
+      m.depthWrite = baseDw;
     }
   });
 }
 
 function StadiumFadeSync({
   groupRef,
-  opacity,
+  forcedPreset,
 }: {
   groupRef: React.RefObject<THREE.Group | null>;
-  opacity: number;
+  forcedPreset: CameraPresetId | null;
 }) {
   const { gl, scene, camera } = useThree();
   const lastOpacity = useRef<number>(-1);
   const compiled = useRef(false);
-
-  useLayoutEffect(() => {
-    const group = groupRef.current ?? scene.getObjectByName("stadium-root");
-    if (!group) return;
-    applyStadiumOpacity(group, opacity);
-    lastOpacity.current = opacity;
-    if (!compiled.current) {
-      gl.compile(scene, camera);
-      compiled.current = true;
-    }
-  }, [gl, scene, camera, groupRef, opacity]);
+  const globeState = useGlobeState(forcedPreset);
 
   useFrame(() => {
-    const group = groupRef.current ?? scene.getObjectByName("stadium-root");
+    const group = groupRef.current;
     if (!group) return;
+    const opacity = globeState().stadiumOpacity;
     if (lastOpacity.current !== opacity) {
       applyStadiumOpacity(group, opacity);
       lastOpacity.current = opacity;
+    }
+    if (!compiled.current) {
+      gl.compile(scene, camera);
+      compiled.current = true;
     }
   });
 
@@ -203,11 +202,8 @@ function RendererTuning({
 }
 
 export function StadiumCanvas({
-  activeSectionId,
-  section0Progress,
-  teamSheetProgress = 1,
   forcedPreset = null,
-  showFormation = false,
+  formation = "auto",
   showPassingMove = false,
   stillCaptureMode = false,
   toneMapping = "agx",
@@ -224,28 +220,17 @@ export function StadiumCanvas({
   );
   const stadiumGroupRef = useRef<THREE.Group>(null);
 
-  const activePresetId: CameraPresetId =
-    forcedPreset ??
-    (activeSectionId === "team-sheet"
-      ? "high-tactical"
-      : activeSectionId === "pre-match" && section0Progress < 0.5
-      ? "globe-elgon"
-      : "aerial");
+  // Coarse preset for the still fallback (re-renders only when the preset changes).
+  const scrollPresetId = useScrollSelector<CameraPresetId>(
+    (st) => resolveCameraShot(MATCH_SECTIONS, st.globe, st.enter, 16 / 10).presetId,
+    "globe-elgon"
+  );
+  const [rigPresetId, setRigPresetId] = useState<CameraPresetId | null>(null);
+  const activePresetId: CameraPresetId = forcedPreset ?? rigPresetId ?? scrollPresetId;
 
   if (!webglAvailable || (reducedMotion && !forcedPreset)) {
-    return <StillFallback presetId={activePresetId} />;
+    return <StillFallback presetId={forcedPreset ?? scrollPresetId} />;
   }
-
-  const aerial = CAMERA_PRESETS.aerial;
-  const globeState = sampleGlobeToStadiumTransition(
-    forcedPreset === "globe-elgon"
-      ? 0
-      : forcedPreset || activeSectionId !== "pre-match"
-      ? 1
-      : section0Progress,
-    aerial.position,
-    aerial.target
-  );
 
   const preserveBuffer =
     Boolean(stillCaptureMode) ||
@@ -305,30 +290,19 @@ export function StadiumCanvas({
         />
 
         <CameraRig
-          activeSectionId={activeSectionId}
-          section0Progress={section0Progress}
           forcedPreset={forcedPreset}
-          isMobile={isMobile}
+          onPresetChange={debugEnabled ? setRigPresetId : undefined}
         />
 
-        <GlobeIntro
-          opacity={globeState.globeOpacity}
-          quaternion={globeState.globeQuaternion}
-          sinkY={globeState.globeSinkY}
-        />
+        <GlobeIntro forcedPreset={forcedPreset} />
 
         <group ref={stadiumGroupRef} name="stadium-root">
           <MemoPitchMesh lowDetail={isMobile} />
           <MemoStandsAndLights lowDetail={isMobile} />
-          <InSceneFormation
-            visible={showFormation}
-            showLabels={showFormation}
-            revealProgress={teamSheetProgress}
-            compactLabels={isMobile}
-          />
+          <InSceneFormation mode={formation} compactLabels={isMobile} />
           <InScenePassingMove visible={showPassingMove} showLabels={showPassingMove} />
         </group>
-        <StadiumFadeSync groupRef={stadiumGroupRef} opacity={globeState.stadiumOpacity} />
+        <StadiumFadeSync groupRef={stadiumGroupRef} forcedPreset={forcedPreset} />
       </Canvas>
     </div>
   );

@@ -1,12 +1,23 @@
 import type { CameraPresetId } from "@/lib/sections/registry";
 
-export interface CameraPreset {
+export type Vec3 = [number, number, number];
+
+export interface CameraFrame {
+  position: Vec3;
+  target: Vec3;
+  /** Vertical field of view in degrees. */
+  fov: number;
+}
+
+export interface CameraPreset extends CameraFrame {
   id: CameraPresetId;
   label: string;
-  position: [number, number, number];
-  target: [number, number, number];
-  fov: number;
   replayOnly?: boolean;
+  /**
+   * Optional frame for portrait viewports (aspect < 1). Presets without one
+   * keep their landscape frame and widen the FOV with `fitFovToAspect`.
+   */
+  portrait?: CameraFrame;
 }
 
 /**
@@ -20,7 +31,7 @@ export const DUSK_SUN_POSITION: [number, number, number] = [-135, 6, 35];
 export const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
   "globe-elgon": {
     id: "globe-elgon",
-    label: "Globe — Mount Elgon",
+    label: "Globe, Mount Elgon",
     // Initial frame of the continuous globe-to-stadium spline (computed dynamically in geo.ts)
     position: [280, 120, 260],
     target: [0, -240, 0],
@@ -70,10 +81,17 @@ export const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
   },
   "behind-goal-south": {
     id: "behind-goal-south",
-    label: "High behind-goal (South)",
-    position: [0, 28, 76],
-    target: [0, 0, -8],
-    fov: 50,
+    label: "High behind-goal (South, own goal)",
+    // Team sheet frame: own goal at the bottom, attacking up the screen (BRIEF 6.4).
+    position: [0, 64, 94],
+    target: [0, 0, 4],
+    fov: 40,
+    // Portrait: steeper and higher so the full back four fits a 390 px width.
+    portrait: {
+      position: [0, 102, 60],
+      target: [0, 0, 8],
+      fov: 60,
+    },
   },
   "behind-goal-north": {
     id: "behind-goal-north",
@@ -84,7 +102,7 @@ export const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
   },
   reverse: {
     id: "reverse",
-    label: "Reverse angle (East stand — Replay only)",
+    label: "Reverse angle (East stand, replay only)",
     position: [66, 26, 0],
     target: [0, 0, 0],
     fov: 46,
@@ -98,6 +116,31 @@ export const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
     fov: 46,
   },
 };
+
+/** Narrowest aspect a landscape frame is designed for. */
+export const MIN_DESIGN_ASPECT = 0.62;
+
+/**
+ * Widens a landscape preset's vertical FOV on narrow viewports so its
+ * horizontal coverage never drops below what it shows at MIN_DESIGN_ASPECT.
+ */
+export function fitFovToAspect(fovDeg: number, aspect: number): number {
+  if (!(aspect > 0) || aspect >= MIN_DESIGN_ASPECT) return fovDeg;
+  const half = (fovDeg * Math.PI) / 360;
+  const widened = 2 * Math.atan((Math.tan(half) * MIN_DESIGN_ASPECT) / aspect);
+  return Math.min(75, (widened * 180) / Math.PI);
+}
+
+/** Resolves the frame a preset uses at a given viewport aspect. */
+export function getPresetFrame(id: CameraPresetId, aspect: number): CameraFrame {
+  const preset = CAMERA_PRESETS[id];
+  if (aspect < 1 && preset.portrait) return preset.portrait;
+  return {
+    position: preset.position,
+    target: preset.target,
+    fov: fitFovToAspect(preset.fov, aspect),
+  };
+}
 
 export function getCameraPreset(id: CameraPresetId): CameraPreset {
   return CAMERA_PRESETS[id];

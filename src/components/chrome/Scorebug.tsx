@@ -1,33 +1,47 @@
 "use client";
 
+import { useLenis } from "lenis/react";
 import { useEffect, useId, useRef, useState } from "react";
 import { formatMatchClock } from "@/lib/sections/clock";
 import { MATCH_SECTIONS, type MatchSectionDefinition } from "@/lib/sections/registry";
+import { useScrollSelector } from "@/lib/scroll/useScrollSelector";
+
+/** Globe progress at which the scorebug arrives with the stadium. */
+const SCOREBUG_GLOBE_THRESHOLD = 0.78;
 
 interface ScorebugProps {
-  activeSectionId: string;
-  phaseProgress: number;
-  visible?: boolean;
-  onSelectSection?: (section: MatchSectionDefinition) => void;
+  /** Always show (reduced motion, preset previews). Otherwise it appears as the stadium arrives. */
+  forceVisible?: boolean;
 }
 
-export function Scorebug({
-  activeSectionId,
-  phaseProgress,
-  visible = true,
-  onSelectSection,
-}: ScorebugProps) {
+/**
+ * Broadcast scorebug and section navigation. Reads section and clock state
+ * from the scroll store, and scrolls through Lenis so navigation uses the same
+ * easing as the wheel (and the camera rig follows the same path).
+ */
+export function Scorebug({ forceVisible = false }: ScorebugProps) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const lenis = useLenis();
 
+  const activeSectionId = useScrollSelector((s) => s.activeSectionId, MATCH_SECTIONS[0].id);
   const activeSection =
     MATCH_SECTIONS.find((s) => s.id === activeSectionId) ?? MATCH_SECTIONS[0];
-
-  const clock = formatMatchClock({
-    phase: activeSection.phase,
-    phaseProgress,
-  });
+  // The clock string is the subscribed value, so the bug re-renders once per displayed change.
+  const clock = useScrollSelector(
+    (s) =>
+      formatMatchClock({
+        phase: (MATCH_SECTIONS.find((m) => m.id === s.activeSectionId) ?? MATCH_SECTIONS[0]).phase,
+        phaseProgress: s.phaseProgress,
+      }),
+    formatMatchClock({ phase: "pre_match", phaseProgress: 0 })
+  );
+  const arrived = useScrollSelector(
+    (s) => s.activeSectionId !== "pre-match" || s.globe >= SCOREBUG_GLOBE_THRESHOLD,
+    false
+  );
+  const visible = forceVisible || arrived;
 
   useEffect(() => {
     if (!open) return;
@@ -43,14 +57,14 @@ export function Scorebug({
 
   function handleSelect(section: MatchSectionDefinition) {
     setOpen(false);
-    if (onSelectSection) {
-      onSelectSection(section);
-      return;
-    }
     const target = document.getElementById(section.id);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!target) return;
+    if (lenis) {
+      lenis.scrollTo(target, { duration: 1.6 });
+    } else {
+      target.scrollIntoView({ behavior: "auto", block: "start" });
     }
+    target.focus({ preventScroll: true });
   }
 
   return (

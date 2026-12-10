@@ -1,13 +1,13 @@
 "use client";
 
 import { Html } from "@react-three/drei";
-import { STARTING_XI, type FormationLine } from "@/lib/pitch/formation";
+import type { FormationMode } from "@/components/stadium/StadiumCanvas";
+import { FORMATION_LINES, revealedLineCount, STARTING_XI } from "@/lib/pitch/formation";
+import { useScrollSelector } from "@/lib/scroll/useScrollSelector";
 
 interface InSceneFormationProps {
-  visible?: boolean;
-  showLabels?: boolean;
-  /** Scroll progress [0, 1] for back-to-front line-by-line reveal. Default: 1 (all visible). */
-  revealProgress?: number;
+  /** `auto`: shown once the team sheet scrolls in, revealed back to front by scroll. */
+  mode?: FormationMode;
   /** Compact pills for narrow mobile viewports (390px) to prevent overlap. */
   compactLabels?: boolean;
 }
@@ -19,25 +19,23 @@ const HALO_ARGS_LEVI: [number, number, number] = [2.14, 2.32, 32];
 const CIRCLE_ARGS_LEVI: [number, number] = [1.7, 32];
 const FORMATION_GROUP_POS: [number, number, number] = [0, 0.08, 0];
 
-const LINE_THRESHOLDS: Record<FormationLine, number> = {
-  gk: 0.0,
-  defence: 0.18,
-  midfield: 0.42,
-  attack: 0.68,
-};
-
 export function InSceneFormation({
-  visible = true,
-  showLabels = true,
-  revealProgress = 1,
+  mode = "auto",
   compactLabels = false,
 }: InSceneFormationProps) {
+  // Coarse subscriptions: re-render only when visibility or the revealed line count changes.
+  const autoVisible = useScrollSelector((s) => (s.enter["team-sheet"] ?? 0) > 0.35, false);
+  const autoLines = useScrollSelector((s) => revealedLineCount(s.reveal["team-sheet"] ?? 0), 0);
+
+  const visible = mode === "on" || (mode === "auto" && autoVisible);
+  const linesShown = mode === "on" ? FORMATION_LINES.length : autoLines;
+  const showLabels = visible;
   if (!visible) return null;
 
   return (
     <group name="in-scene-formation" position={FORMATION_GROUP_POS}>
       {STARTING_XI.map((slot) => {
-        if (revealProgress < LINE_THRESHOLDS[slot.line]) {
+        if (FORMATION_LINES.indexOf(slot.line) >= Math.max(1, linesShown)) {
           return null;
         }
 
@@ -71,7 +69,7 @@ export function InSceneFormation({
               <Html
                 position={[0, 0.65, 0]}
                 center
-                distanceFactor={compactLabels ? 86 : 70}
+                distanceFactor={compactLabels ? 86 : 100}
                 zIndexRange={[10, 0]}
               >
                 <div

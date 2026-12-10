@@ -19,12 +19,22 @@ export type CameraPresetId =
   | "reverse"
   | "dusk";
 
+/**
+ * How the camera arrives at a section's preset as the section scrolls in.
+ * - `globe`: Section 0 only. The globe-to-stadium move, ending on `aerial`.
+ * - `scrub`: eased move from the previous pose, tied 1:1 to scroll.
+ * - `cut`:   hard cut at the midpoint of the entry window (live broadcast cut).
+ */
+export type CameraTransition = "globe" | "scrub" | "cut";
+
 export interface MatchSectionDefinition {
   id: string;
   label: string;
   shortLabel: string;
   phase: MatchPhase;
+  /** Camera preset this section settles on (docs/SHOTLIST.md). */
   defaultPreset: CameraPresetId;
+  cameraTransition: CameraTransition;
   implementedInSlice: boolean;
 }
 
@@ -40,6 +50,7 @@ export const MATCH_SECTIONS: readonly MatchSectionDefinition[] = [
     shortLabel: "PRE",
     phase: "pre_match",
     defaultPreset: "aerial",
+    cameraTransition: "globe",
     implementedInSlice: true,
   },
   {
@@ -48,6 +59,7 @@ export const MATCH_SECTIONS: readonly MatchSectionDefinition[] = [
     shortLabel: "XI",
     phase: "pre_match",
     defaultPreset: "aerial",
+    cameraTransition: "scrub",
     implementedInSlice: true,
   },
   {
@@ -55,7 +67,8 @@ export const MATCH_SECTIONS: readonly MatchSectionDefinition[] = [
     label: "Team sheet",
     shortLabel: "4-3-3",
     phase: "pre_match",
-    defaultPreset: "main",
+    defaultPreset: "behind-goal-south",
+    cameraTransition: "scrub",
     implementedInSlice: true,
   },
   {
@@ -64,6 +77,7 @@ export const MATCH_SECTIONS: readonly MatchSectionDefinition[] = [
     shortLabel: "1H",
     phase: "first_half",
     defaultPreset: "main",
+    cameraTransition: "cut",
     implementedInSlice: false,
   },
   {
@@ -72,6 +86,7 @@ export const MATCH_SECTIONS: readonly MatchSectionDefinition[] = [
     shortLabel: "HT",
     phase: "half_time",
     defaultPreset: "tight",
+    cameraTransition: "scrub",
     implementedInSlice: false,
   },
   {
@@ -80,6 +95,7 @@ export const MATCH_SECTIONS: readonly MatchSectionDefinition[] = [
     shortLabel: "2H",
     phase: "second_half",
     defaultPreset: "aerial",
+    cameraTransition: "scrub",
     implementedInSlice: false,
   },
   {
@@ -88,6 +104,7 @@ export const MATCH_SECTIONS: readonly MatchSectionDefinition[] = [
     shortLabel: "HOME",
     phase: "second_half",
     defaultPreset: "aerial",
+    cameraTransition: "scrub",
     implementedInSlice: false,
   },
   {
@@ -96,6 +113,7 @@ export const MATCH_SECTIONS: readonly MatchSectionDefinition[] = [
     shortLabel: "+MIN",
     phase: "stoppage",
     defaultPreset: "tight",
+    cameraTransition: "scrub",
     implementedInSlice: false,
   },
   {
@@ -104,6 +122,7 @@ export const MATCH_SECTIONS: readonly MatchSectionDefinition[] = [
     shortLabel: "FT",
     phase: "full_time",
     defaultPreset: "dusk",
+    cameraTransition: "scrub",
     implementedInSlice: false,
   },
 ] as const;

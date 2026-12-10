@@ -88,6 +88,11 @@ export function buildEarthSpaceArcPoints(
   return pts;
 }
 
+/** Share of the Elgon-to-DeLand rotation completed at Section 0 progress t. */
+export function globeRotationShare(t: number): number {
+  return smootherstep(Math.min(1, Math.max(0, t) / 0.88));
+}
+
 /**
  * Computes both the globe's rotation quaternion and the level-horizon camera
  * pose for Section 0 progress t in [0, 1].
@@ -99,7 +104,9 @@ export function buildEarthSpaceArcPoints(
 export function sampleGlobeToStadiumTransition(
   tRaw: number,
   aerialPos: [number, number, number],
-  aerialTarget: [number, number, number]
+  aerialTarget: [number, number, number],
+  /** Scales the opening camera distance (portrait viewports pull back to show more globe). */
+  startDistanceScale = 1
 ): {
   globeQuaternion: THREE.Quaternion;
   globeSinkY: number;
@@ -110,13 +117,13 @@ export function sampleGlobeToStadiumTransition(
   cameraTarget: THREE.Vector3;
 } {
   const t = Math.max(0, Math.min(1, tRaw));
-  const easeGlobe = smootherstep(Math.min(1, t / 0.88));
+  const easeGlobe = globeRotationShare(t);
   const easeCamera = smootherstep(t);
 
   const globeQuaternion = Q_ELGON_TOP.clone().slerp(Q_DELAND_TOP, easeGlobe);
 
   // Camera glides continuously from high above Mount Elgon down to `aerial`
-  const startPos = new THREE.Vector3(0, 290, 165);
+  const startPos = new THREE.Vector3(0, 290, 165).multiplyScalar(startDistanceScale);
   const startTarget = new THREE.Vector3(0, -18, 0);
   const endPos = new THREE.Vector3(...aerialPos);
   const endTarget = new THREE.Vector3(...aerialTarget);

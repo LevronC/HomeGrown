@@ -13,6 +13,9 @@
   --rule-strong: rgba(0, 0, 0, 0.15);
   --ease-out-expo: cubic-bezier(0.25, 0.1, 0.25, 1);
   --ease-ui: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-reveal: 0.8s;
+  --duration-wipe: 0.6s;
+  --stagger: 100ms;
 }
 
 @theme inline {
@@ -26,10 +29,11 @@
   --color-hatter: var(--hatter-green);
   --font-sans: var(--font-hanken), Helvetica, Arial, sans-serif;
   --font-broadcast: var(--font-barlow), sans-serif;
+  --shadow-hero: 0 24px 80px rgba(0, 0, 0, 0.16);
 }
 
+/* No CSS smooth scrolling: Lenis owns scroll easing, and the two fight. */
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -77,8 +81,38 @@ body {
   border-radius: 9999px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+/* Lenis recommended base styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+/*
+ * Shared reveal motion (components/overlays/primitives.tsx).
+ * Hidden states apply only when scripts run and motion is allowed, so content
+ * is never stuck invisible without JS or with prefers-reduced-motion.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* Mask-and-rise, never opacity: text is at full contrast whenever it shows. */
+  .reveal[data-revealed="false"] .reveal-item {
+    transform: translateY(24px);
+    clip-path: inset(0 0 100% 0);
+  }
+  .reveal .reveal-item {
+    clip-path: inset(-4px -4px -4px -4px);
+    transition:
+      clip-path var(--duration-reveal) var(--ease-out-expo),
+      transform var(--duration-reveal) var(--ease-out-expo);
+    transition-delay: calc(var(--i, 0) * var(--stagger) + 120ms);
+  }
+  .reveal-wipe[data-revealed="false"] > .reveal-surface {
+    clip-path: inset(0 100% 0 0 round 16px);
+  }
+  .reveal-wipe > .reveal-surface {
+    clip-path: inset(0 0 0 0 round 16px);
+    transition: clip-path var(--duration-wipe) var(--ease-ui);
   }
 }

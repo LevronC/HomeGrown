@@ -1,17 +1,20 @@
 import { PlayerPortrait, type PortraitMode } from "@/components/splat/PlayerPortrait";
+import { Eyebrow, Panel, Reveal, RevealItem } from "./primitives";
 
 export interface StatMetric {
+  /** Figure as shown. Before/after figures use "→" (matches content.ts); ranges use "to". */
   value: string;
   unit?: string;
   label: string;
 }
 
+// Source: ~/Cheptoyek_Levi_Portfolio/src/content.ts impactStrip (L212-229) and CONTENT.md section 1.
 const HEADLINE_METRICS: readonly StatMetric[] = [
-  { value: "409", label: "Automated tests (Gripper)" },
-  { value: "202", label: "CI tests (Mukwano)" },
-  { value: "30 to 12", unit: "min", label: "Ticket resolution (AdventHealth)" },
-  { value: "10% to 60%", label: "Test coverage raised (AdventHealth)" },
-  { value: "111 to 130", unit: "ms", label: "p99 hybrid search, 50k chunks (Gripper)" },
+  { value: "30 → 12", unit: "min", label: "IT ticket resolution with the RAG assistant (AdventHealth)" },
+  { value: "10% → 60%", label: "Test coverage raised on internal tools (AdventHealth)" },
+  { value: "111 to 130", unit: "ms", label: "p99 hybrid search latency range, 50k chunks (Gripper)" },
+  { value: "202", label: "Unit, integration and E2E tests in CI (Mukwano)" },
+  { value: "409", label: "Automated tests in the backend suite (Gripper)" },
 ];
 
 interface LineupCardProps {
@@ -19,67 +22,93 @@ interface LineupCardProps {
   portraitSrc?: string | null;
 }
 
-export function LineupCard({
-  portraitMode = "photo",
-  portraitSrc = null,
-}: LineupCardProps) {
+/** Section 1 broadcast lineup card. Wipes in left to right, then staggers its lines. */
+export function LineupCard({ portraitMode = "photo", portraitSrc = null }: LineupCardProps) {
   return (
-    <div className="rounded-2xl border border-black/10 bg-white p-6 shadow-[0_24px_80px_rgba(0,0,0,0.12)] sm:p-8">
-      <div className="grid gap-6 border-b border-black/10 pb-6 md:grid-cols-[220px_1fr] md:items-center">
-        <PlayerPortrait
-          mode={portraitMode}
-          photoSrc={portraitSrc}
-          className="mx-auto max-w-[220px] md:mx-0"
-        />
+    <Reveal variant="wipe">
+      <Panel className="p-5 sm:p-8">
+        <div className="grid grid-cols-[96px_1fr] items-start gap-4 border-b border-black/10 pb-5 sm:grid-cols-[160px_1fr] sm:gap-6 sm:pb-6 md:grid-cols-[200px_1fr] md:items-center">
+          <RevealItem index={0}>
+            <PlayerPortrait mode={portraitMode} photoSrc={portraitSrc} />
+          </RevealItem>
 
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stetson sm:text-sm">
-                01 · Team News · Central Midfielder
-              </p>
-              <h2 className="mt-2 text-3xl font-medium tracking-tight text-black sm:text-5xl">
-                Levi Cheptoyek
-              </h2>
-              <p className="mt-2 text-base text-muted sm:text-lg">
-                Stetson University · Computer Science · Class of 2028
-              </p>
-              <p className="mt-1 text-sm text-muted">
-                Minors: Finance, Civic and Social Responsibility
-              </p>
-            </div>
+          <div className="min-w-0">
+            <RevealItem index={1} className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <Eyebrow>
+                  01 · Team news
+                  <span className="hidden sm:inline"> · Central midfielder</span>
+                </Eyebrow>
+                <h2
+                  id="team-news-heading"
+                  className="mt-2 text-2xl font-medium leading-tight tracking-tight text-black sm:text-5xl"
+                >
+                  Levi Cheptoyek
+                </h2>
+                <p className="mt-1 text-sm text-muted sm:hidden">Central midfielder</p>
+              </div>
+              <div
+                aria-label="Squad number 27"
+                role="img"
+                className="font-broadcast tabular-nums-broadcast inline-flex h-11 min-w-11 shrink-0 items-center justify-center rounded-xl bg-hatter px-2 text-3xl font-bold leading-none text-black sm:h-16 sm:min-w-16 sm:rounded-2xl sm:px-4 sm:text-5xl"
+              >
+                27
+              </div>
+            </RevealItem>
 
-            <div
-              aria-label="Squad number 27"
-              className="font-broadcast tabular-nums-broadcast inline-flex h-16 min-w-16 items-center justify-center rounded-2xl bg-hatter px-4 text-5xl font-bold leading-none text-black"
-            >
-              27
-            </div>
+            <RevealItem index={2} className="mt-3 hidden sm:block">
+              <StudyLines />
+            </RevealItem>
           </div>
 
-          <p className="mt-5 border-t border-black/10 pt-4 text-base leading-relaxed text-black sm:text-lg">
-            Backend, AI retrieval and fintech systems.
-          </p>
+          <RevealItem index={2} className="col-span-2 sm:hidden">
+            <StudyLines />
+          </RevealItem>
+
+          <RevealItem
+            index={3}
+            className="col-span-2 border-t border-black/10 pt-4 md:col-span-1 md:col-start-2"
+          >
+            <p className="text-base leading-relaxed text-black sm:text-lg">
+              Backend, AI retrieval and fintech systems.
+            </p>
+          </RevealItem>
         </div>
-      </div>
 
-      <dl className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-        {HEADLINE_METRICS.map((item) => (
-          <div key={item.label} className="border-t border-black/10 pt-3 sm:border-t-0 sm:pt-0">
-            <dt className="font-broadcast tabular-nums-broadcast text-2xl font-semibold leading-none text-stetson sm:text-3xl">
-              {item.value}
-              {item.unit ? (
-                <span className="ml-1 text-lg font-semibold text-stetson">
-                  {item.unit}
-                </span>
-              ) : null}
-            </dt>
-            <dd className="mt-1.5 text-xs leading-snug text-muted">
-              {item.label}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </div>
+        <RevealItem index={4}>
+          <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-4 sm:mt-6 sm:grid-cols-3 lg:grid-cols-5">
+            {HEADLINE_METRICS.map((item, i) => (
+              <div
+                key={item.label}
+                className={`flex flex-col-reverse justify-end border-t border-black/10 pt-3 ${
+                  i === HEADLINE_METRICS.length - 1 ? "col-span-2 sm:col-span-1" : ""
+                }`}
+              >
+                <dt className="mt-1.5 text-xs leading-snug text-muted">{item.label}</dt>
+                <dd className="font-broadcast tabular-nums-broadcast whitespace-nowrap text-2xl font-semibold leading-none text-stetson sm:text-3xl">
+                  {item.value}
+                  {item.unit ? (
+                    <span className="ml-1 text-base font-semibold text-stetson sm:text-lg">
+                      {item.unit}
+                    </span>
+                  ) : null}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </RevealItem>
+      </Panel>
+    </Reveal>
+  );
+}
+
+function StudyLines() {
+  return (
+    <>
+      <p className="text-sm text-muted sm:text-lg">
+        Stetson University · Computer Science · Class of 2028
+      </p>
+      <p className="mt-1 text-sm text-muted">Minors: Finance, Civic and Social Responsibility</p>
+    </>
   );
 }

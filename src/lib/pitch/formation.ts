@@ -131,3 +131,30 @@ export const BENCH_SUBSTITUTES: readonly string[] = [
   "D3.js",
   "Bash",
 ] as const;
+
+/** Back-to-front reveal: scroll share of the team-sheet reveal at which each line appears. */
+export const LINE_REVEAL_THRESHOLDS: Record<FormationLine, number> = {
+  gk: 0.0,
+  defence: 0.18,
+  midfield: 0.42,
+  attack: 0.68,
+};
+
+export const FORMATION_LINES: readonly FormationLine[] = ["gk", "defence", "midfield", "attack"];
+
+/** Line headings, readable without the metaphor (BRIEF.md 6.4, CONTENT.md section 2). */
+export const LINE_LABELS: Record<FormationLine, { title: string; role: string }> = {
+  gk: { title: "Goalkeeper", role: "Last line of defence: testing and security" },
+  defence: { title: "Back four", role: "The foundation: data and infrastructure" },
+  midfield: { title: "Midfield", role: "Links everything: data access and backend" },
+  attack: { title: "Front three", role: "Where results show: interfaces and AI" },
+};
+
+export function isLineRevealed(line: FormationLine, revealProgress: number): boolean {
+  return revealProgress >= LINE_REVEAL_THRESHOLDS[line];
+}
+
+/** Number of lines revealed at a given progress (0 to 4), for coarse subscriptions. */
+export function revealedLineCount(revealProgress: number): number {
+  return FORMATION_LINES.filter((l) => isLineRevealed(l, revealProgress)).length;
+}

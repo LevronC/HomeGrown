@@ -23,7 +23,7 @@ const barlowCondensed = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Matchday 27 — Levi Cheptoyek",
+  title: "Matchday 27 · Levi Cheptoyek",
   description:
     "Matchday portfolio for Levi Cheptoyek at Spec Martin Stadium, DeLand, Florida.",
   robots: {
