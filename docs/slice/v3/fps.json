@@ -1,0 +1,20 @@
+{
+  "capturedAt": "2026-12-10T05:17:48.747Z",
+  "note": "Headless Chromium, Metal ANGLE. Regression signal only.",
+  "runs": {
+    "390": {
+      "cpuThrottle": 4,
+      "dpr": 2,
+      "globeMove": 60,
+      "globeMoveMs": 3385,
+      "teamSheet": 60
+    },
+    "1440": {
+      "cpuThrottle": 1,
+      "dpr": 1,
+      "globeMove": 60,
+      "globeMoveMs": 7833,
+      "teamSheet": 60
+    }
+  }
+}

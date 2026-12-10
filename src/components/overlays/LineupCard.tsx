@@ -14,7 +14,9 @@ const HEADLINE_METRICS: readonly StatMetric[] = [
   { value: "10% → 60%", label: "Test coverage raised on internal tools (AdventHealth)" },
   { value: "111 to 130", unit: "ms", label: "p99 hybrid search latency range, 50k chunks (Gripper)" },
   { value: "202", label: "Unit, integration and E2E tests in CI (Mukwano)" },
-  { value: "409", label: "Automated tests in the backend suite (Gripper)" },
+  // 409 collected; CI runs 407 on every push against real Postgres + pgvector and Redis
+  // (refs/GRIPPER/.github/workflows/ci.yml), the 2 real-model tests on manual dispatch.
+  { value: "409", unit: "tests", label: "Backend suite, integration on real Postgres, pgvector and Redis (Gripper)" },
 ];
 
 interface LineupCardProps {

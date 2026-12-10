@@ -1,12 +1,12 @@
 # Matchday 27: Vertical Slice Review (Sections 0 to 2)
 
-> **Status: INTERIM (Phase 3, 2026-12-09).** No outside reviewers yet. This round is a strict self-review against `docs/BRIEF.md` plus Levi's own notes. Reviewer rows stay pending until real feedback arrives; a later pass will merge it in.
+> **Status: INTERIM (Phase 3, 2026-12-09; round 2 decisions applied 2026-12-10).** No outside reviewers yet. This round is a strict self-review against `docs/BRIEF.md` plus Levi's own notes. Reviewer rows stay pending until real feedback arrives; a later pass will merge it in.
 
 - **Preview URL:** `[DEPLOY PREVIEW URL PLACEHOLDER — noindex]`
 - **Branch:** `phase-3-review` (from `phase-2-slice`)
 - **Scope under review:** Sections 0 (`Pre-match`), 1 (`Team news`), and 2 (`Team sheet`). Sections 3 to 8 are placeholders.
 - **How to test:** Send the link to 2 or 3 people with design taste. Watch them scroll without explaining anything. Note where they pause, squint, or skip.
-- **After capture:** `docs/slice/v2/` (videos, contact sheets, key stills, headless fps). Regenerate with `node scripts/capture-slice.mjs --out docs/slice/v2`.
+- **After capture:** `docs/slice/v3/` (current), `docs/slice/v3/before/` (pre-handover-rework), `docs/slice/v2/` (first interim pass). Regenerate with `node scripts/capture-slice.mjs --out docs/slice/v3`.
 
 ---
 
@@ -77,12 +77,12 @@ Effort: **S** under an hour, **M** a few hours, **L** a day or more, or needs Le
 
 | # | BRIEF | Finding | Change | Effort | Status |
 |---|---|---|---|---|---|
-| V1 | 2.2, 4 (row 1) | **The portrait is a studio headshot in suit and tie on a mottled backdrop.** The brief asks for Levi in kit (splat, or a kit photo meanwhile). It also clashes with the matte editorial look. | Needs a kit photo or the splat capture. Interim: smaller frame (96 px on phones) so it reads as a lineup thumbnail, not a hero image. | L | **Waiting** |
+| V1 | 2.2, 4 (row 1) | **The portrait is a studio headshot in suit and tie on a mottled backdrop.** The brief asks for Levi in kit (splat, or a kit photo meanwhile). It also clashes with the matte editorial look. | **Decision (round 2):** keep it as a placeholder. Levi will supply a kit photo at `capture/photo/levi.jpg`; then re-run `scripts/prep-portrait.mjs` and recapture. As of 2026-12-10 the file there is still the suit headshot, so nothing has been re-run. | L | **Waiting on photo** |
 | V2 | 3.3 | The team sheet was a grid of 11 near-identical rounded cards with a badge each: one step from the banned bento grid, and it duplicated the in-scene labels. | Replaced with an editorial printed team sheet: four columns (one per line), hairline rules, one highlighted row for No. 27. | M | Done |
 | V3 | 3.5, 5 | The arrival card scrolled up under the scorebug and Quick view at both widths, because it sat at the bottom of a tall section and its fade finished as it left. | **System:** `SceneCaption` (pinned captions faded by scroll progress) on a sticky stage. Captions can no longer collide with the chrome. Sections 3 to 8 reuse it. | M | Done |
 | V4 | 3.1 | Card styles were ad hoc per section, and the hero shadow (`0.12`) drifted from the token (`0.16`). | **System:** `Panel` (hero, quiet), `Eyebrow`, `Reveal` and `RevealItem` primitives; `--shadow-hero`, `--duration-reveal`, `--duration-wipe` and `--stagger` tokens. | S | Done |
 | V5 | 1.1 | The lineup card had no reveal: it just scrolled in, though the reveal is the payoff of the opening. | Broadcast graphic wipe (left to right, 600 ms) and a 100 ms stagger of name, number, study lines and stats. Items rise out of a mask rather than fade, so text is never at reduced contrast mid-motion. | S | Done |
-| V6 | 3.5 | **Globe-to-stadium handover.** For about 15% of section 0 the stadium fades in as translucent plates over the globe (see `docs/slice/v2/slice-1440.webm` at about 5 to 6 s). Depth writes are now kept on during the fade, which removes the X-ray look through the stands, but it still reads as two transparent layers, not a camera arriving. | Proposal: replace the opacity crossfade with a reveal that never makes the stadium translucent (the ground grows in from the centre mark under the camera, or a short paper-coloured dissolve). It is the first-15-seconds moment (1.1 priority 1), so it should be your call. | L | **Waiting** |
+| V6 | 3.5 | **Globe-to-stadium handover.** For about 15% of section 0 the stadium faded in as translucent plates over the globe (`docs/slice/v3/handover-before-1440.jpg`). | **Reworked (round 2), per Levi's direction.** See 4.8. | L | Done |
 | V7 | 3.3 | Banned list: no purple, glow, glassmorphism, emoji or banned words in `src/`. Em dashes were in the page `<title>` ("Matchday 27 — Levi Cheptoyek") and two preset labels. | Replaced with "·" and commas. | S | Done |
 | V8 | 4 | On phones the globe opening was so close that it read as a map of outlines, with no arc or destination in view. | **System:** portrait viewports pull the globe camera back (x1.75), and landscape presets widen their FOV below aspect 0.62 (`fitFovToAspect`). | S | Done |
 
@@ -107,7 +107,7 @@ Effort: **S** under an hour, **M** a few hours, **L** a day or more, or needs Le
 | F4 | 6.2 | Clock: pre-match shows "KO 4:40 PM" with no running clock, and the first-half clock starts at 0:00 (unit-tested). The scorebug reads "PM" while copy uses "p.m.": compact broadcast style vs. editorial style. Acceptable. | None. | n/a | n/a |
 | F5 | 6.5 | Camera grammar: every live-play preset stays West (tested). `reverse` is replay-only. The team sheet now uses a high behind-goal camera, which the grammar allows. | None. | n/a | n/a |
 | F6 | 6.4 vs CONTENT.md | The midfield is "Data Layer" (DM: SQL, Prisma, SQLAlchemy, Redis) plus backend, per Levi's Section E slot updates. 6.4 says midfield is "backend and product" and puts D3 up front, but D3 is on the bench. The code follows CONTENT.md (Levi's later decision). | Line heading reads "Links everything: data access and backend". Brief edit proposed (5.2). | S | Done (brief edit waiting) |
-| F7 | 2.5 | "409" automated tests (Gripper) is a measured count (CONTENT.md), but `content.ts` says "400+" and the resume "401". BRIEF 4 says the portfolio repo wins on conflict. | Kept "409", moved last in the strip. **[CONFIRM: use 409 and update `content.ts`, or show "400+"?]** | S | **Waiting** |
+| F7 | 2.5 | "409" automated tests (Gripper) is a measured count (CONTENT.md), but `content.ts` says "400+" and the resume "401". BRIEF 4 says the portfolio repo wins on conflict. | **Decision rule (round 2):** "409 tests" if GRIPPER's CI runs the integration tests against real Postgres + pgvector and Redis, else "400+ tests". It does (see 4.9), so the strip shows **409 tests**. Levi updates `content.ts`. | S | Done |
 
 ### 4.6 Readability at 390 px
 
@@ -121,9 +121,35 @@ Effort: **S** under an hour, **M** a few hours, **L** a day or more, or needs Le
 - **Easing:** easing is now consistent. Camera uses smootherstep on scroll with a damped follow (rate 14/s). DOM uses the DESIGN_TOKENS curves: reveal 0.8 s `--ease-out-expo`, wipe 0.6 s `--ease-ui`, stagger 100 ms. The scorebug still uses `--ease-out-expo` at 500 ms (header token).
 - **Scroll/camera disconnect:** the one disconnected moment, team news to team sheet, is fixed (P1). The remaining weak moment is the handover (V6).
 
+### 4.8 Handover rework (round 2)
+
+The direction: no see-through stadium at any point; the globe blends into the ground; the stadium assembles on scroll; the globe is gone before any stadium geometry shows; the camera stays level with no speed bumps.
+
+- **Globe (`GlobeIntro.tsx`, `groundBlend.ts`):** every globe material is opaque. Over `t = 0.48 to 0.64` a shader mixes each globe pixel's *colour* into the plinth colour at the point where the view ray meets the ground. At `t = 0.64` the globe is exactly ground-coloured and is hidden, so the swap to the real plinth is pixel-identical. Measured frame-to-frame change through the swap stays within video-codec noise (no pop).
+- **Assembly (`handover.ts`, `HandoverSync` in `StadiumCanvas.tsx`):** pitch surface grows from the centre mark (`0.64 to 0.72`); Law 1 lines draw centre first, then outward along `|z| + 0.35|x|`, so the centre circle and halfway line come first and the goal lines last, all drawn progressively (`0.70 to 0.82`); stands and goals extrude up from the ground (`0.78 to 0.90`); floodlights rise last (`0.88 to 0.97`). All stages scale from zero and are pure functions of scroll, so it reverses exactly.
+- **Opacity:** the old `applyStadiumOpacity` crossfade is gone. Goal nets, previously 18%-opacity planes, are now an opaque wire mesh. The one non-opaque material left is the shadow catcher (a `ShadowMaterial` that only darkens the ground where stands cast shadows). It isn't stadium geometry and the probe exempts it by name.
+- **Camera:** unchanged single quintic descent to `aerial`, and the globe now finishes turning by `t = 0.60`. A new test checks the descent speed rises once and falls once (no speed bumps).
+- **Gate:** `check:transitions` now also reads a scene-graph probe on every step (180 steps). It fails if globe and stadium geometry are both on screen, or if any visible globe or stadium material is transparent or below opacity 1. Section 0 is now sampled over its pinned range, so all 120 steps fall inside the move. Result: 0 failures.
+- **Captions and scorebug:** retimed to the assembly (arrival caption `0.88 to 0.98`, scorebug from `0.92`). Pinned stage 230 to 270 svh to give the assembly room.
+- **Observed, not changed:** as the globe finishes blending there is a brief, near-blank paper beat (a fraction of a second at capture pace, `handover-after-1440.jpg` frame 7) before the pitch surface appears. It passes the paper-share gate (max 35.6%) because of the plinth tint. Starting the pitch surface slightly earlier would shorten it, but that would mean overlapping the globe, which your rule forbids.
+- **Phone:** the globe still reads pale on phones (scene fog over the pulled-back camera). Unchanged from v2; noted for a later pass.
+
+**Lineup reveal timing (re-measured, as asked):** card and stats fully shown at about **8 s at 390** and about **16 s at 1440** in `docs/slice/v3`. The 1440 figure is inflated by the capture script's wheel stepping, which runs a 3 s scroll in 7.8 s (`fps.json`, `globeMoveMs`). In page terms, the reveal now arrives after about 2.7 viewport heights of scroll, up from 2.3, because the assembly needs the longer stage. Against BRIEF 1.1's 15 s, that needs a real-reader check: a normal wheel or trackpad pace covers 2.7 viewports well inside 15 s, but someone who lingers on the globe will not.
+
+### 4.9 Gripper CI evidence (read-only)
+
+`refs/GRIPPER/.github/workflows/ci.yml`, job `backend`:
+- `services:` `pgvector/pgvector:pg16` (health-checked) and `redis:7` (health-checked).
+- `REQUIRE_INTEGRATION: "1"` ("Integration tests FAIL (instead of skipping) if Postgres/Redis are missing").
+- Step "Integration tests (real Postgres + pgvector + Redis, restricted role)": `pytest tests -m "integration and not model"`, run as the restricted runtime role after migrations.
+
+Collected locally (`pytest --collect-only`, no bytecode or cache written; `git status` in GRIPPER was clean before and after): **409 total = 198 unit + 209 integration + 2 model.** CI runs 407 of them on every push and pull request; the 2 model tests (real BGE embedding model) run only through the manual `workflow_dispatch` job. Per Levi's rule, the strip shows "409 tests"; the label says "Backend suite, integration on real Postgres, pgvector and Redis".
+
 ---
 
-## 5. Conflicts and Proposed BRIEF.md Edits (not applied)
+## 5. Conflicts and BRIEF.md Edits
+
+**Status (round 2): all four applied to `docs/BRIEF.md` with Levi's approval.** 5.3 was applied with one added limit: "→" is allowed only in before/after figures (stats, metrics), never as decoration in prose or headings.
 
 ### 5.1 Section 2 camera: BRIEF 4 vs BRIEF 6.4
 
@@ -153,13 +179,12 @@ Proposed addition at the end of 6.5:
 
 ---
 
-## 6. Waiting on Levi (L items and confirmations)
+## 6. Waiting on Levi
 
-1. **V1, portrait in kit:** kit photo or splat capture (`/capture/photo/levi.jpg` or `.spz`).
-2. **V6, handover rework:** approve replacing the translucent crossfade (and pick ground-grows-in or paper dissolve).
-3. **F7, Gripper test count:** 409 (and update `content.ts`) or "400+".
-4. **5.1 to 5.4:** approve or reject each BRIEF edit.
-5. **Section 3, your notes:** laptop and phone fps from `?debug=1`, plus first-10-seconds impressions.
+1. **V1, portrait in kit:** the kit photo at `capture/photo/levi.jpg` (still the suit headshot as of 2026-12-10).
+2. **`content.ts`:** update the Gripper figure to 409 (Levi, in the recruiter portfolio repo).
+3. **Section 3, your notes:** laptop and phone fps from `?debug=1`, plus first-10-seconds impressions.
+4. **Outside reviewers:** rows in section 2.
 
 ---
 
@@ -169,8 +194,8 @@ Proposed addition at the end of 6.5:
 |---|---|
 | `npm run lint` | Pass |
 | `npm run typecheck` | Pass |
-| `npm test` | 30/30 pass (7 files; new: `camera-shots`, `scroll-store`) |
+| `npm test` | 35/35 pass (8 files; round 2 adds `handover`, rewrites the globe crossfade test as a no-speed-bump test) |
 | `npm run build` | Pass |
-| `npm run check:transitions` | 0 failures (section 0 max paper 35.6%, team sheet 8.4%) |
+| `npm run check:transitions` | 0 failures: paper share (section 0 max 35.6%, team sheet 8.4%) and handover probe (180 steps) |
 | Lighthouse accessibility | 100 mobile, 100 desktop (two runs each) |
-| After capture | `docs/slice/v2/slice-1440.webm`, `slice-390.webm`, `*-contact.jpg`, `stills/`, `fps.json` |
+| After capture | `docs/slice/v3/` (videos, contact sheets, `handover-before-1440.jpg`, `handover-after-1440.jpg`, stills, `fps.json`); before in `docs/slice/v3/before/` |

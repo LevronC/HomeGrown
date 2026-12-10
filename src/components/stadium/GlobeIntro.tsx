@@ -4,6 +4,7 @@ import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { CameraPresetId } from "@/lib/sections/registry";
+import { applyGroundBlend, createGroundBlendUniforms } from "./groundBlend";
 import { forcedGlobeProgress, useGlobeState } from "./useGlobeState";
 import { getScrollState } from "@/lib/scroll/scrollStore";
 import countries110m from "@/lib/globe/ne-countries-110m.json";
@@ -38,17 +39,36 @@ export function arcDrawShare(t: number): number {
   return Math.min(1, globeRotationShare(x) + lead);
 }
 
+/** One uniform set for every globe material, so the whole globe blends as one surface. */
+const globeBlend = createGroundBlendUniforms();
+
 interface GlobeIntroProps {
   forcedPreset?: CameraPresetId | null;
 }
 
 export function GlobeIntro({ forcedPreset = null }: GlobeIntroProps) {
   const groupRef = useRef<THREE.Group>(null);
-  const fadeMaterials = useRef<{ mat: THREE.Material; base: number }[]>([]);
   const arcRef = useRef<THREE.Mesh>(null);
   const globeState = useGlobeState(forcedPreset);
   const lastT = useRef(-1);
-  // Static Earth-centered geometry: rotated via the parent <group> quaternion
+
+  const materials = useMemo(() => {
+    const sphere = new THREE.MeshStandardMaterial({
+      color: "#f5f1ec",
+      emissive: "#f5f1ec",
+      emissiveIntensity: 0.42,
+      roughness: 0.96,
+      metalness: 0,
+    });
+    const outlines = new THREE.LineBasicMaterial({ color: "#548777" });
+    const arc = new THREE.MeshBasicMaterial({ color: "#3b8729" });
+    const origin = new THREE.MeshBasicMaterial({ color: "#095540" });
+    const destination = new THREE.MeshBasicMaterial({ color: "#3b8729" });
+    const all = { sphere, outlines, arc, origin, destination };
+    for (const m of Object.values(all)) applyGroundBlend(m, globeBlend);
+    return all;
+  }, []);
+
   const countryGeometry = useMemo(() => {
     const positions: number[] = [];
     const rings = countries110m as number[][][];
@@ -102,20 +122,8 @@ export function GlobeIntro({ forcedPreset = null }: GlobeIntroProps) {
 
     const g = globeState();
     group.quaternion.copy(g.globeQuaternion);
-    group.position.y = -GLOBE_RADIUS_M + g.globeSinkY;
-    group.visible = g.globeOpacity > 0.001;
-
-    if (fadeMaterials.current.length === 0) {
-      group.traverse((obj) => {
-        const mat = (obj as THREE.Mesh).material as THREE.Material | undefined;
-        if (mat) fadeMaterials.current.push({ mat, base: mat.userData.baseOpacity ?? 1 });
-      });
-    }
-    const fading = g.globeOpacity < 0.99;
-    for (const { mat, base } of fadeMaterials.current) {
-      mat.opacity = base * g.globeOpacity;
-      if (mat.userData.isSphere) mat.depthWrite = !fading;
-    }
+    group.visible = g.handover.globeVisible;
+    globeBlend.uGroundBlend.value = g.handover.globeBlend;
 
     if (arcRef.current) {
       const perSegment = ARC_RADIAL_SEGMENTS * 6;
@@ -124,50 +132,24 @@ export function GlobeIntro({ forcedPreset = null }: GlobeIntroProps) {
     }
   });
 
+  // Every globe material is opaque; the handover blends colour, never opacity.
   return (
     <group name="stylised-globe" ref={groupRef} position={[0, -GLOBE_RADIUS_M, 0]}>
-      {/* Matte paper sphere */}
-      <mesh>
+      <mesh material={materials.sphere}>
         <sphereGeometry args={GLOBE_SPHERE_ARGS} />
-        <meshStandardMaterial
-          color="#f5f1ec"
-          emissive="#f5f1ec"
-          emissiveIntensity={0.42}
-          roughness={0.96}
-          metalness={0}
-          transparent
-          userData={{ baseOpacity: 1, isSphere: true }}
-        />
       </mesh>
 
-      {/* Natural Earth public-domain country outlines */}
-      <lineSegments geometry={countryGeometry}>
-        <lineBasicMaterial
-          color="#095540"
-          transparent
-          depthWrite={false}
-          userData={{ baseOpacity: 0.68 }}
-        />
-      </lineSegments>
+      {/* Natural Earth public-domain country outlines (Stetson green at 68% on paper, opaque) */}
+      <lineSegments geometry={countryGeometry} material={materials.outlines} />
 
       {/* Mount Elgon -> DeLand arc, drawn progressively with scroll */}
-      <mesh ref={arcRef} geometry={arcGeometry}>
-        <meshBasicMaterial
-          color="#3b8729"
-          transparent
-          depthWrite={false}
-          userData={{ baseOpacity: 0.95 }}
-        />
-      </mesh>
+      <mesh ref={arcRef} geometry={arcGeometry} material={materials.arc} />
 
-      {/* Origin & destination markers */}
-      <mesh position={elgonPoint}>
+      <mesh position={elgonPoint} material={materials.origin}>
         <sphereGeometry args={MARKER_SPHERE_ARGS} />
-        <meshBasicMaterial color="#095540" transparent depthWrite={false} userData={{ baseOpacity: 1 }} />
       </mesh>
-      <mesh position={delandPoint}>
+      <mesh position={delandPoint} material={materials.destination}>
         <sphereGeometry args={MARKER_SPHERE_ARGS} />
-        <meshBasicMaterial color="#3b8729" transparent depthWrite={false} userData={{ baseOpacity: 1 }} />
       </mesh>
     </group>
   );

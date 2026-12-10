@@ -41,7 +41,7 @@ describe("Section 0 timing", () => {
   it("never shows both captions at full strength", () => {
     for (let t = 0; t <= 1; t += 0.01) {
       const origin = captionOpacity(t, undefined, [0.3, 0.52]);
-      const arrival = captionOpacity(t, [0.62, 0.82]);
+      const arrival = captionOpacity(t, [0.88, 0.98]);
       expect(Math.min(origin, arrival)).toBe(0);
     }
   });

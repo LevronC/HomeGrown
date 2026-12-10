@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { GROUND } from "@/lib/stadium/handover";
 
 const PLINTH_PLANE_ARGS: [number, number] = [480, 480];
 const SHADOW_PLANE_ARGS: [number, number] = [320, 320];
@@ -65,12 +66,12 @@ function mergeBatch(geos: THREE.BufferGeometry[]): THREE.BufferGeometry {
 function createRadialPaperPlinthTexture(): THREE.DataTexture {
   const size = 256;
   const data = new Uint8Array(size * size * 4);
-  const inner = [228, 223, 214]; // #e4dfd6
-  const outer = [236, 232, 224]; // #ece8e0 (matches canvas background)
+  const inner = GROUND.inner; // #e4dfd6
+  const outer = GROUND.outer; // #ece8e0 (matches canvas background)
 
   const planeHalfM = 240; // plane is 480 x 480 m
-  const innerR = 72;
-  const outerR = 165;
+  const innerR = GROUND.innerRadiusM;
+  const outerR = GROUND.outerRadiusM;
 
   for (let y = 0; y < size; y++) {
     const ny = ((y + 0.5) / size) * 2 - 1;
@@ -107,6 +108,8 @@ export function StandsAndLights({ lowDetail = false }: { lowDetail?: boolean }) 
     greenSecondaryGeo,
     darkInkGeo,
     mastsGeo,
+    floodArmsGeo,
+    floodHeadsGeo,
   } = useMemo(() => {
     const westTiers = lowDetail ? [0, 1, 2] : [0, 1, 2, 3, 4];
     const eastTiers = lowDetail ? [0, 1] : [0, 1, 2, 3];
@@ -118,6 +121,8 @@ export function StandsAndLights({ lowDetail = false }: { lowDetail?: boolean }) 
     const green2Parts: THREE.BufferGeometry[] = [];
     const darkParts: THREE.BufferGeometry[] = [];
     const mastParts: THREE.BufferGeometry[] = [];
+    const floodArmParts: THREE.BufferGeometry[] = [];
+    const floodHeadParts: THREE.BufferGeometry[] = [];
 
     // West main stand (offset -42, 0, 0)
     const wx = -42;
@@ -188,12 +193,12 @@ export function StandsAndLights({ lowDetail = false }: { lowDetail?: boolean }) 
 
       const arm = new THREE.BoxGeometry(4.6, 0.4, 0.5).toNonIndexed();
       arm.deleteAttribute("uv");
-      paperParts.push(addInTower(arm, [0, 29.8, 0]));
+      floodArmParts.push(addInTower(arm, [0, 29.8, 0]));
 
       const head = new THREE.BoxGeometry(4.2, 1.7, 0.35).toNonIndexed();
       head.deleteAttribute("uv");
       head.rotateX(0.45);
-      darkParts.push(addInTower(head, [0, 29.6, 0.45]));
+      floodHeadParts.push(addInTower(head, [0, 29.6, 0.45]));
     }
 
     // Fallback unused cylAt import check avoided by using cylAt on masts directly? Keep clean:
@@ -207,47 +212,70 @@ export function StandsAndLights({ lowDetail = false }: { lowDetail?: boolean }) 
       greenSecondaryGeo: mergeBatch(green2Parts),
       darkInkGeo: mergeBatch(darkParts),
       mastsGeo: mergeBatch(mastParts),
+      floodArmsGeo: mergeBatch(floodArmParts),
+      floodHeadsGeo: mergeBatch(floodHeadParts),
     };
   }, [lowDetail]);
 
+  // Handover stages (lib/stadium/handover.ts) drive the named groups; every material is opaque.
   return (
     <group name="stadium-structure">
-      {/* Seamless paper plinth fading into exact #ece8e0 background (zero horizon edge) */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.06, 0]}>
-        <planeGeometry args={PLINTH_PLANE_ARGS} />
-        <meshBasicMaterial map={plinthTexture} toneMapped={false} />
-      </mesh>
-
-      {/* Soft cast-shadow catcher sitting directly over the paper plinth */}
-      {!lowDetail && (
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.045, 0]} receiveShadow>
-          <planeGeometry args={SHADOW_PLANE_ARGS} />
-          <shadowMaterial transparent opacity={0.18} color="#2c2a24" />
+      <group name="ground">
+        {/* Paper plinth fading into exact #ece8e0 background (zero horizon edge). No fog,
+            so it matches the globe's ground blend pixel for pixel at the handover. */}
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.06, 0]}>
+          <planeGeometry args={PLINTH_PLANE_ARGS} />
+          <meshBasicMaterial map={plinthTexture} toneMapped={false} fog={false} />
         </mesh>
-      )}
 
-      {/* Merged architectural batches (7 draw calls total) */}
-      <mesh geometry={concreteWarmGeo} castShadow={!lowDetail} receiveShadow={!lowDetail}>
-        <meshStandardMaterial color="#ece7de" roughness={0.92} metalness={0} />
-      </mesh>
-      <mesh geometry={concretePaperGeo} castShadow={!lowDetail} receiveShadow={!lowDetail}>
-        <meshStandardMaterial color="#f5f1ec" roughness={0.92} metalness={0} />
-      </mesh>
-      <mesh geometry={whiteTrimGeo} castShadow={!lowDetail}>
-        <meshStandardMaterial color="#f8f6f2" roughness={0.9} metalness={0} />
-      </mesh>
-      <mesh geometry={greenPrimaryGeo} castShadow={!lowDetail} receiveShadow={!lowDetail}>
-        <meshStandardMaterial color="#095540" roughness={0.92} metalness={0} />
-      </mesh>
-      <mesh geometry={greenSecondaryGeo} castShadow={!lowDetail} receiveShadow={!lowDetail}>
-        <meshStandardMaterial color="#0b5e47" roughness={0.92} metalness={0} />
-      </mesh>
-      <mesh geometry={darkInkGeo}>
-        <meshStandardMaterial color="#1b201d" roughness={0.7} metalness={0} />
-      </mesh>
-      <mesh geometry={mastsGeo} castShadow={!lowDetail}>
-        <meshStandardMaterial color="#e6e2da" roughness={0.78} metalness={0.12} />
-      </mesh>
+        {/* Shadow catcher: renders cast shadows only (not stadium geometry). */}
+        {!lowDetail && (
+          <mesh
+            rotation={[-Math.PI / 2, 0, 0]}
+            position={[0, -0.045, 0]}
+            receiveShadow
+            userData={{ shadowCatcher: true }}
+          >
+            <planeGeometry args={SHADOW_PLANE_ARGS} />
+            <shadowMaterial transparent opacity={0.18} color="#2c2a24" />
+          </mesh>
+        )}
+      </group>
+
+      {/* Stands, press box and end walls (extrude up from the ground) */}
+      <group name="stands">
+        <mesh geometry={concreteWarmGeo} castShadow={!lowDetail} receiveShadow={!lowDetail}>
+          <meshStandardMaterial color="#ece7de" roughness={0.92} metalness={0} />
+        </mesh>
+        <mesh geometry={concretePaperGeo} castShadow={!lowDetail} receiveShadow={!lowDetail}>
+          <meshStandardMaterial color="#f5f1ec" roughness={0.92} metalness={0} />
+        </mesh>
+        <mesh geometry={whiteTrimGeo} castShadow={!lowDetail}>
+          <meshStandardMaterial color="#f8f6f2" roughness={0.9} metalness={0} />
+        </mesh>
+        <mesh geometry={greenPrimaryGeo} castShadow={!lowDetail} receiveShadow={!lowDetail}>
+          <meshStandardMaterial color="#095540" roughness={0.92} metalness={0} />
+        </mesh>
+        <mesh geometry={greenSecondaryGeo} castShadow={!lowDetail} receiveShadow={!lowDetail}>
+          <meshStandardMaterial color="#0b5e47" roughness={0.92} metalness={0} />
+        </mesh>
+        <mesh geometry={darkInkGeo}>
+          <meshStandardMaterial color="#1b201d" roughness={0.7} metalness={0} />
+        </mesh>
+      </group>
+
+      {/* Four floodlight towers (rise last) */}
+      <group name="floodlights">
+        <mesh geometry={mastsGeo} castShadow={!lowDetail}>
+          <meshStandardMaterial color="#e6e2da" roughness={0.78} metalness={0.12} />
+        </mesh>
+        <mesh geometry={floodArmsGeo}>
+          <meshStandardMaterial color="#f5f1ec" roughness={0.92} metalness={0} />
+        </mesh>
+        <mesh geometry={floodHeadsGeo}>
+          <meshStandardMaterial color="#1b201d" roughness={0.7} metalness={0} />
+        </mesh>
+      </group>
     </group>
   );
 }

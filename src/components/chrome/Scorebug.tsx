@@ -7,7 +7,7 @@ import { MATCH_SECTIONS, type MatchSectionDefinition } from "@/lib/sections/regi
 import { useScrollSelector } from "@/lib/scroll/useScrollSelector";
 
 /** Globe progress at which the scorebug arrives with the stadium. */
-const SCOREBUG_GLOBE_THRESHOLD = 0.78;
+const SCOREBUG_GLOBE_THRESHOLD = 0.92;
 
 interface ScorebugProps {
   /** Always show (reduced motion, preset previews). Otherwise it appears as the stadium arrives. */

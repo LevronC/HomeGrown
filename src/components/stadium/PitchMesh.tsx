@@ -4,6 +4,10 @@ import { useMemo } from "react";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { buildLaw1Markings, PITCH_DIMENSIONS } from "@/lib/pitch/law1";
+import { applyLineReveal } from "./groundBlend";
+
+/** Shared reveal radius for the markings (metres of the |z| + w|x| metric). */
+export const markingsReveal = { value: 1e6 };
 
 function createMowingStripeTexture(): THREE.DataTexture {
   const stripeCount = 18;
@@ -164,22 +168,22 @@ export function PitchMesh({ lowDetail = false }: { lowDetail?: boolean }) {
 
       netParts.push(
         transformGeo(
-          new THREE.PlaneGeometry(PITCH_DIMENSIONS.goalWidthM, depth),
+          new THREE.PlaneGeometry(PITCH_DIMENSIONS.goalWidthM, depth, 16, 6),
           [0, goal.heightM, midBackZ],
           [-Math.PI / 2, 0, 0]
         ),
         transformGeo(
-          new THREE.PlaneGeometry(PITCH_DIMENSIONS.goalWidthM, goal.heightM),
+          new THREE.PlaneGeometry(PITCH_DIMENSIONS.goalWidthM, goal.heightM, 16, 6),
           [0, goal.heightM / 2, goal.zBack],
           [0, sign > 0 ? Math.PI : 0, 0]
         ),
         transformGeo(
-          new THREE.PlaneGeometry(depth, goal.heightM),
+          new THREE.PlaneGeometry(depth, goal.heightM, 6, 6),
           [goal.leftPostX, goal.heightM / 2, midBackZ],
           [0, Math.PI / 2, 0]
         ),
         transformGeo(
-          new THREE.PlaneGeometry(depth, goal.heightM),
+          new THREE.PlaneGeometry(depth, goal.heightM, 6, 6),
           [goal.rightPostX, goal.heightM / 2, midBackZ],
           [0, Math.PI / 2, 0]
         )
@@ -205,39 +209,48 @@ export function PitchMesh({ lowDetail = false }: { lowDetail?: boolean }) {
     [totalW, totalL]
   );
 
+  const markingsMaterial = useMemo(() => {
+    const m = new THREE.MeshBasicMaterial({ color: "#f5f5f0" });
+    applyLineReveal(m, markingsReveal);
+    return m;
+  }, []);
+
+  // Handover stages (lib/stadium/handover.ts) drive the named groups; every material is opaque.
   return (
     <group name="pitch">
-      {/* Outer stadium turf apron */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow={!lowDetail}>
-        <planeGeometry args={apronPlaneArgs} />
-        <meshStandardMaterial color="#2c5631" roughness={0.97} metalness={0} />
-      </mesh>
+      <group name="pitch-surface">
+        {/* Outer stadium turf apron */}
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow={!lowDetail}>
+          <planeGeometry args={apronPlaneArgs} />
+          <meshStandardMaterial color="#2c5631" roughness={0.97} metalness={0} />
+        </mesh>
 
-      {/* Main turf with subtle 18 mowing stripes */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow={!lowDetail}>
-        <planeGeometry args={turfPlaneArgs} />
-        <meshStandardMaterial map={stripeTexture} roughness={0.95} metalness={0} />
-      </mesh>
+        {/* Main turf with subtle 18 mowing stripes */}
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow={!lowDetail}>
+          <planeGeometry args={turfPlaneArgs} />
+          <meshStandardMaterial map={stripeTexture} roughness={0.95} metalness={0} />
+        </mesh>
+      </group>
 
-      {/* Merged Law 1 pitch markings (1 draw call) */}
-      <mesh geometry={markingsGeo}>
-        <meshBasicMaterial color="#f5f5f0" />
-      </mesh>
+      {/* Merged Law 1 pitch markings (1 draw call), drawn centre first then outward */}
+      <mesh name="pitch-markings" geometry={markingsGeo} material={markingsMaterial} />
 
-      {/* Merged goal frames (1 draw call) */}
-      <mesh geometry={postsGeo} castShadow={!lowDetail}>
-        <meshStandardMaterial color="#f8f8f5" roughness={0.78} metalness={0} />
-      </mesh>
+      <group name="goals">
+        {/* Merged goal frames (1 draw call) */}
+        <mesh geometry={postsGeo} castShadow={!lowDetail}>
+          <meshStandardMaterial color="#f8f8f5" roughness={0.78} metalness={0} />
+        </mesh>
 
-      {/* Merged back stanchions (1 draw call) */}
-      <mesh geometry={stanchionsGeo}>
-        <meshStandardMaterial color="#d9d9d4" roughness={0.85} metalness={0} />
-      </mesh>
+        {/* Merged back stanchions (1 draw call) */}
+        <mesh geometry={stanchionsGeo}>
+          <meshStandardMaterial color="#d9d9d4" roughness={0.85} metalness={0} />
+        </mesh>
 
-      {/* Merged goal nets (1 draw call) */}
-      <mesh geometry={netsGeo}>
-        <meshBasicMaterial color="#ffffff" transparent opacity={0.18} side={THREE.DoubleSide} />
-      </mesh>
+        {/* Merged goal nets as an opaque wire mesh (1 draw call) */}
+        <mesh geometry={netsGeo}>
+          <meshBasicMaterial color="#e9e9e4" wireframe />
+        </mesh>
+      </group>
     </group>
   );
 }

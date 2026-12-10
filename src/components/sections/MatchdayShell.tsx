@@ -204,7 +204,7 @@ export function MatchdayShell({
           id="pre-match"
           tabIndex={-1}
           aria-labelledby="pre-match-heading"
-          className={scrollDriven ? "relative h-[230svh] focus:outline-none" : "relative focus:outline-none"}
+          className={scrollDriven ? "relative h-[270svh] focus:outline-none" : "relative focus:outline-none"}
         >
           <div
             className={
@@ -228,7 +228,7 @@ export function MatchdayShell({
               </Panel>
             </SceneCaption>
 
-            <SceneCaption fadeIn={[0.62, 0.82]} enabled={scrollDriven} className="sm:self-end">
+            <SceneCaption fadeIn={[0.88, 0.98]} enabled={scrollDriven} className="sm:self-end">
               <Panel className="max-w-md p-6 sm:p-7">
                 <Eyebrow>Saturday, October 24, 2026</Eyebrow>
                 <p className="mt-2 text-3xl font-medium leading-tight tracking-tight text-black sm:text-4xl">

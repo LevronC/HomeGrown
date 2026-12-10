@@ -10,7 +10,8 @@ import { MATCH_SECTIONS, type CameraPresetId } from "@/lib/sections/registry";
 import { useScrollSelector } from "@/lib/scroll/useScrollSelector";
 import { resolveCameraShot } from "@/lib/stadium/cameraShots";
 import { KICKOFF_SUN_POSITION } from "@/lib/stadium/presets";
-import { useGlobeState } from "./useGlobeState";
+import { markingsReveal } from "./PitchMesh";
+import { currentGlobeProgress, useGlobeState } from "./useGlobeState";
 import { CameraRig } from "./CameraRig";
 import { GlobeIntro } from "./GlobeIntro";
 import { PitchMesh } from "./PitchMesh";
@@ -85,33 +86,23 @@ function checkWebGLClient(): boolean {
   }
 }
 
-function applyStadiumOpacity(group: THREE.Object3D, opacity: number) {
-  group.traverse((obj) => {
-    const mat = (obj as THREE.Mesh).material;
-    const mats = Array.isArray(mat) ? mat : mat ? [mat] : [];
-    for (const m of mats) {
-      if (m.userData.baseOpacity === undefined) {
-        m.userData.baseOpacity = m.opacity;
-        m.userData.baseTransparent = m.transparent;
-        m.userData.baseDepthWrite = m.depthWrite;
-      }
-      const baseOp = m.userData.baseOpacity as number;
-      const baseTr = m.userData.baseTransparent as boolean;
-      const baseDw = m.userData.baseDepthWrite as boolean;
-      const nextTr = baseTr || opacity < 0.999;
-      if (m.transparent !== nextTr) {
-        m.transparent = nextTr;
-        m.needsUpdate = true;
-      }
-      m.opacity = baseOp * opacity;
-      // Keep depth writes on while fading so the translucent stadium hides its
-      // own back faces (no x-ray look through the stands during the handover).
-      m.depthWrite = baseDw;
-    }
-  });
+type StageNames = "ground" | "pitch-surface" | "pitch-markings" | "goals" | "stands" | "floodlights";
+
+/** Sets a stage's scale; a zero stage is hidden so it never renders degenerate geometry. */
+function setStage(obj: THREE.Object3D | undefined, value: number, axes: "y" | "xz") {
+  if (!obj) return;
+  obj.visible = value > 1e-4;
+  const v = Math.max(1e-4, value);
+  if (axes === "y") obj.scale.set(1, v, 1);
+  else obj.scale.set(v, 1, v);
 }
 
-function StadiumFadeSync({
+/**
+ * Applies the Section 0 handover (lib/stadium/handover.ts) to the stadium:
+ * the ground appears once the globe is hidden, then the model assembles.
+ * Nothing changes opacity.
+ */
+function HandoverSync({
   groupRef,
   forcedPreset,
 }: {
@@ -119,24 +110,77 @@ function StadiumFadeSync({
   forcedPreset: CameraPresetId | null;
 }) {
   const { gl, scene, camera } = useThree();
-  const lastOpacity = useRef<number>(-1);
+  const stages = useRef<Partial<Record<StageNames, THREE.Object3D>>>({});
+  const lastT = useRef(-1);
   const compiled = useRef(false);
   const globeState = useGlobeState(forcedPreset);
 
   useFrame(() => {
-    const group = groupRef.current;
-    if (!group) return;
-    const opacity = globeState().stadiumOpacity;
-    if (lastOpacity.current !== opacity) {
-      applyStadiumOpacity(group, opacity);
-      lastOpacity.current = opacity;
-    }
+    const root = groupRef.current;
+    if (!root) return;
     if (!compiled.current) {
+      // Compile every stage while visible so the first assembly frame never stalls.
       gl.compile(scene, camera);
       compiled.current = true;
     }
+    const t = currentGlobeProgress(forcedPreset);
+    if (t === lastT.current) return;
+    lastT.current = t;
+
+    const s = stages.current;
+    for (const name of ["ground", "pitch-surface", "pitch-markings", "goals", "stands", "floodlights"] as const) {
+      s[name] ??= root.getObjectByName(name);
+    }
+    const h = globeState().handover;
+    root.visible = h.groundVisible;
+    setStage(s["pitch-surface"], h.pitchSurface, "xz");
+    markingsReveal.value = h.lineRadiusM;
+    if (s["pitch-markings"]) s["pitch-markings"].visible = h.lineRadiusM > 0;
+    setStage(s.goals, h.goals, "y");
+    setStage(s.stands, h.stands, "y");
+    setStage(s.floodlights, h.floodlights, "y");
   });
 
+  return null;
+}
+
+function isEffectivelyVisible(obj: THREE.Object3D): boolean {
+  for (let o: THREE.Object3D | null = obj; o; o = o.parent) if (!o.visible) return false;
+  return true;
+}
+
+/**
+ * Test probe for `npm run check:transitions` (PRESERVE_BUFFER builds only):
+ * reports whether globe and stadium geometry are on screen in this frame and
+ * any visible globe or stadium material that is not opaque.
+ */
+function HandoverProbe() {
+  const { scene } = useThree();
+  useFrame(() => {
+    const globe = scene.getObjectByName("stylised-globe");
+    const stadium = scene.getObjectByName("stadium-root");
+    const translucent: string[] = [];
+    let globeVisible = false;
+    let stadiumVisible = false;
+    const visit = (root: THREE.Object3D | undefined, onMesh: () => void) => {
+      root?.traverse((obj) => {
+        const mat = (obj as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
+        if (!mat || !isEffectivelyVisible(obj)) return;
+        if (obj.userData.shadowCatcher) return;
+        onMesh();
+        for (const m of Array.isArray(mat) ? mat : [mat]) {
+          if (m.transparent || m.opacity < 1) translucent.push(`${obj.name || obj.type}:${m.type}`);
+        }
+      });
+    };
+    visit(globe, () => (globeVisible = true));
+    visit(stadium, () => (stadiumVisible = true));
+    (window as unknown as { __handoverProbe?: unknown }).__handoverProbe = {
+      globeVisible,
+      stadiumVisible,
+      translucent,
+    };
+  });
   return null;
 }
 
@@ -302,7 +346,8 @@ export function StadiumCanvas({
           <InSceneFormation mode={formation} compactLabels={isMobile} />
           <InScenePassingMove visible={showPassingMove} showLabels={showPassingMove} />
         </group>
-        <StadiumFadeSync groupRef={stadiumGroupRef} forcedPreset={forcedPreset} />
+        <HandoverSync groupRef={stadiumGroupRef} forcedPreset={forcedPreset} />
+        {preserveBuffer && <HandoverProbe />}
       </Canvas>
     </div>
   );

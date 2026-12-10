@@ -3,7 +3,11 @@
  * Measures per-step WebGL canvas pixel coverage across Section 0 (120 steps)
  * and Team Sheet scroll (60 steps) in a real-GPU Metal ANGLE browser.
  *
- * Fails if any step exceeds 90% background paper (#ece8e0 within 2%).
+ * Fails if any step exceeds 90% background paper (#ece8e0 within 2%), or if the
+ * handover probe reports (a) globe and stadium geometry on screen in the same
+ * frame, or (b) any visible globe or stadium material that is not opaque
+ * (transparent or opacity < 1; the shadow catcher is exempt: it renders
+ * shadows, not geometry).
  * Saves a plotted chart to docs/slice/transition-check.png.
  *
  * Usage:
@@ -102,6 +106,18 @@ async function sampleCanvasPaperShare(page) {
   });
 }
 
+async function readProbe(page) {
+  return page.evaluate(() => window.__handoverProbe ?? { missing: true });
+}
+
+function probeFailure(probe) {
+  if (!probe || probe.missing) return "handover probe missing";
+  const reasons = [];
+  if (probe.globeVisible && probe.stadiumVisible) reasons.push("globe and stadium both visible");
+  if (probe.translucent.length > 0) reasons.push(`non-opaque: ${probe.translucent.join(", ")}`);
+  return reasons.join("; ") || null;
+}
+
 async function waitFrames(page, count = 2) {
   await page.evaluate(
     (n) =>
@@ -132,17 +148,23 @@ try {
   const metrics = await page.evaluate(() => ({
     preTop: document.getElementById("pre-match").offsetTop,
     preH: document.getElementById("pre-match").offsetHeight,
+    vh: window.innerHeight,
     teamSheetTop: document.getElementById("team-sheet").offsetTop,
     teamSheetH: document.getElementById("team-sheet").offsetHeight,
   }));
 
+  // Section 0 is a pinned stage: its progress runs over (height - viewport).
+  const sec0Range = Math.max(1, metrics.preH - metrics.vh);
   const sec0Results = [];
+  const probeFails = [];
   for (let i = 0; i < SECTION0_STEPS; i++) {
     const t = i / (SECTION0_STEPS - 1);
-    const y = Math.round(metrics.preTop + t * metrics.preH);
+    const y = Math.round(metrics.preTop + t * sec0Range);
     await page.evaluate((pos) => window.scrollTo({ top: pos, behavior: "instant" }), y);
     await waitFrames(page, 3);
     const sample = await sampleCanvasPaperShare(page);
+    const failure = probeFailure(await readProbe(page));
+    if (failure) probeFails.push({ section: "Section 0", step: i, t, failure });
     sec0Results.push({ step: i, t, y, paperShare: sample.paperShare });
   }
 
@@ -159,6 +181,8 @@ try {
     await page.evaluate((pos) => window.scrollTo({ top: pos, behavior: "instant" }), y);
     await waitFrames(page, 3);
     const sample = await sampleCanvasPaperShare(page);
+    const failure = probeFailure(await readProbe(page));
+    if (failure) probeFails.push({ section: "Team sheet", step: i, t, failure });
     tsResults.push({ step: i, t, y, paperShare: sample.paperShare });
   }
 
@@ -185,9 +209,16 @@ try {
     console.log("  Team Sheet fails y:", tsFails.map((f) => `${f.y}(${(f.paperShare * 100).toFixed(1)}%)`).join(", "));
   }
 
+  console.log(`Handover probe (${SECTION0_STEPS + TEAMSHEET_STEPS} steps): failing steps: ${probeFails.length}`);
+  for (const f of probeFails.slice(0, 10)) {
+    console.log(`  ${f.section} step ${f.step} (t=${f.t.toFixed(3)}): ${f.failure}`);
+  }
+
   // Render chart to docs/slice/transition-check.png using a dedicated page
   const chartPage = await browser.newPage({ viewport: { width: 1200, height: 680 } });
-  await chartPage.setContent(buildChartHtml(sec0Results, tsResults, sec0Max, tsMax, sec0Fails, tsFails));
+  await chartPage.setContent(
+    buildChartHtml(sec0Results, tsResults, sec0Max, tsMax, sec0Fails, tsFails, probeFails)
+  );
   await chartPage.screenshot({ path: outChartPath });
   await chartPage.close();
   console.log(`Saved chart to ${outChartPath}`);
@@ -195,15 +226,15 @@ try {
   await ctx.close();
   await browser.close();
 
-  if (sec0Fails.length > 0 || tsFails.length > 0) {
+  if (sec0Fails.length > 0 || tsFails.length > 0 || probeFails.length > 0) {
     process.exitCode = 1;
   }
 } finally {
   srv.kill("SIGTERM");
 }
 
-function buildChartHtml(sec0, ts, sec0Max, tsMax, sec0Fails, tsFails) {
-  const passed = sec0Fails.length === 0 && tsFails.length === 0;
+function buildChartHtml(sec0, ts, sec0Max, tsMax, sec0Fails, tsFails, probeFails) {
+  const passed = sec0Fails.length === 0 && tsFails.length === 0 && probeFails.length === 0;
   const plotPanel = (title, subtitle, rows, xLabelStart, xLabelEnd, maxRow, failCount) => {
     const W = 1100;
     const H = 220;
@@ -268,7 +299,7 @@ function buildChartHtml(sec0, ts, sec0Max, tsMax, sec0Fails, tsFails) {
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
         <div>
           <h1 style="margin:0;font-size:20px;color:#000;">WebGL Transition Coverage Check (#ece8e0 share)</h1>
-          <p style="margin:4px 0 0;font-size:13px;color:#454545;">Metal ANGLE · readPixels per step · fail if &gt;90% within 2% of #ece8e0</p>
+          <p style="margin:4px 0 0;font-size:13px;color:#454545;">Metal ANGLE · readPixels per step · fail if &gt;90% within 2% of #ece8e0 · handover probe: globe+stadium overlap or non-opaque material, failing steps: ${probeFails.length}</p>
         </div>
         <div style="padding:6px 14px;border-radius:999px;font-weight:700;font-size:13px;background:${passed ? "#095540" : "#c02626"};color:#fff;">
           ${passed ? "PASS" : "FAIL"}
@@ -276,7 +307,7 @@ function buildChartHtml(sec0, ts, sec0Max, tsMax, sec0Fails, tsFails) {
       </div>
       ${plotPanel(
         "Section 0: Pre-match globe-to-stadium handover",
-        "120 even scroll increments (t = 0.00 -> 1.00)",
+        "120 even increments of the pinned globe stage (t = 0.00 -> 1.00)",
         sec0,
         "step 0 (t=0.000, Elgon)",
         "step 119 (t=1.000, stadium)",

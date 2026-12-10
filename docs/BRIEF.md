@@ -55,6 +55,7 @@ Use Stetson colours, not Stetson or Hatters logos, wordmarks or mascots (tradema
 - Purple, violet, indigo or blue-purple gradients. Gradient mesh blobs. Neon glow. Glassmorphism cards.
 - Bento grids of identical rounded cards with a line icon each. Sparkle or magic-wand icons. Emoji anywhere.
 - Em dashes and en dashes used as punctuation in site copy. Rewrite the sentence instead.
+  - Use "→" for before/after figures (30 → 12 min) and "to" for ranges (111 to 130 ms). Never a dash for either. "→" is allowed only in before/after figures (stats, metrics), never as decoration in prose or headings.
 - Words: passionate, journey, leverage, seamless, robust, cutting-edge, innovative, unlock, elevate, empower, delve, harness, synergy, game-changer, "at the intersection of", "I build things", "crafting", "Hi, I'm Levi".
 - Typewriter text, cursor-follower blobs, parallax for its own sake, scroll-jacking that fights the user, autoplaying sound.
 - Fake stats. Every number traces to a source.
@@ -79,7 +80,7 @@ One continuous scroll. A slim broadcast scorebug in the top corner shows match t
 |---|---|---|---|---|
 | 0 | Pre-match | Travel to the ground | Origin: Kween, on Mount Elgon, Uganda, to DeLand. One line each | Stylised matte globe (paper & Stetson-green palette, Natural Earth country outlines) with a thin arc from Mount Elgon to DeLand, followed continuously by the camera down into the first aerial view of the stadium |
 | 1 | Team news | Lineup graphic, player reveal | Name, No. 27, position, Stetson CS, minors | Gaussian-splat portrait of Levi in kit; broadcast lineup card |
-| 2 | Team sheet | Starting XI in a formation | Skills grouped by role on a correct 4-3-3 (6.4). Bench = secondary tools | Main-camera 3D view of the pitch + in-scene 4-3-3 formation |
+| 2 | Team sheet | Starting XI in a formation | Skills grouped by role on a correct 4-3-3 (6.4). Bench = secondary tools | High behind-goal 3D view from our own end (own goal at the bottom, per 6.4) + in-scene 4-3-3 formation |
 | 3 | First half | Three key moments with match minutes | Gripper, Mukwano, Floor-Level Localization. Each: what it is, his part, stack, result. Its architecture drawn as a passing move on the pitch | Live view from main camera, replay from a second camera preset with the passing move in 3D |
 | 4 | Half-time | Dressing room, 15-minute interval | Background: Uganda, first-generation student, why software, how he works | Quieter editorial layout, filmed clip, stills |
 | 5 | Second half | Transfers, loan spells, honours, armband | Experience: Airtel Uganda 2024 as first club before transferring to Stetson; post-Stetson internships as loan spells ([CONFIRM 2025], AdventHealth 2026); Stetson Honors Program as first team. Then a compact "also played for" list (client sites), an honours list (credentials) and the armband (leadership) | Transfer-window graphic over an aerial preset |
@@ -134,8 +135,8 @@ Content source: `docs/CONTENT.md` (seeded from the live recruiter portfolio, wit
 - Skill-to-role mapping (labels readable without the metaphor):
   - GK, last line of defence: testing and security (pytest, Vitest, Playwright, row-level security).
   - Back four, the foundation: data and infrastructure (PostgreSQL, pgvector, Docker, AWS/Azure, CI).
-  - Midfield, links everything: backend and product (Python/FastAPI, TypeScript/Node, APIs, product decisions).
-  - Front three, where results show: interfaces and AI (Next.js/React, RAG and retrieval, D3 data viz).
+  - Midfield, links everything: data access and backend (SQL/ORMs/Redis at DM, Python/FastAPI at RCM with No. 27, TypeScript/Node/APIs at LCM).
+  - Front three, where results show: interfaces and AI (React/Next.js, RAG and retrieval, model orchestration). D3 sits on the bench.
   - Bench: secondary tools, 7 to 9 named substitutes.
 
 ### 6.5 Broadcast camera grammar (3D camera presets)
@@ -149,6 +150,7 @@ Content source: `docs/CONTENT.md` (seeded from the live recruiter portfolio, wit
 - **Aerial/blimp** for establishing shots.
 - Each project moment in section 3 opens live from the main camera, then replays from one other preset. Every preset's 3D position and look-at target in metres from the centre mark, FOV, and section assignment goes in `docs/SHOTLIST.md`.
 - Cuts: hard cuts for live, a short wipe into and out of replays.
+- Portrait phones: a preset may define a separate portrait frame (higher or steeper, same side of the pitch) when its landscape frame cannot show the required players at 390 px. It never crosses to the other side of the 180-degree line.
 
 ### 6.6 Place facts
 

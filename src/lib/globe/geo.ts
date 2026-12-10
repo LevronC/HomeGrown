@@ -88,18 +88,23 @@ export function buildEarthSpaceArcPoints(
   return pts;
 }
 
+/** Section 0 progress at which the globe has finished turning DeLand to the top. */
+export const GLOBE_ROTATION_END = 0.6;
+
 /** Share of the Elgon-to-DeLand rotation completed at Section 0 progress t. */
 export function globeRotationShare(t: number): number {
-  return smootherstep(Math.min(1, Math.max(0, t) / 0.88));
+  return smootherstep(Math.min(1, Math.max(0, t) / GLOBE_ROTATION_END));
 }
 
 /**
- * Computes both the globe's rotation quaternion and the level-horizon camera
- * pose for Section 0 progress t in [0, 1].
+ * Globe rotation and level-horizon camera pose for Section 0 progress t.
  *
  * Rotating the sphere from Q_ELGON_TOP -> Q_DELAND_TOP keeps the camera above
- * the +Y hemisphere at all times, guaranteeing a strictly level horizon (no roll)
- * and a single smooth C2 descent into the `aerial` stadium preset.
+ * the +Y hemisphere at all times (strictly level horizon, no roll). The camera
+ * follows one quintic (C2) descent into the `aerial` preset, so there are no
+ * speed bumps; it is about 80% of the way down when the globe hands over to
+ * the ground (see lib/stadium/handover.ts) and settles while the stadium
+ * assembles.
  */
 export function sampleGlobeToStadiumTransition(
   tRaw: number,
@@ -109,53 +114,17 @@ export function sampleGlobeToStadiumTransition(
   startDistanceScale = 1
 ): {
   globeQuaternion: THREE.Quaternion;
-  globeSinkY: number;
-  globeOpacity: number;
-  stadiumOpacity: number;
-  stadiumVisible: boolean;
   cameraPosition: THREE.Vector3;
   cameraTarget: THREE.Vector3;
 } {
   const t = Math.max(0, Math.min(1, tRaw));
-  const easeGlobe = globeRotationShare(t);
   const easeCamera = smootherstep(t);
+  const globeQuaternion = Q_ELGON_TOP.clone().slerp(Q_DELAND_TOP, globeRotationShare(t));
 
-  const globeQuaternion = Q_ELGON_TOP.clone().slerp(Q_DELAND_TOP, easeGlobe);
-
-  // Camera glides continuously from high above Mount Elgon down to `aerial`
   const startPos = new THREE.Vector3(0, 290, 165).multiplyScalar(startDistanceScale);
   const startTarget = new THREE.Vector3(0, -18, 0);
-  const endPos = new THREE.Vector3(...aerialPos);
-  const endTarget = new THREE.Vector3(...aerialTarget);
+  const cameraPosition = startPos.lerp(new THREE.Vector3(...aerialPos), easeCamera);
+  const cameraTarget = startTarget.lerp(new THREE.Vector3(...aerialTarget), easeCamera);
 
-  const cameraPosition = startPos.lerp(endPos, easeCamera);
-  const cameraTarget = startTarget.lerp(endTarget, easeCamera);
-
-  // Stadium starts fading in at 0.44 (18% before globe fade-out at 0.62) and hits 1.0 at 0.72
-  const stadiumStart = 0.44;
-  const stadiumEnd = 0.72;
-  const stadiumOpacity =
-    t <= stadiumStart
-      ? 0
-      : t >= stadiumEnd
-      ? 1
-      : smootherstep((t - stadiumStart) / (stadiumEnd - stadiumStart));
-
-  // Crossfade & sink globe subtly so the flat stadium ground never z-fights or pops
-  const fadeStart = 0.62;
-  const fadeEnd = 0.88;
-  const fadeT = smootherstep((t - fadeStart) / (fadeEnd - fadeStart));
-  const globeOpacity = t <= fadeStart ? 1 : t >= fadeEnd ? 0 : 1 - fadeT;
-  const globeSinkY = t <= fadeStart ? 0 : -4.2 * fadeT;
-  const stadiumVisible = t >= stadiumStart;
-
-  return {
-    globeQuaternion,
-    globeSinkY,
-    globeOpacity,
-    stadiumOpacity,
-    stadiumVisible,
-    cameraPosition,
-    cameraTarget,
-  };
+  return { globeQuaternion, cameraPosition, cameraTarget };
 }

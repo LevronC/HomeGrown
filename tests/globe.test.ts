@@ -29,33 +29,24 @@ describe("Section 0 globe-to-stadium transition", () => {
     expect(delandTop.z).toBeCloseTo(0, 3);
   });
 
-  it("crossfades smoothly from globe to stadium without popping and arrives at aerial", () => {
+  it("arrives exactly on the aerial preset with a level, bump-free descent", () => {
     const aerial = CAMERA_PRESETS.aerial;
-    const start = sampleGlobeToStadiumTransition(0, aerial.position, aerial.target);
-    const mid = sampleGlobeToStadiumTransition(0.75, aerial.position, aerial.target);
     const end = sampleGlobeToStadiumTransition(1, aerial.position, aerial.target);
-
-    expect(start.globeOpacity).toBe(1);
-    expect(start.stadiumOpacity).toBe(0);
-    expect(start.stadiumVisible).toBe(false);
-
-    // At 0.56 (before globe fade-out begins at 0.62), stadium is already fading in (>15% overlap)
-    const preFadeOut = sampleGlobeToStadiumTransition(0.56, aerial.position, aerial.target);
-    expect(preFadeOut.globeOpacity).toBe(1);
-    expect(preFadeOut.stadiumOpacity).toBeGreaterThan(0);
-    expect(preFadeOut.stadiumOpacity).toBeLessThan(1);
-
-    expect(mid.globeOpacity).toBeGreaterThan(0);
-    expect(mid.globeOpacity).toBeLessThan(1);
-    expect(mid.stadiumOpacity).toBe(1);
-    expect(mid.stadiumVisible).toBe(true);
-    expect(mid.globeSinkY).toBeLessThan(0);
-
-    expect(end.globeOpacity).toBe(0);
-    expect(end.stadiumOpacity).toBe(1);
-    expect(end.stadiumVisible).toBe(true);
     expect(end.cameraPosition.x).toBeCloseTo(aerial.position[0], 3);
     expect(end.cameraPosition.y).toBeCloseTo(aerial.position[1], 3);
     expect(end.cameraPosition.z).toBeCloseTo(aerial.position[2], 3);
+
+    // No speed bumps: per-step camera travel rises then falls once (single quintic).
+    const steps = 400;
+    const speeds: number[] = [];
+    let prev = sampleGlobeToStadiumTransition(0, aerial.position, aerial.target).cameraPosition;
+    for (let i = 1; i <= steps; i++) {
+      const p = sampleGlobeToStadiumTransition(i / steps, aerial.position, aerial.target).cameraPosition;
+      speeds.push(p.distanceTo(prev));
+      prev = p;
+    }
+    const peak = speeds.indexOf(Math.max(...speeds));
+    for (let i = 1; i <= peak; i++) expect(speeds[i]).toBeGreaterThanOrEqual(speeds[i - 1] - 1e-9);
+    for (let i = peak + 1; i < speeds.length; i++) expect(speeds[i]).toBeLessThanOrEqual(speeds[i - 1] + 1e-9);
   });
 });
