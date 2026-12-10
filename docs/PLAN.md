@@ -1,5 +1,34 @@
 # Matchday 27: Architecture & Execution Plan
 
+## Section 0 real imagery: checkpoint 1 (2026-12-10, pending approval)
+
+Branch: `section0-real`, based on `phase-3-review` at `406baa7`. No implementation or BRIEF edits at this checkpoint.
+
+### Sources and reuse
+
+- [USGSImageryOnly service metadata](https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer): EPSG:3857, 256 px tiles, MIXED encoding. Small scales use NASA Blue Marble and Landsat; CONUS local imagery is predominantly USDA NAIP. The service explicitly describes CONUS downloadable orthoimagery as public domain. [USGS reuse policy](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits) distinguishes public-domain USGS data from third-party copyrighted material; do not assume every global tile is unrestricted. Alaska SPOT is expressly restricted. Limit detailed tiles to the Florida path; verify low-zoom provenance before bundling.
+- [NASA Blue Marble](https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/): NASA makes the imagery freely available to the public. Use NASA imagery for global coverage; do not redistribute restricted regional imagery.
+- [USDA NAIP public-domain statement](https://www.fsa.usda.gov/Internet/FSA_Notice/ap_26.pdf), page 1; corroborated by the [NAIP dataset public-domain licence](https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery). Record the local imagery vintage when inspected; do not imply a current live photo.
+- [Census TIGER/Line legal documentation](https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2023/TGRSHP2023_TechDoc.pdf), section 1: US Government data have no copyright protection. Simplified outputs must be identified as derived, not official Census products. Use a single release for Florida state, Volusia County and DeLand incorporated-place boundaries, recording release, GEOIDs, source URLs and simplification tolerance alongside the small GeoJSON files.
+- Required footer: "Imagery: USGS The National Map (NASA Blue Marble, USDA NAIP). Boundaries: US Census Bureau." Record Landsat's contribution in provenance too.
+
+### Preliminary transfer budget (decimal MB, estimates, not gate results)
+
+Four polite metadata/sample requests returned: z0 `0/0/0`, 24,379 bytes JPEG; z12 `12/1702/1122`, 22,706 bytes JPEG; z16 `16/27243/17967`, 27,138 bytes JPEG; z17 `17/54487/35935`, HTTP 404. No tiles saved. The service advertises maximum useful scale 1:9,028 (z16), even though its tile scheme lists z0 through z23. Plan to overzoom z16 on desktop and z15 on mobile. At latitude 29.0201, z16 is about 2.09 ground metres per source pixel; z15 about 4.18. The final stadium photo will be visibly limited in detail. Do not promise native z18 imagery from this endpoint.
+
+| Breakpoint | Proposed maximum source tile zoom | Estimated unique path tiles | Estimated tile MB at 30 KB/tile | Reserve for section 0 code, boundaries, poster and baked aerial | Estimated section 0 total |
+|---|---|---|---|---|---|
+| 1440 x 900 | 16 | 300 to 400 | 9.0 to 12.0 | 2.0 MB | 11.0 to 14.0 MB, under 15 MB target |
+| 390 x 844 | 15 | 140 to 180 | 4.2 to 5.4 | 2.0 MB | 6.2 to 7.4 MB, under 8 MB target |
+
+Counts are planning allowances, not a computed camera-path manifest. After approval, trace the actual MapLibre tile cover over the entire descent at both widths, include parent tiles and edge coverage, deduplicate, and report actual bytes. Explicitly control raster LOD and DPR to avoid retina multiplying requests. Budget checks must count all cold-cache section 0 transfers, not just tiles. The still-only route loads stage stills instead of map/stadium WebGL code and tiles; measure it separately.
+
+Downloader plan: only manifest tiles into `public/tiles/usgs/{z}/{y}/{x}.jpg`; one request at a time, at least 250 ms spacing, identifying User-Agent, Retry-After/backoff, validated resumable files, and an initial 600-tile union cap. Abort on count/byte overflow or invalid/missing imagery, never silently substitute blank tiles. Inspect MIXED responses and encode valid JPEG where needed. Reconcile the estimate with measured cover before a full download.
+
+### Implementation constraints after approval
+
+MapLibre v5+ globe with scroll-driven jumpTo; Kween, arc, Florida, Volusia County, DeLand, Spec Martin, then assembly. Keep caption reading windows while camera motion continues. Real field centre and bearing must be measured from the photo, not assumed from the approximate BRIEF coordinates. One photo-to-R3F alignment iteration only; if it fails visual and numerical checks, use the authorized hard broadcast cut and report it. Release the map context after handover and handle reverse scrolling without leaking contexts. Preserve all standing and requested new gates. No Phase 4 or push.
+
 ## 1. Library Check (Verified via npm on 2026-12-09)
 
 | Package | Verified Version | Peer / Compatibility Notes | Role |
