@@ -138,9 +138,11 @@ export function MatchdayShell({
   const [telemetry, setTelemetry] = useState<DebugTelemetry | null>(null);
   const reducedMotion = useReducedMotion();
   const [noWebGL, setNoWebGL] = useState(false);
+  const globe = useScrollSelector((s) => s.globe, 0);
   const prepareStadium = useScrollSelector(s => s.globe > 0.72, false);
   const arrived = useScrollSelector(s => s.globe >= HANDOVER, false);
-  const mapVisible = !initialPreset && (!arrived || (!sceneReady && !reducedMotion && !noWebGL));
+  const stillRoute = reducedMotion || noWebGL;
+  const mapVisible = !initialPreset && (stillRoute ? globe < 0.999 : !arrived || !sceneReady);
   // Triggers run whenever the page scrolls (reduced motion included: the still
   // fallback and the scorebug still follow the section). Motion layout (pinned
   // stage, caption fades) is off with reduced motion.
@@ -203,9 +205,9 @@ export function MatchdayShell({
         onTelemetry={setTelemetry}
         onSceneReady={() => setSceneReady(true)}
       />}
-      {mapVisible && <DescentStill posterOnly={!reducedMotion && !noWebGL} />}
-      {mapVisible && !reducedMotion && !noWebGL && <DescentMap onUnavailable={() => setNoWebGL(true)} />}
-      {!mapVisible && (reducedMotion || noWebGL) && <StillFallback presetId="aerial" />}
+      {mapVisible && <DescentStill posterOnly={!stillRoute} />}
+      {mapVisible && !stillRoute && <DescentMap onUnavailable={() => setNoWebGL(true)} />}
+      {!mapVisible && stillRoute && <StillFallback presetId="aerial" />}
 
       <Scorebug forceVisible={!scrollDriven} />
       <QuickViewLink />

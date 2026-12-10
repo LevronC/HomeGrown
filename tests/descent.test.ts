@@ -1,7 +1,8 @@
 import {describe,it,expect,vi} from 'vitest';
-import {cameraAt,STAGES,HANDOVER,groundMpp,FIELD,travel,greatCircle,KWEEN} from '@/lib/descent/path';
+import {cameraAt,STAGES,HANDOVER,groundMpp,FIELD,FIELD_BEARING_DEG,travel,greatCircle,KWEEN} from '@/lib/descent/path';
 import {groundOffset,aerialHeight,imageGroundBounds} from '@/lib/descent/alignment';
 import {releaseMap} from '@/lib/descent/mapLifecycle';
+import aerialMeta from '../public/aerial/metadata.json';
 describe('Real geography descent',()=>{
  it('visits every stage in order with contiguous caption reading windows',()=>{
   expect(STAGES.map(s=>s.id)).toEqual(['kween','arc','florida','volusia','deland','spec-martin','handover']);
@@ -30,6 +31,16 @@ describe('Photo to stadium alignment',()=>{
   const altitude=aerialHeight(h,mpp,fov);expect(2*altitude*Math.tan(fov*Math.PI/360)/h).toBeCloseTo(mpp,12);
  });
  it('uses georeferenced crop bounds, not guessed image dimensions',()=>{const b=imageGroundBounds([FIELD[0]-.001,FIELD[1]-.001,FIELD[0]+.001,FIELD[1]+.001]);expect(b.x).toBeCloseTo(0,6);expect(b.width).toBeCloseTo(194.688,0);expect(b.height).toBeGreaterThan(220);});
+ it('places the NAIP crop on the measured centre, within 1.5x at 1x pixel ratio',()=>{
+  expect(aerialMeta.nativeMpp).toBeCloseTo(0.3,3);
+  expect(aerialMeta.fieldBearingDeg).toBe(FIELD_BEARING_DEG);
+  expect(aerialMeta.field[0]).toBeCloseTo(FIELD[0],6);
+  expect(aerialMeta.field[1]).toBeCloseTo(FIELD[1],6);
+  expect(aerialMeta.screen.desktop.upscale).toBeLessThanOrEqual(1.5);
+  expect(aerialMeta.screen.mobile.upscale).toBeLessThanOrEqual(1.5);
+  const b=imageGroundBounds(aerialMeta.handoverBounds);
+  expect(b.x).toBeCloseTo(0,0);expect(b.z).toBeCloseTo(0,0);
+ });
 });
 describe('Map context ownership',()=>{
  it('removes map resources and explicitly releases a still-active context',()=>{

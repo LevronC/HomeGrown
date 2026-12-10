@@ -24,7 +24,7 @@ export const GLOBE_BLEND: Window = [0.84, 0.86];
 export const GLOBE_HIDE_AT = GLOBE_BLEND[1];
 
 export const PITCH_SURFACE: Window = [0.86, 0.90];
-export const PITCH_LINES: Window = [0.885, 0.93];
+export const PITCH_LINES: Window = [0.861, 0.93];
 export const GOALS: Window = [0.92, 0.95];
 export const STANDS: Window = [0.915, 0.965];
 export const FLOODLIGHTS: Window = [0.95, 0.99];
@@ -56,12 +56,15 @@ export interface HandoverState {
 export function sampleHandover(tRaw: number): HandoverState {
   const t = Math.max(0, Math.min(1, tRaw));
   const globeVisible = t < GLOBE_HIDE_AT;
+  const lines = stage(t, PITCH_LINES);
+  // The centre mark is on screen as soon as the map marker leaves, then the rest draws outward.
+  const lineRadiusM = globeVisible || t < PITCH_LINES[0] ? 0 : Math.max(lines * LINE_REVEAL_MAX_M, 0.5);
   return {
     globeBlend: stage(t, GLOBE_BLEND),
     globeVisible,
     groundVisible: !globeVisible,
     pitchSurface: globeVisible ? 0 : stage(t, PITCH_SURFACE),
-    lineRadiusM: globeVisible ? 0 : stage(t, PITCH_LINES) * LINE_REVEAL_MAX_M,
+    lineRadiusM,
     goals: globeVisible ? 0 : stage(t, GOALS),
     stands: globeVisible ? 0 : stage(t, STANDS),
     floodlights: globeVisible ? 0 : stage(t, FLOODLIGHTS),

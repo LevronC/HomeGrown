@@ -25,6 +25,8 @@ export function CameraRig({ forcedPreset = null, onPresetChange }: CameraRigProp
   const current = useRef<{ pos: THREE.Vector3; target: THREE.Vector3; fov: number } | null>(null);
   const lastResolvedPos = useRef(new THREE.Vector3());
   const lastPreset = useRef<CameraPresetId | null>(null);
+  const up = useRef(new THREE.Vector3(0, 1, 0));
+  const offset = useRef(new THREE.Vector3());
 
   useFrame((state, delta) => {
     const persp = state.camera as THREE.PerspectiveCamera;
@@ -60,8 +62,17 @@ export function CameraRig({ forcedPreset = null, onPresetChange }: CameraRigProp
       current.current.fov = THREE.MathUtils.lerp(current.current.fov, shot.fov, alpha);
     }
 
-    if (!forcedPreset && scroll.globe <= 0.93) persp.up.set(0, 0, -1);
-    else persp.up.set(0, 1, 0); // north-up overhead, then level broadcast horizon
+    // Nadir frames stay north-up (same as the map). The up vector eases to world-up
+    // once the camera leaves the overhead, so the horizon levels without a roll snap.
+    offset.current.copy(shot.position).sub(shot.target);
+    const horiz = Math.hypot(offset.current.x, offset.current.z);
+    const elev = Math.atan2(offset.current.y, Math.max(horiz, 1e-4));
+    const nadir = forcedPreset ? 0 : THREE.MathUtils.smoothstep(elev, 0.95, 1.35);
+    up.current.set(0, 1 - nadir, -nadir);
+    if (up.current.lengthSq() < 1e-8) up.current.set(0, 1, 0);
+    else up.current.normalize();
+    if (Math.abs(up.current.dot(offset.current)) / Math.max(offset.current.length(), 1e-4) > 0.98) up.current.set(0, 1, 0);
+    persp.up.copy(up.current);
     persp.position.copy(current.current.pos);
     persp.lookAt(current.current.target);
     if (Math.abs(persp.fov - current.current.fov) > 0.01) {

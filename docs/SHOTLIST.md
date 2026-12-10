@@ -15,10 +15,10 @@ Coordinates are in **metres from the centre mark `(0, 0, 0)`** (`+X` = East, `-X
 
 ## 2. Section 0 Continuous Globe-to-Stadium Move
 
-- **Visual:** Stylised matte globe (paper `#FFFFFF` / `#F5F1EC` land, Stetson green `#095540` sea/accents, Natural Earth public-domain country outlines) oriented so DeLand, FL (`29.0201° N, 81.3000° W`) aligns with the stadium's centre-mark origin `(0, 0, 0)`.
-- **Arc:** Thin curve drawn from Mount Elgon, Kween District, Uganda (`1.4200° N, 34.5500° E`) to Spec Martin Stadium, DeLand (`29.0201° N, -81.3000° W`).
-- **Camera move:** One continuous scroll-driven camera curve starting framed above East Africa (`globe-start`), tracking along the great-circle arc across the Atlantic (`globe-mid`), and descending into the `aerial` stadium preset `(-78, 86, 98)` -> `(0, 0, 0)` on one quintic curve (no speed bumps, level horizon).
-- **Handover (no translucency):** schedule in `src/lib/stadium/handover.ts` (Section 0 progress `t`). Globe finishes turning at `0.60`; every globe surface blends its colour into the ground plinth colour over `0.48 to 0.64` and is hidden at `0.64` (exactly ground-coloured, so the swap is invisible). The stadium then assembles, all opaque, all scaled from zero: pitch surface `0.64 to 0.72`, Law 1 lines centre-out `0.70 to 0.82`, stands `0.78 to 0.90`, goals `0.79 to 0.85`, floodlights `0.88 to 0.97`. Globe and stadium are never on screen together (`npm run check:transitions` probe).
+- **Visual:** MapLibre globe of USGS imagery. Stages in `src/lib/descent/path.ts`: Kween, the great-circle arc, Florida, Volusia County, DeLand, the north-up Spec Martin aerial, then handover. Census outlines and DOM captions. The final aerial is the USDA NAIP crop in `public/aerial/spec-martin.jpg`.
+- **Arc:** Raised great-circle from Mount Elgon, Kween (`1.4200° N, 34.5500° E`) to the measured field centre (`29.020078° N, 81.300012° W`).
+- **Field:** Long axis `2.61°` clockwise from true north. The procedural stadium rotates to that bearing. The main stand stays on the west sideline. Centre mark at the scene origin.
+- **Handover:** At progress `0.86` the map is replaced by the same crop on the R3F ground, camera still north-up and nadir, then the map's WebGL context is released. The pitch grows from the centre spot, lines draw outward, stands extrude, lights rise (`src/lib/stadium/handover.ts`). The photo fades to the paper ground from `0.92` to `0.98` while the camera eases into the `aerial` preset. Globe and stadium geometry are not on screen together.
 
 ---
 

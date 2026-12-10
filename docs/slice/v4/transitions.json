@@ -1,0 +1,3727 @@
+{
+  "failures": [],
+  "runs": {
+    "390": [
+      {
+        "t": 0,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9264916757807753,
+        "released": false
+      },
+      {
+        "t": 0.005555555555555556,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9264309150565074,
+        "released": false
+      },
+      {
+        "t": 0.011111111111111112,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9263580021873861,
+        "released": false
+      },
+      {
+        "t": 0.016666666666666666,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9262243285939968,
+        "released": false
+      },
+      {
+        "t": 0.022222222222222223,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9259448292623648,
+        "released": false
+      },
+      {
+        "t": 0.027777777777777776,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.925713938510147,
+        "released": false
+      },
+      {
+        "t": 0.03333333333333333,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9252886134402722,
+        "released": false
+      },
+      {
+        "t": 0.03888888888888889,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9247417669218617,
+        "released": false
+      },
+      {
+        "t": 0.044444444444444446,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9241584639688906,
+        "released": false
+      },
+      {
+        "t": 0.05,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9234536395673837,
+        "released": false
+      },
+      {
+        "t": 0.05555555555555555,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9225543808482197,
+        "released": false
+      },
+      {
+        "t": 0.06111111111111111,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9215700571150808,
+        "released": false
+      },
+      {
+        "t": 0.06666666666666667,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9205614290922348,
+        "released": false
+      },
+      {
+        "t": 0.07222222222222222,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9194434317657066,
+        "released": false
+      },
+      {
+        "t": 0.07777777777777778,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9181917608457892,
+        "released": false
+      },
+      {
+        "t": 0.08333333333333333,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000012152144853566655,
+        "black": 0.9170616113744076,
+        "released": false
+      },
+      {
+        "t": 0.08888888888888889,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9156276582816867,
+        "released": false
+      },
+      {
+        "t": 0.09444444444444444,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000012152144853566655,
+        "black": 0.9143152266375015,
+        "released": false
+      },
+      {
+        "t": 0.1,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9131729250212662,
+        "released": false
+      },
+      {
+        "t": 0.10555555555555556,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000012152144853566655,
+        "black": 0.911836189087374,
+        "released": false
+      },
+      {
+        "t": 0.1111111111111111,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9106088224571637,
+        "released": false
+      },
+      {
+        "t": 0.11666666666666667,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000012152144853566655,
+        "black": 0.9096001944343176,
+        "released": false
+      },
+      {
+        "t": 0.12222222222222222,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00002430428970713331,
+        "black": 0.9085186535423502,
+        "released": false
+      },
+      {
+        "t": 0.12777777777777777,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00002430428970713331,
+        "black": 0.9079231984445254,
+        "released": false
+      },
+      {
+        "t": 0.13333333333333333,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00003645643456069996,
+        "black": 0.90712115688419,
+        "released": false
+      },
+      {
+        "t": 0.1388888888888889,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00004860857941426662,
+        "black": 0.906647223234901,
+        "released": false
+      },
+      {
+        "t": 0.14444444444444443,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000012152144853566655,
+        "black": 0.9062340503098797,
+        "released": false
+      },
+      {
+        "t": 0.15,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00002430428970713331,
+        "black": 0.9059910074128084,
+        "released": false
+      },
+      {
+        "t": 0.15555555555555556,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00002430428970713331,
+        "black": 0.9058451816745655,
+        "released": false
+      },
+      {
+        "t": 0.16111111111111112,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00003645643456069996,
+        "black": 0.9055170737635193,
+        "released": false
+      },
+      {
+        "t": 0.16666666666666666,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00004860857941426662,
+        "black": 0.9040831206707984,
+        "released": false
+      },
+      {
+        "t": 0.17222222222222222,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00003645643456069996,
+        "black": 0.9016648438449386,
+        "released": false
+      },
+      {
+        "t": 0.17777777777777778,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00006076072426783327,
+        "black": 0.8979948960991615,
+        "released": false
+      },
+      {
+        "t": 0.18333333333333332,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00003645643456069996,
+        "black": 0.8921618665694495,
+        "released": false
+      },
+      {
+        "t": 0.18888888888888888,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00007291286912139993,
+        "black": 0.8840077773727063,
+        "released": false
+      },
+      {
+        "t": 0.19444444444444445,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.8721472839956252,
+        "released": false
+      },
+      {
+        "t": 0.2,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00006076072426783327,
+        "black": 0.8569206464941063,
+        "released": false
+      },
+      {
+        "t": 0.20555555555555555,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00009721715882853324,
+        "black": 0.8358366751731681,
+        "released": false
+      },
+      {
+        "t": 0.2111111111111111,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00006076072426783327,
+        "black": 0.8094665208409284,
+        "released": false
+      },
+      {
+        "t": 0.21666666666666667,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00007291286912139993,
+        "black": 0.7741888443310244,
+        "released": false
+      },
+      {
+        "t": 0.2222222222222222,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00009721715882853324,
+        "black": 0.7310608822457164,
+        "released": false
+      },
+      {
+        "t": 0.22777777777777777,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00009721715882853324,
+        "black": 0.6755134281200632,
+        "released": false
+      },
+      {
+        "t": 0.23333333333333334,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00006076072426783327,
+        "black": 0.612589622068295,
+        "released": false
+      },
+      {
+        "t": 0.2388888888888889,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0001579778830963665,
+        "black": 0.5513428120063191,
+        "released": false
+      },
+      {
+        "t": 0.24444444444444444,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0001336735933892332,
+        "black": 0.4924170616113744,
+        "released": false
+      },
+      {
+        "t": 0.25,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00004860857941426662,
+        "black": 0.43131607728764126,
+        "released": false
+      },
+      {
+        "t": 0.25555555555555554,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000012152144853566655,
+        "black": 0.3726698262243286,
+        "released": false
+      },
+      {
+        "t": 0.2611111111111111,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00004860857941426662,
+        "black": 0.316040831206708,
+        "released": false
+      },
+      {
+        "t": 0.26666666666666666,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00006076072426783327,
+        "black": 0.26138048365536515,
+        "released": false
+      },
+      {
+        "t": 0.2722222222222222,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00002430428970713331,
+        "black": 0.21288127354478065,
+        "released": false
+      },
+      {
+        "t": 0.2777777777777778,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00006076072426783327,
+        "black": 0.16934013853445132,
+        "released": false
+      },
+      {
+        "t": 0.2833333333333333,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00003645643456069996,
+        "black": 0.1343298092113258,
+        "released": false
+      },
+      {
+        "t": 0.28888888888888886,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00008506501397496658,
+        "black": 0.10611252886134402,
+        "released": false
+      },
+      {
+        "t": 0.29444444444444445,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00009721715882853324,
+        "black": 0.08621946773605542,
+        "released": false
+      },
+      {
+        "t": 0.3,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0001093693036820999,
+        "black": 0.07236602260298942,
+        "released": false
+      },
+      {
+        "t": 0.3055555555555556,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0001336735933892332,
+        "black": 0.06390812978490704,
+        "released": false
+      },
+      {
+        "t": 0.3111111111111111,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0001093693036820999,
+        "black": 0.05728521083971321,
+        "released": false
+      },
+      {
+        "t": 0.31666666666666665,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00008506501397496658,
+        "black": 0.048559970834852355,
+        "released": false
+      },
+      {
+        "t": 0.32222222222222224,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00014582573824279985,
+        "black": 0.033454854781869,
+        "released": false
+      },
+      {
+        "t": 0.3277777777777778,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00017013002794993317,
+        "black": 0.01729250212662535,
+        "released": false
+      },
+      {
+        "t": 0.3333333333333333,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00017013002794993317,
+        "black": 0.0049337708105480615,
+        "released": false
+      },
+      {
+        "t": 0.3388888888888889,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0001822821728034998,
+        "black": 0.003840077773727063,
+        "released": false
+      },
+      {
+        "t": 0.34444444444444444,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0001336735933892332,
+        "black": 0.004970227245108762,
+        "released": false
+      },
+      {
+        "t": 0.35,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000012152144853566655,
+        "black": 0.00635557175841536,
+        "released": false
+      },
+      {
+        "t": 0.35555555555555557,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.007983959168793292,
+        "released": false
+      },
+      {
+        "t": 0.3611111111111111,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.011204277554988455,
+        "released": false
+      },
+      {
+        "t": 0.36666666666666664,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.013865597277919552,
+        "released": false
+      },
+      {
+        "t": 0.37222222222222223,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.015700571150808116,
+        "released": false
+      },
+      {
+        "t": 0.37777777777777777,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.013014947138169888,
+        "released": false
+      },
+      {
+        "t": 0.38333333333333336,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.005687203791469194,
+        "released": false
+      },
+      {
+        "t": 0.3888888888888889,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0017256045692064649,
+        "released": false
+      },
+      {
+        "t": 0.39444444444444443,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.002041560335399198,
+        "released": false
+      },
+      {
+        "t": 0.4,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0033175355450236967,
+        "released": false
+      },
+      {
+        "t": 0.40555555555555556,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0032567748207558635,
+        "released": false
+      },
+      {
+        "t": 0.4111111111111111,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0031960140964880303,
+        "released": false
+      },
+      {
+        "t": 0.4166666666666667,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0031960140964880303,
+        "released": false
+      },
+      {
+        "t": 0.4222222222222222,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0032081662413415966,
+        "released": false
+      },
+      {
+        "t": 0.42777777777777776,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0030623405030987968,
+        "released": false
+      },
+      {
+        "t": 0.43333333333333335,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.00308664479280593,
+        "released": false
+      },
+      {
+        "t": 0.4388888888888889,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.002782841171466764,
+        "released": false
+      },
+      {
+        "t": 0.4444444444444444,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0024425811155668977,
+        "released": false
+      },
+      {
+        "t": 0.45,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0006076072426783327,
+        "released": false
+      },
+      {
+        "t": 0.45555555555555555,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0004253250698748329,
+        "released": false
+      },
+      {
+        "t": 0.46111111111111114,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.00038886863531413296,
+        "released": false
+      },
+      {
+        "t": 0.4666666666666667,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.00007291286912139993,
+        "released": false
+      },
+      {
+        "t": 0.4722222222222222,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.000012152144853566655,
+        "released": false
+      },
+      {
+        "t": 0.4777777777777778,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.00008506501397496658,
+        "released": false
+      },
+      {
+        "t": 0.48333333333333334,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0001336735933892332,
+        "released": false
+      },
+      {
+        "t": 0.4888888888888889,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.000012152144853566655,
+        "released": false
+      },
+      {
+        "t": 0.49444444444444446,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.5,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.00002430428970713331,
+        "released": false
+      },
+      {
+        "t": 0.5055555555555555,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.00003645643456069996,
+        "released": false
+      },
+      {
+        "t": 0.5111111111111111,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.00009721715882853324,
+        "released": false
+      },
+      {
+        "t": 0.5166666666666667,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0001093693036820999,
+        "released": false
+      },
+      {
+        "t": 0.5222222222222223,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.00012152144853566654,
+        "released": false
+      },
+      {
+        "t": 0.5277777777777778,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000012152144853566655,
+        "black": 0.0001336735933892332,
+        "released": false
+      },
+      {
+        "t": 0.5333333333333333,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0001336735933892332,
+        "released": false
+      },
+      {
+        "t": 0.5388888888888889,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0001336735933892332,
+        "released": false
+      },
+      {
+        "t": 0.5444444444444444,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.00023089075221776644,
+        "released": false
+      },
+      {
+        "t": 0.55,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.00014582573824279985,
+        "released": false
+      },
+      {
+        "t": 0.5555555555555556,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0001579778830963665,
+        "released": false
+      },
+      {
+        "t": 0.5611111111111111,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.00020658646251063312,
+        "released": false
+      },
+      {
+        "t": 0.5666666666666667,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.00024304289707133308,
+        "released": false
+      },
+      {
+        "t": 0.5722222222222222,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.00004860857941426662,
+        "released": false
+      },
+      {
+        "t": 0.5777777777777777,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.5833333333333334,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.5888888888888889,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.5944444444444444,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6055555555555555,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6111111111111112,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6166666666666667,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6222222222222222,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6277777777777778,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6333333333333333,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6388888888888888,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6444444444444445,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.65,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6555555555555556,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6611111111111111,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6666666666666666,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6722222222222223,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6777777777777778,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000012152144853566655,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6833333333333333,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6888888888888889,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6944444444444444,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.7,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.7055555555555556,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.7111111111111111,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.7166666666666667,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.7222222222222222,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.7277777777777777,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.7333333333333333,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00004860857941426662,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.7388888888888889,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.00004860857941426662,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.7444444444444445,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0001579778830963665,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.75,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0002673471867784664,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.7555555555555555,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0003038036213391664,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.7611111111111111,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0002187386073641998,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.7666666666666667,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.00032810791104629966,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.7722222222222223,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.000315955766192733,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.7777777777777778,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.00020658646251063312,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.7833333333333333,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.000352412200753433,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.7888888888888889,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0005346943735569328,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.7944444444444444,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0005103900838497995,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0005103900838497995,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8055555555555556,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0004374772147283996,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8111111111111111,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0006197593875318994,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8166666666666667,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0007777372706282659,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8222222222222222,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.001057236602260299,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8277777777777777,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.001446105237574432,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8333333333333334,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0017377567140600316,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8388888888888889,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0020901689148134645,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8444444444444444,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.002503341839834731,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.85,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0029772754891238306,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8555555555555555,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0027949933163203306,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8611111111111112,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.0026248632883703973,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8666666666666667,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.0026248632883703973,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8722222222222222,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.0026248632883703973,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8777777777777778,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.0026248632883703973,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8833333333333333,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.0026248632883703973,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8888888888888888,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.0026248632883703973,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8944444444444445,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.0026248632883703973,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.0026127111435168306,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9055555555555556,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.0025884068538096975,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9111111111111111,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.0025884068538096975,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9166666666666666,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.002576254708956131,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9222222222222223,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.002223842508202698,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9277777777777778,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.0020658646251063314,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9333333333333333,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.002576254708956131,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9388888888888889,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.0036091870215092963,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9444444444444444,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.0037793170494592296,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.95,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.004241098553894762,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9555555555555556,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.005006683679669462,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9611111111111111,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.0010086280228460323,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9666666666666667,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.001336735933892332,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9722222222222222,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.0681492283388018,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9777777777777777,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.1353141329444647,
+        "black": 0.00019443431765706648,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9833333333333333,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.18699720500668368,
+        "black": 0.00020658646251063312,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9888888888888889,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.22621217644914327,
+        "black": 0.00020658646251063312,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9944444444444445,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.24543686960748573,
+        "black": 0.0001336735933892332,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 1,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.24704095272815652,
+        "black": 0.00014582573824279985,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      }
+    ],
+    "1440": [
+      {
+        "t": 0,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9409845679012345,
+        "released": false
+      },
+      {
+        "t": 0.005555555555555556,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9409197530864197,
+        "released": false
+      },
+      {
+        "t": 0.011111111111111112,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9408179012345679,
+        "released": false
+      },
+      {
+        "t": 0.016666666666666666,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9406851851851852,
+        "released": false
+      },
+      {
+        "t": 0.022222222222222223,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9404197530864198,
+        "released": false
+      },
+      {
+        "t": 0.027777777777777776,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9400524691358024,
+        "released": false
+      },
+      {
+        "t": 0.03333333333333333,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9396388888888889,
+        "released": false
+      },
+      {
+        "t": 0.03888888888888889,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9391913580246913,
+        "released": false
+      },
+      {
+        "t": 0.044444444444444446,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9385771604938271,
+        "released": false
+      },
+      {
+        "t": 0.05,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9378024691358025,
+        "released": false
+      },
+      {
+        "t": 0.05555555555555555,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9369475308641976,
+        "released": false
+      },
+      {
+        "t": 0.06111111111111111,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9360185185185185,
+        "released": false
+      },
+      {
+        "t": 0.06666666666666667,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.9349660493827161,
+        "released": false
+      },
+      {
+        "t": 0.07222222222222222,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0000030864197530864196,
+        "black": 0.9337993827160493,
+        "released": false
+      },
+      {
+        "t": 0.07777777777777778,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0000030864197530864196,
+        "black": 0.9326141975308642,
+        "released": false
+      },
+      {
+        "t": 0.08333333333333333,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0000030864197530864196,
+        "black": 0.931358024691358,
+        "released": false
+      },
+      {
+        "t": 0.08888888888888889,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000006172839506172839,
+        "black": 0.9300277777777778,
+        "released": false
+      },
+      {
+        "t": 0.09444444444444444,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0000030864197530864196,
+        "black": 0.9288086419753087,
+        "released": false
+      },
+      {
+        "t": 0.1,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0000030864197530864196,
+        "black": 0.9274722222222223,
+        "released": false
+      },
+      {
+        "t": 0.10555555555555556,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000006172839506172839,
+        "black": 0.9262469135802469,
+        "released": false
+      },
+      {
+        "t": 0.1111111111111111,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000009259259259259259,
+        "black": 0.9251358024691358,
+        "released": false
+      },
+      {
+        "t": 0.11666666666666667,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000009259259259259259,
+        "black": 0.924,
+        "released": false
+      },
+      {
+        "t": 0.12222222222222222,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000018518518518518518,
+        "black": 0.9231234567901234,
+        "released": false
+      },
+      {
+        "t": 0.12777777777777777,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000012345679012345678,
+        "black": 0.9223796296296296,
+        "released": false
+      },
+      {
+        "t": 0.13333333333333333,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0000154320987654321,
+        "black": 0.9216913580246914,
+        "released": false
+      },
+      {
+        "t": 0.1388888888888889,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00002777777777777778,
+        "black": 0.9212037037037037,
+        "released": false
+      },
+      {
+        "t": 0.14444444444444443,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000012345679012345678,
+        "black": 0.9207901234567901,
+        "released": false
+      },
+      {
+        "t": 0.15,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000018518518518518518,
+        "black": 0.9205246913580247,
+        "released": false
+      },
+      {
+        "t": 0.15555555555555556,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000018518518518518518,
+        "black": 0.920354938271605,
+        "released": false
+      },
+      {
+        "t": 0.16111111111111112,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000018518518518518518,
+        "black": 0.9200895061728395,
+        "released": false
+      },
+      {
+        "t": 0.16666666666666666,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00002777777777777778,
+        "black": 0.9191111111111111,
+        "released": false
+      },
+      {
+        "t": 0.17222222222222222,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000021604938271604937,
+        "black": 0.9175555555555556,
+        "released": false
+      },
+      {
+        "t": 0.17777777777777778,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000024691358024691357,
+        "black": 0.9150432098765432,
+        "released": false
+      },
+      {
+        "t": 0.18333333333333332,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000024691358024691357,
+        "black": 0.9111234567901234,
+        "released": false
+      },
+      {
+        "t": 0.18888888888888888,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000018518518518518518,
+        "black": 0.9056234567901235,
+        "released": false
+      },
+      {
+        "t": 0.19444444444444445,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000024691358024691357,
+        "black": 0.8979074074074074,
+        "released": false
+      },
+      {
+        "t": 0.2,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00004938271604938271,
+        "black": 0.8881358024691358,
+        "released": false
+      },
+      {
+        "t": 0.20555555555555555,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000021604938271604937,
+        "black": 0.8750802469135802,
+        "released": false
+      },
+      {
+        "t": 0.2111111111111111,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00002777777777777778,
+        "black": 0.8589722222222222,
+        "released": false
+      },
+      {
+        "t": 0.21666666666666667,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000043209876543209875,
+        "black": 0.8383888888888889,
+        "released": false
+      },
+      {
+        "t": 0.2222222222222222,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000043209876543209875,
+        "black": 0.8139074074074074,
+        "released": false
+      },
+      {
+        "t": 0.22777777777777777,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00005864197530864198,
+        "black": 0.7835586419753087,
+        "released": false
+      },
+      {
+        "t": 0.23333333333333334,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000046296296296296294,
+        "black": 0.7486851851851852,
+        "released": false
+      },
+      {
+        "t": 0.2388888888888889,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000040123456790123456,
+        "black": 0.7071666666666667,
+        "released": false
+      },
+      {
+        "t": 0.24444444444444444,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00005864197530864198,
+        "black": 0.6614753086419753,
+        "released": false
+      },
+      {
+        "t": 0.25,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00005246913580246914,
+        "black": 0.6096141975308642,
+        "released": false
+      },
+      {
+        "t": 0.25555555555555554,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00005864197530864198,
+        "black": 0.5558950617283951,
+        "released": false
+      },
+      {
+        "t": 0.2611111111111111,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00006790123456790123,
+        "black": 0.49920987654320986,
+        "released": false
+      },
+      {
+        "t": 0.26666666666666666,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00006790123456790123,
+        "black": 0.453320987654321,
+        "released": false
+      },
+      {
+        "t": 0.2722222222222222,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00004938271604938271,
+        "black": 0.4141975308641975,
+        "released": false
+      },
+      {
+        "t": 0.2777777777777778,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000046296296296296294,
+        "black": 0.38035185185185183,
+        "released": false
+      },
+      {
+        "t": 0.2833333333333333,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000037037037037037037,
+        "black": 0.35310493827160494,
+        "released": false
+      },
+      {
+        "t": 0.28888888888888886,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00002777777777777778,
+        "black": 0.3328055555555556,
+        "released": false
+      },
+      {
+        "t": 0.29444444444444445,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000024691358024691357,
+        "black": 0.31767283950617287,
+        "released": false
+      },
+      {
+        "t": 0.3,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000012345679012345678,
+        "black": 0.30789506172839504,
+        "released": false
+      },
+      {
+        "t": 0.3055555555555556,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000012345679012345678,
+        "black": 0.30156172839506173,
+        "released": false
+      },
+      {
+        "t": 0.3111111111111111,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0000154320987654321,
+        "black": 0.2967901234567901,
+        "released": false
+      },
+      {
+        "t": 0.31666666666666665,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000018518518518518518,
+        "black": 0.28965123456790126,
+        "released": false
+      },
+      {
+        "t": 0.32222222222222224,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000018518518518518518,
+        "black": 0.2768456790123457,
+        "released": false
+      },
+      {
+        "t": 0.3277777777777778,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0000030864197530864196,
+        "black": 0.25403086419753085,
+        "released": false
+      },
+      {
+        "t": 0.3333333333333333,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0000030864197530864196,
+        "black": 0.22051543209876542,
+        "released": false
+      },
+      {
+        "t": 0.3388888888888889,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.17314506172839506,
+        "released": false
+      },
+      {
+        "t": 0.34444444444444444,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.11487345679012345,
+        "released": false
+      },
+      {
+        "t": 0.35,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.05068827160493827,
+        "released": false
+      },
+      {
+        "t": 0.35555555555555557,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.014271604938271605,
+        "released": false
+      },
+      {
+        "t": 0.3611111111111111,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.004416666666666667,
+        "released": false
+      },
+      {
+        "t": 0.36666666666666664,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0035123456790123455,
+        "released": false
+      },
+      {
+        "t": 0.37222222222222223,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0015092592592592592,
+        "released": false
+      },
+      {
+        "t": 0.37777777777777777,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.001962962962962963,
+        "released": false
+      },
+      {
+        "t": 0.38333333333333336,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0023765432098765433,
+        "released": false
+      },
+      {
+        "t": 0.3888888888888889,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.00241358024691358,
+        "released": false
+      },
+      {
+        "t": 0.39444444444444443,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.001845679012345679,
+        "released": false
+      },
+      {
+        "t": 0.4,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0014444444444444444,
+        "released": false
+      },
+      {
+        "t": 0.40555555555555556,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0009691358024691358,
+        "released": false
+      },
+      {
+        "t": 0.4111111111111111,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0009320987654320988,
+        "released": false
+      },
+      {
+        "t": 0.4166666666666667,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0008919753086419753,
+        "released": false
+      },
+      {
+        "t": 0.4222222222222222,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0008302469135802469,
+        "released": false
+      },
+      {
+        "t": 0.42777777777777776,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0008518518518518519,
+        "released": false
+      },
+      {
+        "t": 0.43333333333333335,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0008919753086419753,
+        "released": false
+      },
+      {
+        "t": 0.4388888888888889,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0009351851851851852,
+        "released": false
+      },
+      {
+        "t": 0.4444444444444444,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0008703703703703704,
+        "released": false
+      },
+      {
+        "t": 0.45,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0009104938271604938,
+        "released": false
+      },
+      {
+        "t": 0.45555555555555555,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0013024691358024692,
+        "released": false
+      },
+      {
+        "t": 0.46111111111111114,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0020185185185185184,
+        "released": false
+      },
+      {
+        "t": 0.4666666666666667,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.002287037037037037,
+        "released": false
+      },
+      {
+        "t": 0.4722222222222222,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.002419753086419753,
+        "released": false
+      },
+      {
+        "t": 0.4777777777777778,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0029660493827160495,
+        "released": false
+      },
+      {
+        "t": 0.48333333333333334,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.003478395061728395,
+        "released": false
+      },
+      {
+        "t": 0.4888888888888889,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.001493827160493827,
+        "released": false
+      },
+      {
+        "t": 0.49444444444444446,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0001234567901234568,
+        "released": false
+      },
+      {
+        "t": 0.5,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.00004938271604938271,
+        "released": false
+      },
+      {
+        "t": 0.5055555555555555,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.00008333333333333333,
+        "released": false
+      },
+      {
+        "t": 0.5111111111111111,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.000046296296296296294,
+        "released": false
+      },
+      {
+        "t": 0.5166666666666667,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.5222222222222223,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.5277777777777778,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.5333333333333333,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.5388888888888889,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.5444444444444444,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.55,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.5555555555555556,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.5611111111111111,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.5666666666666667,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.5722222222222222,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.5777777777777777,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.5833333333333334,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.5888888888888889,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.5944444444444444,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6055555555555555,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0000030864197530864196,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6111111111111112,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0000030864197530864196,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6166666666666667,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6222222222222222,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6277777777777778,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6333333333333333,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6388888888888888,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6444444444444445,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.65,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6555555555555556,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6611111111111111,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6666666666666666,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6722222222222223,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6777777777777778,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6833333333333333,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6888888888888889,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.6944444444444444,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.7,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.7055555555555556,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.7111111111111111,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.7166666666666667,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.7222222222222222,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.7277777777777777,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0000030864197530864196,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.7333333333333333,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0000154320987654321,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.7388888888888889,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.000018518518518518518,
+        "black": 0,
+        "released": false
+      },
+      {
+        "t": 0.7444444444444445,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0000617283950617284,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.75,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.00006481481481481482,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.7555555555555555,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.00009567901234567901,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.7611111111111111,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.00008950617283950617,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.7666666666666667,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.00012962962962962963,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.7722222222222223,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.00012037037037037037,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.7777777777777778,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.00012037037037037037,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.7833333333333333,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.00013580246913580247,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.7888888888888889,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0001388888888888889,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.7944444444444444,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.00017901234567901234,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.00019135802469135801,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8055555555555556,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0001882716049382716,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8111111111111111,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0004475308641975309,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8166666666666667,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0005771604938271605,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8222222222222222,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0008734567901234568,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8277777777777777,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0011111111111111111,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8333333333333334,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0011635802469135803,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8388888888888889,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0011419753086419754,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8444444444444444,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0015339506172839506,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.85,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0019104938271604938,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8555555555555555,
+        "contexts": 2,
+        "peak": 2,
+        "mapVisible": true,
+        "paper": 0.0019043209876543209,
+        "black": 0,
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8611111111111112,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.001824074074074074,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8666666666666667,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.001824074074074074,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8722222222222222,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.001824074074074074,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8777777777777778,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.001824074074074074,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8833333333333333,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.001824074074074074,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8888888888888888,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.001787037037037037,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.8944444444444445,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.0017037037037037038,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.0016975308641975309,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9055555555555556,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.0016975308641975309,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9111111111111111,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.0016975308641975309,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9166666666666666,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.001521604938271605,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9222222222222223,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.0015185185185185184,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9277777777777778,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.0015771604938271606,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9333333333333333,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.002058641975308642,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9388888888888889,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.0025185185185185185,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9444444444444444,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.003191358024691358,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.95,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.004061728395061729,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9555555555555556,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.00508641975308642,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9611111111111111,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.015037037037037036,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9666666666666667,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.027601851851851853,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9722222222222222,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.097,
+        "black": 0,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9777777777777777,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.10833024691358024,
+        "black": 0.000037037037037037037,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9833333333333333,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.14946913580246915,
+        "black": 0.0001080246913580247,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9888888888888889,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.19171604938271605,
+        "black": 0.0002530864197530864,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 0.9944444444444445,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.2143641975308642,
+        "black": 0.00022222222222222223,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      },
+      {
+        "t": 1,
+        "contexts": 1,
+        "peak": 2,
+        "mapVisible": false,
+        "paper": 0.21629938271604937,
+        "black": 0.00022222222222222223,
+        "released": true,
+        "probe": {
+          "globeVisible": false,
+          "stadiumVisible": true,
+          "translucent": []
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "sourceId": "fl_m_2908162_se_17_030_20251030",
+  "asset": "https://naipeuwest.blob.core.windows.net/naip/v002/fl/2025/fl_030cm_2025/29081/m_2908162_se_17_030_20251030.tif",
+  "acquired": "2025-10-30T16:00:00.000000Z",
+  "nativeMpp": 0.3,
+  "crs": "EPSG:26917",
+  "licence": "USDA NAIP, public domain",
+  "mirror": "Microsoft Planetary Computer public STAC (anonymous SAS read, no account, no API key)",
+  "handoverFile": "/aerial/spec-martin.jpg",
+  "handoverBytes": 895258,
+  "handoverSize": 2400,
+  "handoverMpp": 0.3,
+  "handoverBounds": [
+    -81.30371025135737,
+    29.01684401434687,
+    -81.29631374864262,
+    29.023311884390136
+  ],
+  "field": [
+    -81.300012,
+    29.020078
+  ],
+  "fieldBearingDeg": 2.61,
+  "mainStandSide": "west",
+  "screen": {
+    "desktop": {
+      "cssPxMpp": 0.32,
+      "upscale": 0.937499999999999
+    },
+    "mobile": {
+      "cssPxMpp": 0.4,
+      "upscale": 0.7499999999999994
+    }
+  }
+}

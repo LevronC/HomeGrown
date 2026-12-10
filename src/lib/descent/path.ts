@@ -1,7 +1,10 @@
 /** Shared by the renderer, tile-cover recorder and numerical tests. No browser dependencies. */
 export const EARTH_CIRCUMFERENCE = 40075016.68557849;
 export const KWEEN: [number, number] = [34.55, 1.42];
-export const FIELD: [number, number] = [-81.3, 29.0201];
+/** Centre mark measured on the 2025-10-30 NAIP crop. Brief figure was 29.0201 N, 81.3000 W. */
+export const FIELD: [number, number] = [-81.300012, 29.020078];
+/** Long axis, clockwise from true north, toward the north end. Main stand is west. */
+export const FIELD_BEARING_DEG = 2.61;
 export const HANDOVER = 0.86;
 export const STAGES = [
   { id: 'kween', caption: 'Kween, Uganda.', start: 0, end: 0.17, capture: 0.035 },

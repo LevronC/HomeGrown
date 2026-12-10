@@ -29,6 +29,28 @@ Downloader plan: only manifest tiles into `public/tiles/usgs/{z}/{y}/{x}.jpg`; o
 
 MapLibre v5+ globe with scroll-driven jumpTo; Kween, arc, Florida, Volusia County, DeLand, Spec Martin, then assembly. Keep caption reading windows while camera motion continues. Real field centre and bearing must be measured from the photo, not assumed from the approximate BRIEF coordinates. One photo-to-R3F alignment iteration only; if it fails visual and numerical checks, use the authorized hard broadcast cut and report it. Release the map context after handover and handle reverse scrolling without leaking contexts. Preserve all standing and requested new gates. No Phase 4 or push.
 
+## Section 0 final aerial (approved 2026-12-10)
+
+The National Map Access API returned no downloadable HRO or NAIP image at this coordinate, and its NAIP image service timed out. The stadium frame uses the original USDA NAIP scene instead.
+
+| | |
+|---|---|
+| Scene | `fl_m_2908162_se_17_030_20251030` |
+| Acquired | 30 October 2025 |
+| Native resolution | 0.30 m |
+| CRS | EPSG:26917 (NAD83 / UTM zone 17N), reprojected to Web Mercator for the crop |
+| Licence | USDA NAIP, public domain |
+| Host | Microsoft Planetary Computer public STAC, anonymous read, no account and no API key |
+| Source GeoTIFF | `https://naipeuwest.blob.core.windows.net/naip/v002/fl/2025/fl_030cm_2025/29081/m_2908162_se_17_030_20251030.tif` |
+| STAC item | `https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/fl_m_2908162_se_17_030_20251030` |
+| Committed file | `public/aerial/spec-martin.jpg` (720 m square, north-up). The source GeoTIFF is gitignored. |
+
+Measured on that crop: field centre `-81.300012, 29.020078` (about 2.7 m from the brief's approximate point). Long-axis bearing `2.61°` clockwise from true north. The larger stand is on the west sideline. At 1x device pixel ratio the final frame is 0.32 m per CSS pixel on a 1440-wide viewport (0.94x the native pixel, a slight downscale) and 0.40 m per CSS pixel at 390 wide (0.75x). Both stay under 1.5x upscaling.
+
+Footer line, unchanged from the plan: "Imagery: USGS The National Map (NASA Blue Marble, USDA NAIP). Boundaries: US Census Bureau."
+
+USGS path tiles stay the descent imagery. Tiles whose near-black pixels were checked against the source had no alpha; that darkness is water in the opaque imagery, not a no-data hole. The repair script is idempotent and a second run fetches nothing.
+
 ## 1. Library Check (Verified via npm on 2026-12-09)
 
 | Package | Verified Version | Peer / Compatibility Notes | Role |

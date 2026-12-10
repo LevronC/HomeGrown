@@ -14,6 +14,7 @@ import { markingsReveal } from "./PitchMesh";
 import { currentGlobeProgress, useGlobeState } from "./useGlobeState";
 import { CameraRig } from "./CameraRig";
 import { AerialGround } from "./AerialGround";
+import { FIELD_BEARING_DEG } from "@/lib/descent/path";
 import { PitchMesh } from "./PitchMesh";
 import { StandsAndLights } from "./StandsAndLights";
 import { StillFallback } from "./StillFallback";
@@ -342,7 +343,7 @@ export function StadiumCanvas({
 
         {!forcedPreset && <AerialGround onReady={onSceneReady} />}
 
-        <group ref={stadiumGroupRef} name="stadium-root">
+        <group ref={stadiumGroupRef} name="stadium-root" rotation={[0, (-FIELD_BEARING_DEG * Math.PI) / 180, 0]}>
           <MemoPitchMesh lowDetail={isMobile} />
           <MemoStandsAndLights lowDetail={isMobile} />
           <InSceneFormation mode={formation} compactLabels={isMobile} />
