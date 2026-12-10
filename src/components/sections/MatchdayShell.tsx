@@ -173,6 +173,7 @@ export function MatchdayShell({
           section0Progress={initialPreset === "globe-elgon" ? 0 : 1}
           teamSheetProgress={1}
           forcedPreset={initialPreset}
+          stillCaptureMode={stillCaptureMode}
           toneMapping={toneMapping}
           debugEnabled={debugEnabled}
           onTelemetry={setTelemetry}

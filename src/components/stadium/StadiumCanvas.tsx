@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { memo, useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import * as THREE from "three";
 import type { DebugTelemetry } from "@/components/chrome/DebugOverlay";
 import { InSceneFormation } from "@/components/overlays/InSceneFormation";
@@ -37,11 +37,15 @@ interface StadiumCanvasProps {
   forcedPreset?: CameraPresetId | null;
   showFormation?: boolean;
   showPassingMove?: boolean;
+  stillCaptureMode?: boolean;
   toneMapping?: ToneMappingMode;
   debugEnabled?: boolean;
   onTelemetry?: (t: DebugTelemetry) => void;
   onSceneReady?: () => void;
 }
+
+const MemoPitchMesh = memo(PitchMesh);
+const MemoStandsAndLights = memo(StandsAndLights);
 
 function useMediaQuery(query: string): boolean {
   return useSyncExternalStore(
@@ -59,16 +63,82 @@ function subscribeNoop() {
   return () => {};
 }
 
+let cachedWebGLSupport: boolean | null = null;
+
 function checkWebGLClient(): boolean {
+  if (cachedWebGLSupport !== null) return cachedWebGLSupport;
   try {
     const canvas = document.createElement("canvas");
-    return Boolean(
+    const gl =
       window.WebGLRenderingContext &&
-        (canvas.getContext("webgl2") || canvas.getContext("webgl"))
-    );
+      (canvas.getContext("webgl2") || canvas.getContext("webgl"));
+    cachedWebGLSupport = Boolean(gl);
+    if (gl) {
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
+    }
+    return cachedWebGLSupport;
   } catch {
+    cachedWebGLSupport = false;
     return false;
   }
+}
+
+function applyStadiumOpacity(group: THREE.Object3D, opacity: number) {
+  group.traverse((obj) => {
+    const mat = (obj as THREE.Mesh).material;
+    const mats = Array.isArray(mat) ? mat : mat ? [mat] : [];
+    for (const m of mats) {
+      if (m.userData.baseOpacity === undefined) {
+        m.userData.baseOpacity = m.opacity;
+        m.userData.baseTransparent = m.transparent;
+        m.userData.baseDepthWrite = m.depthWrite;
+      }
+      const baseOp = m.userData.baseOpacity as number;
+      const baseTr = m.userData.baseTransparent as boolean;
+      const baseDw = m.userData.baseDepthWrite as boolean;
+      const nextTr = baseTr || opacity < 0.999;
+      if (m.transparent !== nextTr) {
+        m.transparent = nextTr;
+        m.needsUpdate = true;
+      }
+      m.opacity = baseOp * opacity;
+      m.depthWrite = opacity >= 0.999 ? baseDw : false;
+    }
+  });
+}
+
+function StadiumFadeSync({
+  groupRef,
+  opacity,
+}: {
+  groupRef: React.RefObject<THREE.Group | null>;
+  opacity: number;
+}) {
+  const { gl, scene, camera } = useThree();
+  const lastOpacity = useRef<number>(-1);
+  const compiled = useRef(false);
+
+  useLayoutEffect(() => {
+    const group = groupRef.current ?? scene.getObjectByName("stadium-root");
+    if (!group) return;
+    applyStadiumOpacity(group, opacity);
+    lastOpacity.current = opacity;
+    if (!compiled.current) {
+      gl.compile(scene, camera);
+      compiled.current = true;
+    }
+  }, [gl, scene, camera, groupRef, opacity]);
+
+  useFrame(() => {
+    const group = groupRef.current ?? scene.getObjectByName("stadium-root");
+    if (!group) return;
+    if (lastOpacity.current !== opacity) {
+      applyStadiumOpacity(group, opacity);
+      lastOpacity.current = opacity;
+    }
+  });
+
+  return null;
 }
 
 function RendererTuning({
@@ -139,6 +209,7 @@ export function StadiumCanvas({
   forcedPreset = null,
   showFormation = false,
   showPassingMove = false,
+  stillCaptureMode = false,
   toneMapping = "agx",
   debugEnabled = false,
   onTelemetry,
@@ -151,6 +222,7 @@ export function StadiumCanvas({
     checkWebGLClient,
     () => true
   );
+  const stadiumGroupRef = useRef<THREE.Group>(null);
 
   const activePresetId: CameraPresetId =
     forcedPreset ??
@@ -175,6 +247,10 @@ export function StadiumCanvas({
     aerial.target
   );
 
+  const preserveBuffer =
+    Boolean(stillCaptureMode) ||
+    process.env.NEXT_PUBLIC_PRESERVE_BUFFER === "1";
+
   return (
     <div
       className="fixed inset-0 z-0 pointer-events-none bg-[#ece8e0]"
@@ -189,14 +265,17 @@ export function StadiumCanvas({
           alpha: false,
           antialias: true,
           powerPreference: "high-performance",
-          preserveDrawingBuffer: true,
+          preserveDrawingBuffer: preserveBuffer,
           toneMapping:
             toneMapping === "aces"
               ? THREE.ACESFilmicToneMapping
               : THREE.AgXToneMapping,
           toneMappingExposure: toneMapping === "aces" ? 1.0 : 1.04,
         }}
-        onCreated={() => onSceneReady?.()}
+        onCreated={({ gl, scene, camera }) => {
+          gl.compile(scene, camera);
+          onSceneReady?.();
+        }}
       >
         <color attach="background" args={BG_COLOR_ARGS} />
         <fog attach="fog" args={FOG_ARGS} />
@@ -238,9 +317,9 @@ export function StadiumCanvas({
           sinkY={globeState.globeSinkY}
         />
 
-        <group name="stadium-root" visible={globeState.stadiumVisible}>
-          <PitchMesh lowDetail={isMobile} />
-          <StandsAndLights lowDetail={isMobile} />
+        <group ref={stadiumGroupRef} name="stadium-root">
+          <MemoPitchMesh lowDetail={isMobile} />
+          <MemoStandsAndLights lowDetail={isMobile} />
           <InSceneFormation
             visible={showFormation}
             showLabels={showFormation}
@@ -249,6 +328,7 @@ export function StadiumCanvas({
           />
           <InScenePassingMove visible={showPassingMove} showLabels={showPassingMove} />
         </group>
+        <StadiumFadeSync groupRef={stadiumGroupRef} opacity={globeState.stadiumOpacity} />
       </Canvas>
     </div>
   );

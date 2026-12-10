@@ -36,14 +36,23 @@ describe("Section 0 globe-to-stadium transition", () => {
     const end = sampleGlobeToStadiumTransition(1, aerial.position, aerial.target);
 
     expect(start.globeOpacity).toBe(1);
+    expect(start.stadiumOpacity).toBe(0);
     expect(start.stadiumVisible).toBe(false);
+
+    // At 0.56 (before globe fade-out begins at 0.62), stadium is already fading in (>15% overlap)
+    const preFadeOut = sampleGlobeToStadiumTransition(0.56, aerial.position, aerial.target);
+    expect(preFadeOut.globeOpacity).toBe(1);
+    expect(preFadeOut.stadiumOpacity).toBeGreaterThan(0);
+    expect(preFadeOut.stadiumOpacity).toBeLessThan(1);
 
     expect(mid.globeOpacity).toBeGreaterThan(0);
     expect(mid.globeOpacity).toBeLessThan(1);
+    expect(mid.stadiumOpacity).toBe(1);
     expect(mid.stadiumVisible).toBe(true);
     expect(mid.globeSinkY).toBeLessThan(0);
 
     expect(end.globeOpacity).toBe(0);
+    expect(end.stadiumOpacity).toBe(1);
     expect(end.stadiumVisible).toBe(true);
     expect(end.cameraPosition.x).toBeCloseTo(aerial.position[0], 3);
     expect(end.cameraPosition.y).toBeCloseTo(aerial.position[1], 3);

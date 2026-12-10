@@ -66,8 +66,7 @@ export function GlobeIntro({ opacity, quaternion, sinkY = 0 }: GlobeIntroProps) 
     []
   );
 
-  if (opacity <= 0.01) return null;
-
+  // Keep mounted continuously with opacity driven cleanly so shaders stay precompiled
   const isFading = opacity < 0.99;
 
   return (
@@ -85,7 +84,7 @@ export function GlobeIntro({ opacity, quaternion, sinkY = 0 }: GlobeIntroProps) 
           emissiveIntensity={0.42}
           roughness={0.96}
           metalness={0}
-          transparent={isFading}
+          transparent
           opacity={opacity}
           depthWrite={!isFading}
         />
@@ -114,11 +113,11 @@ export function GlobeIntro({ opacity, quaternion, sinkY = 0 }: GlobeIntroProps) 
       {/* Origin & destination markers */}
       <mesh position={elgonPoint}>
         <sphereGeometry args={MARKER_SPHERE_ARGS} />
-        <meshBasicMaterial color="#095540" transparent={isFading} opacity={opacity} />
+        <meshBasicMaterial color="#095540" transparent opacity={opacity} depthWrite={false} />
       </mesh>
       <mesh position={delandPoint}>
         <sphereGeometry args={MARKER_SPHERE_ARGS} />
-        <meshBasicMaterial color="#3b8729" transparent={isFading} opacity={opacity} />
+        <meshBasicMaterial color="#3b8729" transparent opacity={opacity} depthWrite={false} />
       </mesh>
     </group>
   );

@@ -104,6 +104,7 @@ export function sampleGlobeToStadiumTransition(
   globeQuaternion: THREE.Quaternion;
   globeSinkY: number;
   globeOpacity: number;
+  stadiumOpacity: number;
   stadiumVisible: boolean;
   cameraPosition: THREE.Vector3;
   cameraTarget: THREE.Vector3;
@@ -123,18 +124,29 @@ export function sampleGlobeToStadiumTransition(
   const cameraPosition = startPos.lerp(endPos, easeCamera);
   const cameraTarget = startTarget.lerp(endTarget, easeCamera);
 
+  // Stadium starts fading in at 0.44 (18% before globe fade-out at 0.62) and hits 1.0 at 0.72
+  const stadiumStart = 0.44;
+  const stadiumEnd = 0.72;
+  const stadiumOpacity =
+    t <= stadiumStart
+      ? 0
+      : t >= stadiumEnd
+      ? 1
+      : smootherstep((t - stadiumStart) / (stadiumEnd - stadiumStart));
+
   // Crossfade & sink globe subtly so the flat stadium ground never z-fights or pops
   const fadeStart = 0.62;
   const fadeEnd = 0.88;
   const fadeT = smootherstep((t - fadeStart) / (fadeEnd - fadeStart));
   const globeOpacity = t <= fadeStart ? 1 : t >= fadeEnd ? 0 : 1 - fadeT;
-  const globeSinkY = t <= fadeStart ? 0 : -1.8 * fadeT;
-  const stadiumVisible = t >= 0.56;
+  const globeSinkY = t <= fadeStart ? 0 : -4.2 * fadeT;
+  const stadiumVisible = t >= stadiumStart;
 
   return {
     globeQuaternion,
     globeSinkY,
     globeOpacity,
+    stadiumOpacity,
     stadiumVisible,
     cameraPosition,
     cameraTarget,
