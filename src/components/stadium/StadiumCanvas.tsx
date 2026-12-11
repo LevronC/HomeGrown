@@ -4,8 +4,9 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { memo, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import * as THREE from "three";
 import type { DebugTelemetry } from "@/components/chrome/DebugOverlay";
-import { InSceneFormation } from "@/components/overlays/InSceneFormation";
-import { InScenePassingMove } from "@/components/overlays/InScenePassingMove";
+import { FormationLabels, InSceneFormation } from "@/components/overlays/InSceneFormation";
+import { InScenePassingMove, PassingMoveLabels } from "@/components/overlays/InScenePassingMove";
+import { LabelBus, LabelBusContext, LabelProjector } from "@/components/overlays/sceneLabels";
 import { MATCH_SECTIONS, type CameraPresetId } from "@/lib/sections/registry";
 import { useScrollSelector } from "@/lib/scroll/useScrollSelector";
 import { resolveCameraShot } from "@/lib/stadium/cameraShots";
@@ -267,6 +268,8 @@ export function StadiumCanvas({
     () => true
   );
   const stadiumGroupRef = useRef<THREE.Group>(null);
+  // One label layer for the scene: plain DOM in this tree, positioned by LabelProjector inside the Canvas.
+  const [labelBus] = useState(() => new LabelBus());
 
   // Coarse preset for the still fallback (re-renders only when the preset changes).
   const scrollPresetId = useScrollSelector<CameraPresetId>(
@@ -285,6 +288,7 @@ export function StadiumCanvas({
     process.env.NEXT_PUBLIC_PRESERVE_BUFFER === "1";
 
   return (
+    <LabelBusContext.Provider value={labelBus}>
     <div
       className="fixed inset-0 z-0 pointer-events-none bg-[#ece8e0]"
       aria-hidden="true"
@@ -347,12 +351,18 @@ export function StadiumCanvas({
         <group ref={stadiumGroupRef} name="stadium-root" rotation={[0, (-FIELD_BEARING_DEG * Math.PI) / 180, 0]}>
           <MemoPitchMesh lowDetail={isMobile} />
           <MemoStandsAndLights lowDetail={isMobile} />
-          <InSceneFormation mode={formation} compactLabels={isMobile} />
+          <InSceneFormation mode={formation} />
           <InScenePassingMove visible={showPassingMove} showLabels={showPassingMove} />
         </group>
         <HandoverSync groupRef={stadiumGroupRef} forcedPreset={forcedPreset} />
         {preserveBuffer && <HandoverProbe />}
+        <LabelProjector />
       </Canvas>
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" data-scene-labels>
+        <FormationLabels mode={formation} compactLabels={isMobile} />
+        <PassingMoveLabels visible={showPassingMove} />
+      </div>
     </div>
+    </LabelBusContext.Provider>
   );
 }

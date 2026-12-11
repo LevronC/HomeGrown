@@ -1,6 +1,6 @@
 "use client";
 
-import { Html } from "@react-three/drei";
+import { LabelAnchor, SceneLabel } from "@/components/overlays/sceneLabels";
 import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
@@ -21,6 +21,8 @@ export const GRIPPER_PASSING_MOVE: readonly PassingMoveNode[] = [
   { id: "gate", label: "Evidence gate", x: 6, z: -26 },
   { id: "answer", label: "Cited ruling", x: 0, z: -40 },
 ] as const;
+
+const NODE_LABEL_LIFT: [number, number, number] = [0, 1.0, 0];
 
 interface InScenePassingMoveProps {
   nodes?: readonly PassingMoveNode[];
@@ -93,18 +95,26 @@ export function InScenePassingMove({
             <meshBasicMaterial color={idx === nodes.length - 1 ? "#3b8729" : "#095540"} />
           </mesh>
 
-          {showLabels && (
-            <Html position={[0, 1.0, 0]} center distanceFactor={64} zIndexRange={[10, 0]}>
-              <div className="pointer-events-none select-none whitespace-nowrap rounded-md border border-black/15 bg-white/95 px-2 py-0.5 text-[10px] font-medium text-black shadow-sm">
-                <span className="font-broadcast tabular-nums-broadcast mr-1 font-bold text-stetson">
-                  {idx + 1}
-                </span>
-                {node.label}
-              </div>
-            </Html>
-          )}
+          {showLabels && <LabelAnchor id={`passing-${node.id}`} position={NODE_LABEL_LIFT} />}
         </group>
       ))}
     </group>
+  );
+}
+
+/** DOM part (outside <Canvas>, in the label layer): numbered step labels, positioned by LabelProjector. */
+export function PassingMoveLabels({ nodes = GRIPPER_PASSING_MOVE, visible = true }: { nodes?: readonly PassingMoveNode[]; visible?: boolean }) {
+  if (!visible) return null;
+  return (
+    <>
+      {nodes.map((node, idx) => (
+        <SceneLabel key={node.id} id={`passing-${node.id}`} distanceFactor={64} zIndexRange={[10, 0]}>
+          <div className="pointer-events-none select-none whitespace-nowrap rounded-md border border-black/15 bg-white/95 px-2 py-0.5 text-[10px] font-medium text-black shadow-sm">
+            <span className="font-broadcast tabular-nums-broadcast mr-1 font-bold text-stetson">{idx + 1}</span>
+            {node.label}
+          </div>
+        </SceneLabel>
+      ))}
+    </>
   );
 }
