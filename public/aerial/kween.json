@@ -1,0 +1,41 @@
+{
+  "mosaic": "s2cloudless-2024_3857",
+  "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg",
+  "licence": "CC BY 4.0",
+  "credit": "Sentinel-2 cloudless by EOX (contains modified Copernicus Sentinel data 2024)",
+  "nativeMpp": 10,
+  "center": [
+    34.58,
+    1.41
+  ],
+  "desktop": {
+    "file": "/aerial/kween-1440.jpg",
+    "bytes": 226087,
+    "quality": 76,
+    "bounds": [
+      34.42213617135016,
+      1.3113629407481473,
+      34.737863828649836,
+      1.5086328797622277
+    ],
+    "frameKm": [
+      35.136,
+      21.96
+    ]
+  },
+  "mobile": {
+    "file": "/aerial/kween-390.jpg",
+    "bytes": 69056,
+    "quality": 76,
+    "bounds": [
+      34.48133510709383,
+      1.196534410745847,
+      34.67866489290617,
+      1.623446015372557
+    ],
+    "frameKm": [
+      21.96,
+      47.523692307692315
+    ]
+  }
+}

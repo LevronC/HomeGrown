@@ -288,7 +288,7 @@ export function MatchdayShell({
           </section>
         ))}
       </main>
-      <footer className="relative z-10 bg-white px-4 py-6 text-xs text-black">Imagery: USGS The National Map (NASA Blue Marble, USDA NAIP). Boundaries: US Census Bureau.</footer>
+      <footer className="relative z-10 bg-white px-4 py-6 text-xs text-black">Imagery: USGS The National Map (NASA Blue Marble, USDA NAIP). Sentinel-2 cloudless by EOX (contains modified Copernicus Sentinel data). Boundaries: US Census Bureau.</footer>
     </div>
   );
 }

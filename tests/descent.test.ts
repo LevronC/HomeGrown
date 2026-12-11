@@ -1,5 +1,5 @@
 import {describe,it,expect,vi} from 'vitest';
-import {cameraAt,STAGES,HANDOVER,groundMpp,FIELD,FIELD_BEARING_DEG,KWEEN,KWEEN_MAX_ZOOM,travel,greatCircle} from '@/lib/descent/path';
+import {cameraAt,STAGES,HANDOVER,groundMpp,FIELD,FIELD_BEARING_DEG,KWEEN,KWEEN_MIN_FRAME_M,travel,greatCircle} from '@/lib/descent/path';
 import { resolveCameraShot } from '@/lib/stadium/cameraShots';
 import { MATCH_SECTIONS } from '@/lib/sections/registry';
 import {groundOffset,aerialHeight,imageGroundBounds} from '@/lib/descent/alignment';
@@ -17,13 +17,15 @@ describe('Real geography descent',()=>{
   for(let i=501;i<1000;i++){const x=i/1000,v=(travel(x+d)-travel(x-d))/(2*d);expect(v).toBeLessThanOrEqual(last+1e-8);expect(v).toBeGreaterThan(.1);last=v;}
  });
  it('ends the great circle at the continuity marker',()=>{greatCircle(0).forEach((v,i)=>expect(v).toBeCloseTo(KWEEN[i],8));greatCircle(1).forEach((v,i)=>expect(v).toBeCloseTo(FIELD[i],8));});
- it('keeps Cheminy at two decimal degrees and district scale',()=>{
+ it('keeps Cheminy at two decimal degrees and no closer than 15 km',()=>{
   expect(KWEEN).toEqual([34.58,1.41]);
   for (const [w,h] of [[1440,900],[390,844]] as const) {
-    for (let i=0;i<=80;i++) {
-      const c=cameraAt(i/400,w,h);
-      const near=Math.hypot(c.center[0]-KWEEN[0], c.center[1]-KWEEN[1])<0.5;
-      if (near) expect(c.zoom).toBeLessThanOrEqual(KWEEN_MAX_ZOOM);
+    for (let i=0;i<=200;i++) {
+      const c=cameraAt(i/200,w,h);
+      const near=Math.hypot(c.center[0]-KWEEN[0], c.center[1]-KWEEN[1])<0.4;
+      if (!near) continue;
+      const across=groundMpp(c.center[1], c.zoom)*Math.min(c.width,c.height);
+      expect(across).toBeGreaterThanOrEqual(KWEEN_MIN_FRAME_M-1);
     }
   }
  });

@@ -47,7 +47,21 @@ The National Map Access API returned no downloadable HRO or NAIP image at this c
 
 Measured on that crop: field centre `-81.300012, 29.020078` (about 2.7 m from the brief's approximate point). Long-axis bearing `2.61°` clockwise from true north. The larger stand is on the west sideline. At 1x device pixel ratio the final frame is 0.32 m per CSS pixel on a 1440-wide viewport (0.94x the native pixel, a slight downscale) and 0.40 m per CSS pixel at 390 wide (0.75x). Both stay under 1.5x upscaling.
 
-Footer line, unchanged from the plan: "Imagery: USGS The National Map (NASA Blue Marble, USDA NAIP). Boundaries: US Census Bureau."
+Footer: "Imagery: USGS The National Map (NASA Blue Marble, USDA NAIP). Sentinel-2 cloudless by EOX (contains modified Copernicus Sentinel data). Boundaries: US Census Bureau."
+
+## Section 0 Kween opening (approved 2026-12-10)
+
+District-scale opening over Kween District, then one continuous pull-out to the globe. The frame's shorter side is 18 km at the start and is never closer than 15 km while the camera is over Cheminy. The marker stays on the rounded point `1.41° N, 34.58° E`. No label on a building.
+
+| | |
+|---|---|
+| Mosaic | EOX Sentinel-2 cloudless 2024 (`s2cloudless-2024_3857`) |
+| Tiles | `https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg` |
+| Licence | CC BY 4.0 |
+| Credit | Sentinel-2 cloudless by EOX (contains modified Copernicus Sentinel data 2024) |
+| Committed files | `public/aerial/kween-1440.jpg` and `public/aerial/kween-390.jpg`. Source tiles stay in `.cache/`. |
+
+Native Sentinel-2 resolution is 10 m. The JPEGs are resampled near the on-screen scale of each opening frame so the first paint is not an upscale. Only the file for the current breakpoint is loaded with the hero. Measured files: 226 KB desktop, 69 KB mobile. Cold-cache section 0 transfer after adding them: 14.11 MB desktop, 7.18 MB mobile.
 
 USGS path tiles stay the descent imagery. Tiles whose near-black pixels were checked against the source had no alpha; that darkness is water in the opaque imagery, not a no-data hole. The repair script is idempotent and a second run fetches nothing.
 

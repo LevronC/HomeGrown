@@ -3,11 +3,13 @@ export const EARTH_CIRCUMFERENCE = 40075016.68557849;
 /**
  * Cheminy, rounded to 2 decimal degrees on purpose.
  * Do not store or ship a more precise coordinate for this point.
- * While the camera is over it, stay at district scale or wider (see KWEEN_MAX_ZOOM).
+ * The opening stays at district scale: the frame is never closer than KWEEN_MIN_FRAME_M.
  */
 export const KWEEN: [number, number] = [34.58, 1.41];
-/** District scale. Do not zoom closer than this over KWEEN. */
-export const KWEEN_MAX_ZOOM = 9;
+/** Shortest ground distance across the opening frame. Do not zoom closer than this over KWEEN. */
+export const KWEEN_MIN_FRAME_M = 15000;
+/** Opening frame, a little wider than the floor so the first view is a district, not a neighbourhood. */
+export const KWEEN_OPEN_FRAME_M = 18000;
 /** Centre mark measured on the 2025-10-30 NAIP crop. Brief figure was 29.0201 N, 81.3000 W. */
 export const FIELD: [number, number] = [-81.300012, 29.020078];
 /** Long axis, clockwise from true north, toward the north end. Main stand is west. */
@@ -38,6 +40,10 @@ export function groundMpp(lat: number, zoom: number) {
 export function zoomForMpp(lat: number, mpp: number) {
   return Math.log2(EARTH_CIRCUMFERENCE*Math.cos(lat*Math.PI/180)/(512*mpp));
 }
+/** Zoom where the shorter viewport side covers `metres` of ground at `lat`. */
+export function zoomForShortSide(lat: number, width: number, height: number, metres: number) {
+  return zoomForMpp(lat, metres / Math.min(width, height));
+}
 export function greatCircle(t: number): [number, number] {
   const unit = ([lon,lat]: number[]) => { const a=lat*Math.PI/180,b=lon*Math.PI/180; return [Math.cos(a)*Math.cos(b),Math.cos(a)*Math.sin(b),Math.sin(a)]; };
   const a=unit(KWEEN),b=unit(FIELD),w=Math.acos(a.reduce((s,v,i)=>s+v*b[i],0));
@@ -49,8 +55,13 @@ export function cameraAt(tRaw: number, width: number, height: number) {
   const t=Math.min(HANDOVER,clamp(tRaw)), mobile=width<768;
   const finalMpp=mobile ? 0.40 : 0.32;
   const finalZoom=zoomForMpp(FIELD[1],finalMpp);
+  const openZ=zoomForShortSide(KWEEN[1], width, height, KWEEN_OPEN_FRAME_M);
+  // Stay inside the district JPEG, then pull out quickly to the globe tiles.
+  const nearZ=openZ-Math.log2(1.15);
   const keys: {t:number; c:[number,number]; z:number}[]=[
-    {t:0,c:KWEEN,z:mobile?0.2:1.1},
+    {t:0,c:KWEEN,z:openZ},
+    {t:0.07,c:KWEEN,z:nearZ},
+    {t:0.12,c:KWEEN,z:mobile?0.5:1.6},
     {t:0.16,c:greatCircle(0.22),z:mobile?0.35:1.3},
     {t:0.31,c:[-77,30],z:mobile?2.6:3.2},
     {t:0.42,c:[-83.2,28.3],z:mobile?4.7:5.2},

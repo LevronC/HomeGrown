@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
-import type { Map as LibreMap, GeoJSONSource } from 'maplibre-gl';
+import type { Map as LibreMap, GeoJSONSource, StyleSpecification } from 'maplibre-gl';
 import { getScrollState, subscribeScroll } from '@/lib/scroll/scrollStore';
 import { cameraAt, FIELD, KWEEN, HANDOVER, STAGES, clamp, stageAt } from '@/lib/descent/path';
 import { createArc } from '@/lib/descent/arc';
@@ -60,18 +60,40 @@ export function DescentMap({ onUnavailable }: { onUnavailable: () => void }) {
       };
       ml.addProtocol('usgs', protocol);
       removeProtocol = () => ml.removeProtocol('usgs');
-      // Hero frame: only the tiles already on screen at scroll 0.
+      // The district JPEG is the hero. Globe tiles stream as the camera pulls out.
+      let kweenShot: { file: string; bounds: [number, number, number, number] } | null = null;
       try {
-        await Promise.all(
-          Object.entries(tiles)
-            .filter(([, first]) => first <= 0.02)
-            .map(([key]) => queue!.request(`/tiles/usgs/${key}.jpg`, -1)),
-        );
+        const kweenMeta = await fetch('/aerial/kween.json').then((r) => (r.ok ? r.json() : null));
+        kweenShot = width < 768 ? kweenMeta?.mobile : kweenMeta?.desktop;
+        if (kweenShot?.file) await fetch(kweenShot.file);
       } catch (error) {
         if (cancelled) return;
-        throw error;
+        console.error('Kween opening', error);
       }
       if (cancelled || !host.current) return;
+      const sources: Record<string, unknown> = {
+        base: { type: 'raster', tiles: ['usgs://{z}/{y}/{x}'], tileSize: 256, maxzoom: 0 },
+        imagery: { type: 'raster', tiles: ['usgs://{z}/{y}/{x}'], bounds: [-125, -30, 65, 55], tileSize: 256, maxzoom: 16 },
+      };
+      const layers: Record<string, unknown>[] = [
+        { id: 'space', type: 'background', paint: { 'background-color': '#071b24' } },
+        { id: 'base', type: 'raster', source: 'base', paint: { 'raster-fade-duration': 0 } },
+        { id: 'imagery', type: 'raster', source: 'imagery', paint: { 'raster-fade-duration': 0 } },
+      ];
+      if (kweenShot) {
+        const [west, south, east, north] = kweenShot.bounds;
+        sources.kween = {
+          type: 'image',
+          url: kweenShot.file,
+          coordinates: [
+            [west, north],
+            [east, north],
+            [east, south],
+            [west, south],
+          ],
+        };
+        layers.push({ id: 'kween', type: 'raster', source: 'kween', paint: { 'raster-fade-duration': 0 } });
+      }
       try {
         map = new ml.Map({
           container: host.current,
@@ -85,16 +107,9 @@ export function DescentMap({ onUnavailable }: { onUnavailable: () => void }) {
           style: {
             version: 8,
             projection: { type: 'globe' },
-            sources: {
-              base: { type: 'raster', tiles: ['usgs://{z}/{y}/{x}'], tileSize: 256, maxzoom: 0 },
-              imagery: { type: 'raster', tiles: ['usgs://{z}/{y}/{x}'], bounds: [-125, -30, 65, 55], tileSize: 256, maxzoom: 16 },
-            },
-            layers: [
-              { id: 'space', type: 'background', paint: { 'background-color': '#071b24' } },
-              { id: 'base', type: 'raster', source: 'base', paint: { 'raster-fade-duration': 0 } },
-              { id: 'imagery', type: 'raster', source: 'imagery', paint: { 'raster-fade-duration': 0 } },
-            ],
-          },
+            sources,
+            layers,
+          } as StyleSpecification,
         });
       } catch (error) {
         console.error('Map initialization', error);

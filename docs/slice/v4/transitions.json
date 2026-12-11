@@ -8,7 +8,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9264916757807753,
+        "black": 0,
         "released": false
       },
       {
@@ -17,7 +17,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9264309150565074,
+        "black": 0,
         "released": false
       },
       {
@@ -26,7 +26,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9263580021873861,
+        "black": 0,
         "released": false
       },
       {
@@ -35,7 +35,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9262243285939968,
+        "black": 0,
         "released": false
       },
       {
@@ -44,7 +44,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9259448292623648,
+        "black": 0,
         "released": false
       },
       {
@@ -53,7 +53,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.925713938510147,
+        "black": 0,
         "released": false
       },
       {
@@ -62,7 +62,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9252886134402722,
+        "black": 0,
         "released": false
       },
       {
@@ -71,7 +71,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9247417669218617,
+        "black": 0,
         "released": false
       },
       {
@@ -80,7 +80,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9241584639688906,
+        "black": 0,
         "released": false
       },
       {
@@ -89,7 +89,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9234536395673837,
+        "black": 0,
         "released": false
       },
       {
@@ -98,7 +98,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9225543808482197,
+        "black": 0,
         "released": false
       },
       {
@@ -107,7 +107,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9215700571150808,
+        "black": 0,
         "released": false
       },
       {
@@ -116,7 +116,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9205735812370883,
+        "black": 0,
         "released": false
       },
       {
@@ -125,7 +125,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9194434317657066,
+        "black": 0,
         "released": false
       },
       {
@@ -134,7 +134,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9181917608457892,
+        "black": 0,
         "released": false
       },
       {
@@ -142,8 +142,8 @@
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0.000012152144853566655,
-        "black": 0.9170616113744076,
+        "paper": 0,
+        "black": 0,
         "released": false
       },
       {
@@ -152,7 +152,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9156276582816867,
+        "black": 0,
         "released": false
       },
       {
@@ -160,8 +160,8 @@
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0.000012152144853566655,
-        "black": 0.914327378782355,
+        "paper": 0,
+        "black": 0,
         "released": false
       },
       {
@@ -170,7 +170,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9131729250212662,
+        "black": 0.0037793170494592296,
         "released": false
       },
       {
@@ -178,8 +178,8 @@
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0.000012152144853566655,
-        "black": 0.911836189087374,
+        "paper": 0.00006076072426783327,
+        "black": 0.3662291894519383,
         "released": false
       },
       {
@@ -187,8 +187,8 @@
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0,
-        "black": 0.9106331267468708,
+        "paper": 0.00002430428970713331,
+        "black": 0.7774699234414875,
         "released": false
       },
       {
@@ -196,8 +196,8 @@
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0.000012152144853566655,
-        "black": 0.9096123465791712,
+        "paper": 0,
+        "black": 0.8767164904605663,
         "released": false
       },
       {
@@ -205,8 +205,8 @@
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0.00002430428970713331,
-        "black": 0.9085186535423502,
+        "paper": 0.000012152144853566655,
+        "black": 0.8921983230040103,
         "released": false
       },
       {
@@ -215,7 +215,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000012152144853566655,
-        "black": 0.9079231984445254,
+        "black": 0.893352776765099,
         "released": false
       },
       {
@@ -223,8 +223,8 @@
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0.00003645643456069996,
-        "black": 0.90712115688419,
+        "paper": 0.00002430428970713331,
+        "black": 0.8961234657917122,
         "released": false
       },
       {
@@ -232,8 +232,8 @@
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0.00004860857941426662,
-        "black": 0.906647223234901,
+        "paper": 0.00002430428970713331,
+        "black": 0.8995868270749787,
         "released": false
       },
       {
@@ -241,8 +241,8 @@
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0.000012152144853566655,
-        "black": 0.9062340503098797,
+        "paper": 0.00007291286912139993,
+        "black": 0.9025884068538097,
         "released": false
       },
       {
@@ -250,8 +250,8 @@
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0.00002430428970713331,
-        "black": 0.9059910074128084,
+        "paper": 0.00006076072426783327,
+        "black": 0.9046785757686232,
         "released": false
       },
       {
@@ -259,8 +259,8 @@
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0.00002430428970713331,
-        "black": 0.9058573338194191,
+        "paper": 0.00003645643456069996,
+        "black": 0.9055899866326407,
         "released": false
       },
       {
@@ -1183,7 +1183,7 @@
       },
       {
         "t": 0.7277777777777777,
-        "contexts": 1,
+        "contexts": 2,
         "peak": 2,
         "mapVisible": true,
         "paper": 0,
@@ -1962,7 +1962,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9409845679012345,
+        "black": 0.0000030864197530864196,
         "released": false
       },
       {
@@ -1971,7 +1971,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9409197530864197,
+        "black": 0.000006172839506172839,
         "released": false
       },
       {
@@ -1980,7 +1980,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9408179012345679,
+        "black": 0.0000030864197530864196,
         "released": false
       },
       {
@@ -1989,7 +1989,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9406851851851852,
+        "black": 0.000006172839506172839,
         "released": false
       },
       {
@@ -1998,7 +1998,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9404197530864198,
+        "black": 0,
         "released": false
       },
       {
@@ -2007,7 +2007,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9400524691358024,
+        "black": 0.000009259259259259259,
         "released": false
       },
       {
@@ -2016,7 +2016,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9396358024691358,
+        "black": 0.0000030864197530864196,
         "released": false
       },
       {
@@ -2025,7 +2025,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9391913580246913,
+        "black": 0,
         "released": false
       },
       {
@@ -2034,7 +2034,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9385740740740741,
+        "black": 0.0000030864197530864196,
         "released": false
       },
       {
@@ -2043,7 +2043,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9378024691358025,
+        "black": 0.0000030864197530864196,
         "released": false
       },
       {
@@ -2052,7 +2052,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9369506172839506,
+        "black": 0.000006172839506172839,
         "released": false
       },
       {
@@ -2061,7 +2061,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9360185185185185,
+        "black": 0,
         "released": false
       },
       {
@@ -2070,7 +2070,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.9349691358024691,
+        "black": 0,
         "released": false
       },
       {
@@ -2078,8 +2078,8 @@
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0.0000030864197530864196,
-        "black": 0.9337962962962963,
+        "paper": 0,
+        "black": 0,
         "released": false
       },
       {
@@ -2087,8 +2087,8 @@
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0.0000030864197530864196,
-        "black": 0.9326111111111111,
+        "paper": 0,
+        "black": 0.0000030864197530864196,
         "released": false
       },
       {
@@ -2096,8 +2096,8 @@
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0.0000030864197530864196,
-        "black": 0.9313611111111111,
+        "paper": 0,
+        "black": 0,
         "released": false
       },
       {
@@ -2105,8 +2105,8 @@
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0.000006172839506172839,
-        "black": 0.9300277777777778,
+        "paper": 0,
+        "black": 0,
         "released": false
       },
       {
@@ -2114,8 +2114,8 @@
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0.0000030864197530864196,
-        "black": 0.9288117283950618,
+        "paper": 0,
+        "black": 0,
         "released": false
       },
       {
@@ -2123,8 +2123,8 @@
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0.0000030864197530864196,
-        "black": 0.9274691358024691,
+        "paper": 0,
+        "black": 0.0012253086419753087,
         "released": false
       },
       {
@@ -2132,8 +2132,8 @@
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0.000006172839506172839,
-        "black": 0.9262530864197531,
+        "paper": 0.000024691358024691357,
+        "black": 0.36492901234567904,
         "released": false
       },
       {
@@ -2141,8 +2141,8 @@
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0.000012345679012345678,
-        "black": 0.925141975308642,
+        "paper": 0.000024691358024691357,
+        "black": 0.7826697530864197,
         "released": false
       },
       {
@@ -2150,8 +2150,8 @@
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0.000009259259259259259,
-        "black": 0.924,
+        "paper": 0.000012345679012345678,
+        "black": 0.8773641975308641,
         "released": false
       },
       {
@@ -2159,8 +2159,8 @@
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0.000012345679012345678,
-        "black": 0.9231265432098765,
+        "paper": 0.000009259259259259259,
+        "black": 0.8916851851851851,
         "released": false
       },
       {
@@ -2168,8 +2168,8 @@
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0.000012345679012345678,
-        "black": 0.9223796296296296,
+        "paper": 0.000006172839506172839,
+        "black": 0.8938981481481482,
         "released": false
       },
       {
@@ -2177,8 +2177,8 @@
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0.0000154320987654321,
-        "black": 0.9216913580246914,
+        "paper": 0.000021604938271604937,
+        "black": 0.8993518518518518,
         "released": false
       },
       {
@@ -2186,8 +2186,8 @@
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0.00002777777777777778,
-        "black": 0.9212067901234567,
+        "paper": 0.000021604938271604937,
+        "black": 0.9065895061728395,
         "released": false
       },
       {
@@ -2195,8 +2195,8 @@
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0.000009259259259259259,
-        "black": 0.9207962962962963,
+        "paper": 0.000024691358024691357,
+        "black": 0.9130401234567901,
         "released": false
       },
       {
@@ -2205,7 +2205,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000018518518518518518,
-        "black": 0.9205277777777777,
+        "black": 0.9176944444444445,
         "released": false
       },
       {
@@ -2214,7 +2214,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0.0000154320987654321,
-        "black": 0.920354938271605,
+        "black": 0.91975,
         "released": false
       },
       {
@@ -2430,7 +2430,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0.00003395061728395062,
-        "black": 0.3328055555555556,
+        "black": 0.33280864197530863,
         "released": false
       },
       {
@@ -2457,7 +2457,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0.0000154320987654321,
-        "black": 0.3015679012345679,
+        "black": 0.30156481481481484,
         "released": false
       },
       {
@@ -2511,7 +2511,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.17314197530864198,
+        "black": 0.17314506172839506,
         "released": false
       },
       {
@@ -2520,7 +2520,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000006172839506172839,
-        "black": 0.11487962962962962,
+        "black": 0.11487654320987654,
         "released": false
       },
       {
@@ -2547,7 +2547,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.0044104938271604935,
+        "black": 0.004416666666666667,
         "released": false
       },
       {
@@ -2637,7 +2637,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.0008950617283950618,
+        "black": 0.0008919753086419753,
         "released": false
       },
       {
@@ -2754,7 +2754,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.0014907407407407408,
+        "black": 0.001493827160493827,
         "released": false
       },
       {

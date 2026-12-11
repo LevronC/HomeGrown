@@ -145,9 +145,9 @@ Parent club: Stetson University (joined Sep 2024). Airtel Uganda (May to Aug 202
 
 | Window | Club | Role | Type | One line (from `content.ts`) |
 |---|---|---|---|---|
-| May to Aug 2024 | Airtel Uganda (Remote / Kampala) | Data Engineering Intern | First club (Uganda) -> Transfer to Stetson | Automated SQL pipelines tracking 10 KPIs, cutting manual reporting by 22 hrs/week; Python Bluetooth/serial tools cutting device setup time by 60% across 50+ devices <!-- src: Levi, 2026-12-10. content.ts still says 10 hours a week --> |
+| May to Aug 2024 | Airtel Uganda (Remote / Kampala) | Data Engineering Intern | First club (Uganda) -> Transfer to Stetson | Automated SQL data pipelines tracking 10 operational KPIs, cutting manual reporting by 10 hours per week. Python tools for embedded radio hardware cut device setup time by 60% across 50+ devices. <!-- src: content.ts; impact wording Levi 2026-12-10, matches content.ts. Schedule (not displayed): 22 hrs/week --> |
 | May to Aug 2025 | The Salvation Army | IT Intern | Loan | Authentication, access management, website maintenance and donation-tracking system reliability. No 2025 AdventHealth entry. <!-- src: Levi, 2026-12-10; matches content.ts --> |
-| Jun to Aug 2026 | AdventHealth (DeLand, FL) | Software Engineering Intern, 40 hrs/week | Loan | RAG assistant inside ServiceNow for 5 to 10 IT staff across a 50+ hospital system, cutting resolution from 30 to 12 minutes; raised test coverage from 10% to 60%; HIPAA-oriented role checks <!-- src: Levi, 2026-12-10 for 40 hrs/week; role and dates match content.ts --> |
+| Jun to Aug 2026 | AdventHealth (DeLand, FL) | Software Engineering Intern | Loan | RAG assistant inside ServiceNow for 5 to 10 IT staff across a 50+ hospital system, cutting resolution from 30 to 12 minutes; raised test coverage from 10% to 60%; HIPAA-oriented role checks <!-- src: content.ts. Schedule (not displayed): 40 hrs/week --> |
 | Sep 2024 to present | Stetson Honors Scholarship Program | Senior Digital Media & IT Manager | First team | Built and run the student portal (Honors Nexus) for 100+ honors students; trained 20+ students in web development and deployment |
 
 Also played for (client and web work, compact list): <!-- src: ~/Cheptoyek_Levi_Portfolio/src/content.ts#L374-390 -->
@@ -155,19 +155,21 @@ Also played for (client and web work, compact list): <!-- src: ~/Cheptoyek_Levi_
 - Global Mission Church of Christ: bilingual English/Italian Next.js site with `next-intl` and Resend email (`https://www.globalmissionchurchofchrist.org/en`)
 - MoConsulting: website for a legal nurse consulting practice (`https://mo-consulting-legal-nurse-consultin-eight.vercel.app/`)
 
-Honours (club-honours list format): <!-- src: ~/Cheptoyek_Levi_Portfolio/src/content.ts#L425-433 -->
-- Algoverse AI Research Program (2026): selected for a mentored AI research cohort of about 60 participants `[CONFIRM: current status]`
+Work schedules are notes only. Do not show hrs/week on the site for any role.
+
+Honours (club-honours list format): <!-- src: ~/Cheptoyek_Levi_Portfolio/src/content.ts#L425-433; Algoverse wording Levi resume 2026-12-09 -->
+- Algoverse AI Research Program (2026). Selected for a mentored AI research cohort (~60 participants).
 - Roland George Investments Program: Quantitative Analyst, student-managed equity fund (~$1M AUM)
 - IMC Trading Launchpad: Finalist 2025
 - AT&T Technology Development Program: 2025
 - AWS Certified Cloud Practitioner
 - Harvard CS50
 
-Armband (leadership; captain's armband graphic on the left arm): <!-- src: ~/Cheptoyek_Levi_Portfolio/src/content.ts#L434-440 -->
-- AI Council and Stetson Honor Council (President) `[CONFIRM: exact title and council split; resume notes "Shape campus AI-use policy; hear AI-related integrity cases"]`
-- ColorStack (Vice President) `[CONFIRM]`
-- CodePath (President of Communications) `[CONFIRM]`
-- African Students Association (VP of International Affairs) `[CONFIRM]`
+Armband (leadership; captain's armband graphic on the left arm): <!-- src: Levi resume 2026-12-09; African Students Association from content.ts -->
+- President, AI Council and Honor Council (Stetson University)
+- VP, ColorStack
+- President of Communications, CodePath
+- African Students Association, VP of International Affairs
 
 ---
 
@@ -193,15 +195,14 @@ Armband (leadership; captain's armband graphic on the left arm): <!-- src: ~/Che
 - Final score graphic: `"FT"` only, no score (`Levi Section E`).
 - Copy: "Full time. Open to Summer 2027 software engineering internships." <!-- src: ~/Cheptoyek_Levi_Portfolio/src/content.ts#L201 -->
 - Links: email (`kweritlevi@gmail.com` with copy button), LinkedIn, GitHub, resume PDF, Quick view.
-- Footer: "Built by Levi Cheptoyek." (add Google/Earth Studio attribution only if the optional bonus fly-in or v2 tactical cam is enabled).
+- Footer: "Built by Levi Cheptoyek." Imagery credit includes USGS, USDA NAIP, and Sentinel-2 cloudless by EOX.
 
 ---
 
 ### Open `[CONFIRM]` items remaining for Levi
 
-1. Leadership titles: keep `content.ts` titles as listed above, and clarify `AI Council and Stetson Honor Council (President)`?
-2. Algoverse AI Research Program (2026) current status.
-3. Section 4 Half-time copy (2 to 4 sentences in your own words on why software and how you work) and whether family athletic heritage is included.
-4. Section 6 Bonner Program one-liner and Home End tone (`"Work done for people in this town, not for a grade."`).
-5. Section 7 Stoppage time: what you are working on right now.
-6. CivicPulse AI visibility: stays off (`SHOW_CIVIC_PULSE_AI = false` in `content.ts`) unless you want it toggled on.
+1. Section 4 Half-time copy (2 to 4 sentences in your own words on why software and how you work) and whether family athletic heritage is included.
+2. Section 6 Bonner Program one-liner and Home End tone (`"Work done for people in this town, not for a grade."`).
+3. Section 7 Stoppage time: what you are working on right now.
+
+CivicPulse stays off (`SHOW_CIVIC_PULSE_AI = false`). Confirmed 2026-12-10.
