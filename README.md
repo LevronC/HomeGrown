@@ -1,0 +1,83 @@
+# Matchday 27
+
+A private, art-directed portfolio told as one home matchday at a stylised Spec Martin Stadium in DeLand, Florida. The visitor scrolls from a real-imagery globe over Kween, Uganda, down to the home ground. Then the match runs from kickoff to full time, and each phase carries part of the work: team news, the team sheet (skills as a 4-3-3), three projects in the first half with replays drawn as passing moves, half-time, transfer history, the home end, stoppage time and full time.
+
+It is not the recruiter portfolio, which stays separate and is linked from every screen as "Quick view". The site is private: `noindex, nofollow` in the page and in an `X-Robots-Tag` header, `robots.txt` disallows everything, and there is no sitemap, no social preview image and no analytics.
+
+The standing brief is `docs/BRIEF.md`. The build plan and conventions are in `docs/PLAN.md`, the camera presets in `docs/SHOTLIST.md`, the copy and its sources in `docs/CONTENT.md`, and the design tokens in `docs/DESIGN_TOKENS.md`.
+
+## Stack
+
+Next.js 16 (App Router), TypeScript strict, Tailwind CSS 4, React Three Fiber 9 with drei and three.js 0.187 for the stadium, MapLibre GL 5 for the section 0 globe, Lenis for smooth scroll, Spark for the splat harness, and Vitest and Playwright for tests and checks. The stadium is procedural: there are no downloaded models.
+
+## Run it
+
+Node 22 or later (developed on Node 26).
+
+```sh
+npm install
+npx playwright install chromium   # for the checks and capture scripts
+npm run dev                        # http://localhost:3000
+```
+
+Production build:
+
+```sh
+npm run build
+npx next start -p 3111
+```
+
+Useful URL parameters: `?debug=1` (frame-rate overlay), `?preset=<id>` (hold one camera preset, for stills), `?tonemap=aces`.
+
+With `prefers-reduced-motion` or without WebGL, the site renders pre-rendered preset stills (`public/stills`), and all text stays in the DOM.
+
+## Gates
+
+Run these before every commit. The checks run against a production server on port 3111 (`npx next start -p 3111` after `npm run build`); lint, types, tests and the build don't need it.
+
+| Gate | Command | Passes when |
+|---|---|---|
+| Lint | `npm run lint` | No errors |
+| Types | `npx tsc --noEmit` | No errors |
+| Unit tests | `npm test` | All pass |
+| Build | `npm run build` | Builds |
+| Transitions | `npm run check:transitions` | 0 failures, on the normal build and on a build with `NEXT_PUBLIC_PRESERVE_BUFFER=1` |
+| Content | `npm run check:content` | Every on-screen fact traces to a source; no `[CONFIRM]` left |
+| Copy | `npm run check:copy` | No banned words, dashes, emoji or decorative arrows (BRIEF 3.3) |
+| Accessibility | `npx lighthouse http://127.0.0.1:3111/ --only-categories=accessibility` (mobile, and again with `--preset=desktop`) | 100 on both |
+
+`check:transitions` covers the section 0 descent and handover (no globe and stadium in one frame, no transparent geometry), then sections 3 to 8: live hard cuts, replay wipes, the match clock, jumps, reload, resize, the embed shield, the copy button, the footer credits and the reduced-motion stills.
+
+Measurements (not pass/fail gates; the budgets are in BRIEF 5):
+
+- `npm run measure:transfer`: cold-cache transfer for a full scroll, per section (mobile budget 25 MB); section 0 against its 15 MB desktop and 8 MB mobile budgets; and the initial JS before the 3D loads (budget 200 KB gzipped). Writes `docs/final/transfer.json`.
+- `npm run measure:fps`: headless frame rate at the globe, the Gripper replay and full time. A regression signal only, not a substitute for real devices. Writes `docs/final/fps.json`.
+
+After running the checks, restore the files they regenerate: `git checkout -- docs/slice/v4 tsconfig.tsbuildinfo`.
+
+## Data sources and licences
+
+| Used for | Source | Licence |
+|---|---|---|
+| Globe and Florida descent tiles (`public/tiles/usgs`) | USGS The National Map, USGSImageryOnly basemap: NASA Blue Marble and Landsat at small scales, USDA NAIP in the US | Public domain (US Government works) |
+| Stadium aerial (`public/aerial/spec-martin.jpg`) | USDA NAIP, acquisition `m_2908162_se_17_030_20251030` (2025-10-30), read from the Microsoft Planetary Computer public mirror | Public domain |
+| Kween plates (`public/aerial/kween-*.webp`) | Sentinel-2 cloudless 2024 (s2maps.eu) by EOX IT Services GmbH, contains modified Copernicus Sentinel data 2024. The widest plate is colour-matched to the Blue Marble tiles at build time | CC BY 4.0 (credited in the footer) |
+| Florida, Volusia County and DeLand outlines (`public/geo`) | US Census Bureau TIGER/Line 2025, simplified; not an official Census product | Public domain |
+| Fonts | Hanken Grotesk and Barlow Condensed (via Fontsource), self-hosted | SIL Open Font License 1.1 |
+| Portrait | The site owner's own photo | Not for reuse |
+
+Every imagery and boundary credit appears in the site footer. Provenance details (tile manifests, URLs, acquisition dates, simplification tolerances) are in `docs/PLAN.md`, `public/aerial/metadata.json`, `public/aerial/kween.json` and `public/tiles/path-manifest.json`.
+
+The home location in Kween is stored at two decimal places only (1.41 N, 34.58 E), and the opening never zooms closer than district scale over it.
+
+## Regenerating assets
+
+- `node scripts/prepare-kween.mjs`: Kween plates (needs the network on first run; source tiles are cached in `.cache/eox`).
+- `node scripts/fetch-path-tiles.mjs`, `node scripts/prepare-aerial.mjs`, `node scripts/prepare-boundaries.mjs`: section 0 tiles, the stadium aerial and the outlines.
+- `npm run render:stills`: preset stills for the reduced-motion and no-WebGL route.
+- `node scripts/prep-portrait.mjs`: portrait from `capture/photo/levi.jpg`.
+- `npm run icons`: favicon and touch icon.
+
+## Code
+
+No open-source licence: all rights reserved.

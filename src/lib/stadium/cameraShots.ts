@@ -4,6 +4,7 @@ import { clamp, HANDOVER } from "@/lib/descent/path";
 import { sampleGlobeToStadiumTransition, smootherstep } from "@/lib/globe/geo";
 import type { CameraPresetId, MatchSectionDefinition } from "@/lib/sections/registry";
 import { CAMERA_PRESETS, getPresetFrame } from "./presets";
+import { GLOBE_PRESET_UNTIL, passedWipeCount, type ShotDescriptor } from "./shotDescriptor";
 
 /** Portrait viewports open further back so the globe reads as a globe, not a map. */
 export function globeStartScale(aspect: number): number {
@@ -16,30 +17,9 @@ export interface CameraPose {
   fov: number;
 }
 
-export interface ResolvedShot extends CameraPose {
-  /** Preset the camera is on or heading to (still fallback and debug label). */
-  presetId: CameraPresetId;
-  /** Shot on screen: a section id, or a section shot id once one has been passed. */
-  shotId: string;
-  /** True while a replay shot is on screen. */
-  replay: boolean;
-  /** Passing move of the shot on screen, if any. */
-  moveId: string | null;
-}
+export interface ResolvedShot extends CameraPose, ShotDescriptor {}
 
-/** Wipe shots whose entry midpoint the scroll has passed (the latch's target). */
-export function passedWipeCount(enter: Readonly<Record<string, number>>, sections: readonly MatchSectionDefinition[] = []): number {
-  let n = 0;
-  for (const section of sections) {
-    if (section.cameraTransition !== "globe" && (enter[section.id] ?? 0) < 0.5) return n;
-    for (const shot of section.shots ?? []) {
-      if (shot.transition !== "wipe") continue;
-      if ((enter[shot.id] ?? 0) >= 0.5) n++;
-      else return n;
-    }
-  }
-  return n;
-}
+export { passedWipeCount };
 
 /**
  * Resolves the camera pose from scroll state, walking the section registry in
@@ -69,7 +49,7 @@ export function resolveCameraShot(
     position: new THREE.Vector3(0, aerialHeight(height, mpp, aerial.fov), 0.00001).lerp(new THREE.Vector3(...aerial.position), tilt),
     target: new THREE.Vector3(...aerial.target),
     fov: aerial.fov,
-    presetId: globeProgress < 0.86 ? "globe-elgon" : "aerial",
+    presetId: globeProgress < GLOBE_PRESET_UNTIL ? "globe-elgon" : "aerial",
     shotId: "pre-match",
     replay: false,
     moveId: null,

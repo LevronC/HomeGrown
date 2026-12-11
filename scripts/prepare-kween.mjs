@@ -97,6 +97,71 @@ async function tile(z, x, y) {
   return buf;
 }
 
+/**
+ * Colour match to the globe (ultra plates only). The globe that replaces the ultra plate draws USGS
+ * Blue Marble tiles (public/tiles/usgs, z5 desktop, z3 mobile at Kween). Build the same Mercator crop
+ * from those exact tiles, then keep EOX's fine detail but take Blue Marble's low-frequency colour:
+ *   out = blur(BM) + (EOX - blur(EOX)),  sigma = one Blue Marble pixel in plate pixels.
+ * Over water (dark in Blue Marble, e.g. Lake Victoria) use Blue Marble outright, so EOX's striped grey
+ * lake becomes the globe's black lake. The correction ramps in outside the wide plate's footprint, so the
+ * wide-to-ultra handover (EOX to EOX) is unchanged.
+ */
+async function globeReference({ z, west, north, east, south, outW, outH }) {
+  const range = tileRange(z, west, north, east, south);
+  const composites = [];
+  for (let y = range.y0; y <= range.y1; y++) {
+    for (let x = range.x0; x <= range.x1; x++) {
+      composites.push({ input: await fs.readFile(`public/tiles/usgs/${z}/${y}/${x}.jpg`), left: (x - range.x0) * 256, top: (y - range.y0) * 256 });
+    }
+  }
+  const sheetW = (range.x1 - range.x0 + 1) * 256;
+  const sheetH = (range.y1 - range.y0 + 1) * 256;
+  const sheet = await sharp({ create: { width: sheetW, height: sheetH, channels: 3, background: { r: 0, g: 0, b: 0 } } }).composite(composites).png().toBuffer();
+  // Sub-pixel crop: scale the sheet up first so the crop lands on the exact Mercator bounds.
+  const k = 8;
+  const big = await sharp(sheet).resize(sheetW * k, sheetH * k, { kernel: 'cubic' }).png().toBuffer();
+  const left = Math.round((west * range.n - range.x0) * 256 * k);
+  const top = Math.round((north * range.n - range.y0) * 256 * k);
+  const width = Math.round((east - west) * range.n * 256 * k);
+  const height = Math.round((south - north) * range.n * 256 * k);
+  return sharp(big).extract({ left, top, width, height }).resize(outW, outH, { fit: 'fill', kernel: 'cubic' }).removeAlpha().raw().toBuffer();
+}
+
+async function blurRaw(buf, w, h, sigma) {
+  return sharp(buf, { raw: { width: w, height: h, channels: 3 } }).blur(sigma).raw().toBuffer();
+}
+
+async function matchToGlobe(rgb, { globeZ, west, north, east, south, outW, outH, widthM, heightM, keepM }) {
+  const bm = await globeReference({ z: globeZ, west, north, east, south, outW, outH });
+  const globeMpp = (EARTH_CIRCUMFERENCE * Math.cos(KWEEN[1] * Math.PI / 180)) / (256 * 2 ** globeZ);
+  const sigma = Math.max(0.5, globeMpp / (widthM / outW));
+  const lowE = await blurRaw(rgb, outW, outH, sigma);
+  const lowB = await blurRaw(bm, outW, outH, sigma);
+  const out = Buffer.alloc(rgb.length);
+  const s = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+  let waterPx = 0;
+  for (let y = 0; y < outH; y++) {
+    const ny = Math.abs((y + 0.5) / outH - 0.5) * heightM; // metres from centre
+    for (let x = 0; x < outW; x++) {
+      const nx = Math.abs((x + 0.5) / outW - 0.5) * widthM;
+      // 0 inside the wide plate's footprint, 1 from 1.6x its half-size outward.
+      const r = Math.max(nx / keepM[0], ny / keepM[1]);
+      const c = s(1, 1.6, r);
+      const i = (y * outW + x) * 3;
+      const lum = 0.2126 * bm[i] + 0.7152 * bm[i + 1] + 0.0722 * bm[i + 2];
+      const water = 1 - s(28, 52, lum);
+      if (water > 0.5) waterPx++;
+      for (let ch = 0; ch < 3; ch++) {
+        const matched = lowB[i + ch] + (rgb[i + ch] - lowE[i + ch]);
+        const target = water * bm[i + ch] + (1 - water) * matched;
+        out[i + ch] = Math.max(0, Math.min(255, Math.round(rgb[i + ch] + (target - rgb[i + ch]) * c)));
+      }
+    }
+  }
+  console.log('  globe match', { globeZ, sigma: +sigma.toFixed(2), waterShare: +(waterPx / (outW * outH)).toFixed(3) });
+  return out;
+}
+
 /** Feather band per edge, as a fraction of the plate's size along that axis. */
 const FEATHER = { district: 0.08, wide: 0.1, ultra: 0.1 };
 
@@ -117,7 +182,7 @@ function featherMask(w, h, f) {
  * One georeferenced plate: Web Mercator tiles at zoom z, cropped to widthM x heightM around KWEEN,
  * resized to outW x outH, feathered, and encoded as WebP with alpha under `cap` bytes.
  */
-async function renderPlate({ key, bp, z, widthM, heightM, outW, outH, cap, quality: q0, minQuality }) {
+async function renderPlate({ key, bp, z, widthM, heightM, outW, outH, cap, quality: q0, minQuality, globeMatch }) {
   const nw = mercOf(-widthM / 2, heightM / 2);
   const se = mercOf(widthM / 2, -heightM / 2);
   const [west, north] = nw;
@@ -137,8 +202,9 @@ async function renderPlate({ key, bp, z, widthM, heightM, outW, outH, cap, quali
   const bottom = Math.max(top + 1, Math.min(sheetH, Math.ceil((south * range.n - range.y0) * 256)));
   const sheet = await sharp({ create: { width: sheetW, height: sheetH, channels: 3, background: { r: 7, g: 27, b: 36 } } })
     .composite(composites).png().toBuffer();
-  const rgb = await sharp(sheet).extract({ left, top, width: right - left, height: bottom - top })
+  let rgb = await sharp(sheet).extract({ left, top, width: right - left, height: bottom - top })
     .resize(outW, outH, { fit: 'fill', kernel: 'lanczos3' }).removeAlpha().raw().toBuffer();
+  if (globeMatch) rgb = await matchToGlobe(rgb, { ...globeMatch, west, north, east, south, outW, outH, widthM, heightM });
   const feather = FEATHER[key];
   const alpha = featherMask(outW, outH, feather);
   const rgba = Buffer.alloc(outW * outH * 4);
@@ -194,12 +260,12 @@ const plates = {
   1440: [
     await renderPlate({ key: 'district', bp: 1440, z: CLOSE_Z, ...districtFrame(1440, 900), cap: 226_000, quality: 84, minQuality: 52 }),
     await renderPlate({ key: 'wide', bp: 1440, z: WIDE_Z, widthM: 240_000, heightM: 150_000, outW: 1280, outH: 800, cap: 200_000, quality: 70, minQuality: 40 }),
-    await renderPlate({ key: 'ultra', bp: 1440, z: ULTRA_Z.desktop, widthM: 1_500_000, heightM: 937_500, outW: 1560, outH: 975, cap: 150_000, quality: 66, minQuality: 30 }),
+    await renderPlate({ key: 'ultra', bp: 1440, z: ULTRA_Z.desktop, widthM: 1_500_000, heightM: 937_500, outW: 1560, outH: 975, cap: 150_000, quality: 66, minQuality: 30, globeMatch: { globeZ: 5, keepM: [120_000, 75_000] } }),
   ],
   390: [
     await renderPlate({ key: 'district', bp: 390, z: CLOSE_Z, ...districtFrame(390, 844), cap: 69_000, quality: 84, minQuality: 52 }),
     await renderPlate({ key: 'wide', bp: 390, z: WIDE_Z, widthM: 160_000, heightM: 280_000, outW: 560, outH: 980, cap: 100_000, quality: 70, minQuality: 40 }),
-    await renderPlate({ key: 'ultra', bp: 390, z: ULTRA_Z.mobile, widthM: 1_500_000, heightM: 2_600_000, outW: 635, outH: 1100, cap: 70_000, quality: 66, minQuality: 30 }),
+    await renderPlate({ key: 'ultra', bp: 390, z: ULTRA_Z.mobile, widthM: 1_500_000, heightM: 2_600_000, outW: 635, outH: 1100, cap: 70_000, quality: 66, minQuality: 30, globeMatch: { globeZ: 3, keepM: [80_000, 140_000] } }),
   ],
 };
 const metadata = {

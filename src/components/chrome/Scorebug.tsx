@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { formatMatchClock } from "@/lib/sections/clock";
 import { MATCH_SECTIONS, type MatchSectionDefinition } from "@/lib/sections/registry";
 import { useScrollSelector } from "@/lib/scroll/useScrollSelector";
+import { easeUi } from "@/lib/motion";
 
 /** Globe progress at which the scorebug arrives with the stadium. */
 const SCOREBUG_GLOBE_THRESHOLD = 0.92;
@@ -61,7 +62,7 @@ export function Scorebug({ forceVisible = false }: ScorebugProps) {
     const target = document.getElementById(section.id);
     if (!target) return;
     if (lenis) {
-      lenis.scrollTo(target, { duration: 1.6 });
+      lenis.scrollTo(target, { duration: 1.6, easing: easeUi });
     } else {
       target.scrollIntoView({ behavior: "auto", block: "start" });
     }
@@ -69,11 +70,14 @@ export function Scorebug({ forceVisible = false }: ScorebugProps) {
   }
 
   return (
-    <div
-      className={`fixed left-3 top-3 z-50 transition-all duration-500 ease-[var(--ease-out-expo)] sm:left-6 sm:top-5 ${
-        visible
+    // Always in the tab order (keyboard users reach it from the top of the page): before kickoff it is
+    // hidden until it holds focus, then shows like it does on arrival.
+    <nav
+      aria-label="Matchday sections"
+      className={`fixed left-3 top-3 z-50 transition-[opacity,transform] duration-500 ease-[var(--ease-out-expo)] sm:left-6 sm:top-5 ${
+        visible || open
           ? "translate-y-0 opacity-100"
-          : "pointer-events-none -translate-y-2 opacity-0"
+          : "pointer-events-none -translate-y-2 opacity-0 focus-within:pointer-events-auto focus-within:translate-y-0 focus-within:opacity-100"
       }`}
     >
       <button
@@ -81,9 +85,8 @@ export function Scorebug({ forceVisible = false }: ScorebugProps) {
         type="button"
         aria-expanded={open}
         aria-controls={menuId}
-        tabIndex={visible ? 0 : -1}
         onClick={() => setOpen((prev) => !prev)}
-        className="inline-flex min-h-11 items-stretch overflow-hidden rounded-full border border-black/15 bg-white text-left shadow-sm transition-shadow duration-200 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stetson"
+        className="inline-flex min-h-11 items-stretch overflow-hidden rounded-full border border-black/15 bg-white text-left shadow-sm transition-shadow duration-200 ease-[var(--ease-ui)] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stetson"
       >
         <span className="flex items-center bg-stetson px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white sm:px-3.5 sm:text-xs">
           HOME
@@ -99,7 +102,7 @@ export function Scorebug({ forceVisible = false }: ScorebugProps) {
           <svg
             aria-hidden="true"
             viewBox="0 0 12 12"
-            className={`h-3 w-3 shrink-0 transition-transform duration-200 ${
+            className={`h-3 w-3 shrink-0 transition-transform duration-200 ease-[var(--ease-ui)] ${
               open ? "rotate-180" : ""
             }`}
             fill="none"
@@ -114,9 +117,8 @@ export function Scorebug({ forceVisible = false }: ScorebugProps) {
       </button>
 
       {open && (
-        <nav
+        <div
           id={menuId}
-          aria-label="Matchday sections"
           className="mt-2 w-64 rounded-2xl border border-black/15 bg-white p-2 shadow-[0_24px_80px_rgba(0,0,0,0.16)]"
         >
           <p className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
@@ -131,7 +133,7 @@ export function Scorebug({ forceVisible = false }: ScorebugProps) {
                     type="button"
                     onClick={() => handleSelect(section)}
                     aria-current={isCurrent ? "step" : undefined}
-                    className={`flex min-h-10 w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-stetson ${
+                    className={`flex min-h-10 w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm transition-colors duration-200 ease-[var(--ease-ui)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-stetson ${
                       isCurrent
                         ? "bg-stetson font-medium text-white"
                         : "text-black hover:bg-surface"
@@ -150,8 +152,8 @@ export function Scorebug({ forceVisible = false }: ScorebugProps) {
               );
             })}
           </ul>
-        </nav>
+        </div>
       )}
-    </div>
+    </nav>
   );
 }

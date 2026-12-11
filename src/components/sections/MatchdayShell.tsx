@@ -2,8 +2,6 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DuskPaper } from "@/components/chrome/DuskPaper";
 import { DebugOverlay, type DebugTelemetry } from "@/components/chrome/DebugOverlay";
 import { QuickViewLink } from "@/components/chrome/QuickViewLink";
@@ -33,6 +31,7 @@ import {
   setScrollState,
   setSectionProgress,
 } from "@/lib/scroll/scrollStore";
+import { addRefreshListener, createTrigger, refreshTriggers } from "@/lib/scroll/triggers";
 
 const StadiumCanvas = dynamic(
   () => import("@/components/stadium/StadiumCanvas").then((m) => m.StadiumCanvas),
@@ -41,7 +40,6 @@ const StadiumCanvas = dynamic(
 
 const DescentMap = dynamic(() => import("@/components/descent/DescentMap").then(m => m.DescentMap), { ssr: false });
 
-gsap.registerPlugin(ScrollTrigger);
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -80,13 +78,13 @@ function settledState() {
  * - reveal: section content reveal while its top travels from 60% to the top.
  * - active: section owns the scorebug while it crosses the viewport centre.
  */
-function createSectionTriggers(): ScrollTrigger[] {
-  const triggers: ScrollTrigger[] = [];
+function createSectionTriggers(): Array<() => void> {
+  const triggers: Array<() => void> = [];
 
   const preMatch = document.getElementById("pre-match");
   if (preMatch) {
     triggers.push(
-      ScrollTrigger.create({
+      createTrigger({
         trigger: preMatch,
         start: "top top",
         end: "bottom bottom",
@@ -102,14 +100,14 @@ function createSectionTriggers(): ScrollTrigger[] {
 
     if (section.cameraTransition !== "globe") {
       triggers.push(
-        ScrollTrigger.create({
+        createTrigger({
           trigger: el,
           start: "top bottom",
           end: "top 35%",
           onUpdate: (self) => setSectionProgress("enter", section.id, self.progress),
           onRefresh: (self) => setSectionProgress("enter", section.id, self.progress),
         }),
-        ScrollTrigger.create({
+        createTrigger({
           trigger: el,
           start: "top 60%",
           end: "top top",
@@ -125,14 +123,14 @@ function createSectionTriggers(): ScrollTrigger[] {
       const shotEl = document.getElementById(`shot-${shot.id}`);
       if (!shotEl) continue;
       triggers.push(
-        ScrollTrigger.create({
+        createTrigger({
           trigger: shotEl,
           start: "top bottom",
           end: "top 35%",
           onUpdate: (self) => setSectionProgress("enter", shot.id, self.progress),
           onRefresh: (self) => setSectionProgress("enter", shot.id, self.progress),
         }),
-        ScrollTrigger.create({
+        createTrigger({
           trigger: shotEl,
           start: "top 67.5%",
           end: "bottom bottom",
@@ -143,7 +141,7 @@ function createSectionTriggers(): ScrollTrigger[] {
     }
 
     triggers.push(
-      ScrollTrigger.create({
+      createTrigger({
         trigger: el,
         start: "top center",
         end: "bottom center",
@@ -222,12 +220,12 @@ export function MatchdayShell({
     }
     resetScrollState(reducedMotion ? { reveal: settledState().reveal } : {});
     const triggers = createSectionTriggers();
-    ScrollTrigger.addEventListener("refresh", measureClockMarks);
-    ScrollTrigger.refresh();
+    const offRefresh = addRefreshListener(measureClockMarks);
+    refreshTriggers();
     measureClockMarks();
     return () => {
-      ScrollTrigger.removeEventListener("refresh", measureClockMarks);
-      triggers.forEach((t) => t.kill());
+      offRefresh();
+      triggers.forEach((kill) => kill());
     };
   }, [triggersEnabled, reducedMotion, initialPreset]);
 

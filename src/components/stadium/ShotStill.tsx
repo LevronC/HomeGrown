@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState, useSyncExternalStore } from "react";
 import { MOMENTS_BY_ID } from "@/content/firstHalf";
 import { FIELD_BEARING_DEG } from "@/lib/descent/path";
-import { projectOntoCoverStill } from "@/lib/pitch/passingMove";
+import { projectOntoCoverStill } from "@/lib/pitch/coverStill";
 import { getPresetFrame } from "@/lib/stadium/presets";
 import { stillSrc } from "@/lib/stadium/stills";
 import { useLiveShot } from "@/lib/stadium/useLiveShot";

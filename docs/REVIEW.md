@@ -44,7 +44,7 @@ The Phase 3 brief had these fields, all left blank. Nothing below is filled in o
 | Portrait on the lineup card | Not provided (see V1: the self-review flags it) |
 | What I'd remove | Not provided |
 
-Headless measurement (regression signal only, not a substitute for the laptop and phone numbers above): `docs/slice/v2/fps.json`. Both widths hold 60 fps in headless Chromium (Metal ANGLE). The useful signal is main-thread load: under 4x CPU throttling at 390 px, a scripted 3 s scroll through the globe move took **13.8 s on `phase-2-slice`** (the main thread was saturated by a React re-render on every scroll event) and **3.4 s after T1**. The 1440 run's 7.8 s is wheel-event stepping overhead in the script and is the same before and after.
+Headless measurement (regression signal only, not a substitute for the laptop and phone numbers above): `docs/slice/v2/fps.json`; Phase 5 re-measured the globe, the Gripper replay and full time in `docs/final/fps.json` (`npm run measure:fps`). Both widths hold 60 fps in headless Chromium (Metal ANGLE). The useful signal is main-thread load: under 4x CPU throttling at 390 px, a scripted 3 s scroll through the globe move took **13.8 s on `phase-2-slice`** (the main thread was saturated by a React re-render on every scroll event) and **3.4 s after T1**. The 1440 run's 7.8 s is wheel-event stepping overhead in the script and is the same before and after.
 
 ---
 
@@ -77,7 +77,7 @@ Effort: **S** under an hour, **M** a few hours, **L** a day or more, or needs Le
 
 | # | BRIEF | Finding | Change | Effort | Status |
 |---|---|---|---|---|---|
-| V1 | 2.2, 4 (row 1) | **The portrait is a studio headshot in suit and tie on a mottled backdrop.** The brief asks for Levi in kit (splat, or a kit photo meanwhile). It also clashes with the matte editorial look. | **Decision (round 2):** keep it as a placeholder. Levi will supply a kit photo at `capture/photo/levi.jpg`; then re-run `scripts/prep-portrait.mjs` and recapture. As of 2026-12-10 the file there is still the suit headshot, so nothing has been re-run. | L | **Waiting on photo** |
+| V1 | 2.2, 4 (row 1) | **The portrait is a studio headshot in suit and tie on a mottled backdrop.** The brief asks for Levi in kit (splat, or a kit photo meanwhile). It also clashes with the matte editorial look. | **Decision (round 2):** keep it as a placeholder. Levi will supply a kit photo at `capture/photo/levi.jpg`; then re-run `scripts/prep-portrait.mjs` and recapture. As of 2026-12-11 (Phase 5) the file there is still the suit headshot (1024 x 682, dated Dec 9), so nothing has been re-run. Its alt text now describes what is shown ("Portrait of Levi Cheptoyek") instead of claiming a kit photo. | L | **Waiting on photo** |
 | V2 | 3.3 | The team sheet was a grid of 11 near-identical rounded cards with a badge each: one step from the banned bento grid, and it duplicated the in-scene labels. | Replaced with an editorial printed team sheet: four columns (one per line), hairline rules, one highlighted row for No. 27. | M | Done |
 | V3 | 3.5, 5 | The arrival card scrolled up under the scorebug and Quick view at both widths, because it sat at the bottom of a tall section and its fade finished as it left. | **System:** `SceneCaption` (pinned captions faded by scroll progress) on a sticky stage. Captions can no longer collide with the chrome. Sections 3 to 8 reuse it. | M | Done |
 | V4 | 3.1 | Card styles were ad hoc per section, and the hero shadow (`0.12`) drifted from the token (`0.16`). | **System:** `Panel` (hero, quiet), `Eyebrow`, `Reveal` and `RevealItem` primitives; `--shadow-hero`, `--duration-reveal`, `--duration-wipe` and `--stagger` tokens. | S | Done |
@@ -181,7 +181,7 @@ Proposed addition at the end of 6.5:
 
 ## 6. Waiting on Levi
 
-1. **V1, portrait in kit:** the kit photo at `capture/photo/levi.jpg` (still the suit headshot as of 2026-12-10).
+1. **V1, portrait in kit:** the kit photo at `capture/photo/levi.jpg` (still the suit headshot as of 2026-12-11).
 2. **`content.ts`:** update the Gripper figure to 409 (Levi, in the recruiter portfolio repo).
 3. **Section 3, your notes:** laptop and phone fps from `?debug=1`, plus first-10-seconds impressions.
 4. **Outside reviewers:** rows in section 2.

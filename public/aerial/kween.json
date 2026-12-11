@@ -62,8 +62,8 @@
       {
         "key": "ultra",
         "file": "/aerial/kween-ultra-390.webp",
-        "bytes": 68492,
-        "jpegBytesSameQuality": 52731,
+        "bytes": 67936,
+        "jpegBytesSameQuality": 51568,
         "quality": 50,
         "px": [
           635,
@@ -136,9 +136,9 @@
       {
         "key": "ultra",
         "file": "/aerial/kween-ultra-1440.webp",
-        "bytes": 139030,
-        "jpegBytesSameQuality": 94938,
-        "quality": 42,
+        "bytes": 147032,
+        "jpegBytesSameQuality": 99833,
+        "quality": 46,
         "px": [
           1560,
           975

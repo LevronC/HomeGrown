@@ -1,11 +1,8 @@
 "use client";
 
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ReactLenis, type LenisRef } from "lenis/react";
 import { useEffect, useRef, useSyncExternalStore } from "react";
-
-gsap.registerPlugin(ScrollTrigger);
+import { updateTriggers } from "@/lib/scroll/triggers";
 
 function usePrefersReducedMotion(): boolean {
   return useSyncExternalStore(
@@ -20,9 +17,9 @@ function usePrefersReducedMotion(): boolean {
 }
 
 /**
- * Lenis smooth scroll driven by the GSAP ticker, so ScrollTrigger, the scroll
- * store and the camera rig all see the same scroll position in the same frame.
- * Disabled with prefers-reduced-motion.
+ * Lenis smooth scroll (its own rAF). Every smoothed step updates the scroll triggers
+ * synchronously, so the scroll store and the camera rig see the position Lenis just set
+ * in the same frame. Disabled with prefers-reduced-motion (native scroll events drive the triggers).
  */
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   const reducedMotion = usePrefersReducedMotion();
@@ -30,14 +27,10 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 
   useEffect(() => {
     if (reducedMotion) return;
-    const update = (time: number) => lenisRef.current?.lenis?.raf(time * 1000);
-    gsap.ticker.add(update);
-    gsap.ticker.lagSmoothing(0);
     const lenis = lenisRef.current?.lenis;
-    lenis?.on("scroll", ScrollTrigger.update);
+    lenis?.on("scroll", updateTriggers);
     return () => {
-      gsap.ticker.remove(update);
-      lenis?.off("scroll", ScrollTrigger.update);
+      lenis?.off("scroll", updateTriggers);
     };
   }, [reducedMotion]);
 
@@ -46,7 +39,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
   }
 
   return (
-    <ReactLenis root ref={lenisRef} options={{ lerp: 0.08, smoothWheel: true, autoRaf: false }}>
+    <ReactLenis root ref={lenisRef} options={{ lerp: 0.08, smoothWheel: true, autoRaf: true }}>
       {children}
     </ReactLenis>
   );

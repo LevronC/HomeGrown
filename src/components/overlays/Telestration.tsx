@@ -137,23 +137,14 @@ function MoveGroup({ moment, forced }: { moment: Moment; forced: boolean | null 
       }
     }
 
-    const now = state.clock.elapsedTime;
     for (let i = 0; i < moment.move.length; i++) {
       const node = vis.nodes[i];
       const isReached = i < reached;
       // The players are in the frozen frame from the start; the pen draws the passes between them.
       if (node) node.visible = true;
-      // The node ring pops as the pen arrives (scale overshoot, then settles).
+      // The node ring is part of the replay frame; it does not animate on its own.
       const ring = vis.rings[i];
-      if (ring) {
-        const key = `t${i}`;
-        if (mode === "replay" && isReached && ring.userData[key] === undefined) ring.userData[key] = now;
-        if (!(mode === "replay" && isReached)) delete ring.userData[key];
-        const since = ring.userData[key] !== undefined ? now - ring.userData[key] : 1;
-        const pop = mode === "replay" ? 1 + 0.45 * Math.exp(-since * 7) * Math.cos(since * 14) : 1;
-        ring.scale.setScalar(Math.max(0.2, pop));
-        ring.visible = mode === "replay";
-      }
+      if (ring) ring.visible = mode === "replay";
       const wrapper = vis.anchors[i];
       if (wrapper) {
         wrapper.visible = mode === "replay";

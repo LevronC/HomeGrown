@@ -2,7 +2,7 @@
  * Contact sheet of the Kween pull-out (district, wide and ultra plates, then globe tiles) at 1440 and 390.
  * Uniform frames over the pull-out plus frames where plate edges are on screen, then one scroll pixel either
  * side of each handover with 1:1 centre crops. Labels: D/W/U plate and copy level (D2 = district at 1/4 size), G = globe only.
- * Usage: BASE_URL=http://127.0.0.1:3111 node scripts/capture-pullout.mjs (against a running production server)
+ * Usage: BASE_URL=http://127.0.0.1:3111 TAG=pullout-v3 node scripts/capture-pullout.mjs (against a running production server)
  */
 import { chromium } from 'playwright';
 import fs from 'node:fs/promises';
@@ -11,7 +11,7 @@ import { cameraAt } from '../src/lib/descent/path.ts';
 
 const base = process.env.BASE_URL ?? 'http://127.0.0.1:3111';
 const out = 'docs/slice/v4';
-const tag = 'pullout-v2';
+const tag = process.env.TAG ?? 'pullout-v2';
 const PULL_OUT_END = 0.16;
 const short = (visible) => visible.map((v) => v[0].toUpperCase() + v.split('-')[1]).join('+') || 'G';
 const label = (text, w) =>

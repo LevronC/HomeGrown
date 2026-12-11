@@ -65,7 +65,7 @@ export function PlayerPortrait({
   mode = "photo",
   photoSrc = null,
   splatUrl = "/capture/levi.spz",
-  alt = "Levi Cheptoyek in Stetson green kit No. 27",
+  alt,
   className = "",
 }: PlayerPortraitProps) {
   return (
@@ -77,13 +77,14 @@ export function PlayerPortrait({
       ) : photoSrc ? (
         <Image
           src={photoSrc}
-          alt={alt}
+          // The current photo is a studio headshot, not a kit photo (REVIEW V1); describe what is shown.
+          alt={alt ?? "Portrait of Levi Cheptoyek"}
           fill
           sizes="(min-width: 768px) 200px, (min-width: 640px) 160px, 96px"
           className="object-cover object-top"
         />
       ) : (
-        <SilhouettePlaceholder alt={alt} />
+        <SilhouettePlaceholder alt={alt ?? "Kit silhouette, Stetson green, No. 27"} />
       )}
     </div>
   );

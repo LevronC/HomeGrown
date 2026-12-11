@@ -54,7 +54,7 @@ export function HomeEnd() {
                         href={c.link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-2 inline-flex min-h-11 items-center rounded-full border border-black/15 px-4 text-sm font-medium text-stetson transition-colors duration-200 hover:border-stetson hover:bg-stetson hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stetson"
+                        className="mt-2 inline-flex min-h-11 items-center rounded-full border border-black/15 px-4 text-sm font-medium text-stetson transition-colors duration-200 ease-[var(--ease-ui)] hover:border-stetson hover:bg-stetson hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stetson"
                       >
                         {c.link.label}
                         <span className="sr-only"> (opens in a new tab)</span>

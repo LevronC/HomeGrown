@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { duskProgress } from "@/components/stadium/MatchLighting";
 import { getScrollState, subscribeScroll } from "@/lib/scroll/scrollStore";
-import { paperAt } from "@/lib/stadium/paper";
+import { duskProgress, paperAt } from "@/lib/stadium/paper";
 
 /**
  * Scroll-driven page paper: sets `--paper` on the root from the full-time entry (the same dusk

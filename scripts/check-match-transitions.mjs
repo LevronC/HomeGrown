@@ -384,7 +384,17 @@ try {
     later[`${width}-copy`] = { status: copied.status, clipboardMatches: copied.clip === "kweritlevi@gmail.com" };
     if (copied.clip !== "kweritlevi@gmail.com" || !/copied/i.test(copied.status ?? "")) fail(`${where} copy email`, "copy button did not copy the address", later[`${width}-copy`]);
     const footer = await page.evaluate(() => document.querySelector("footer")?.textContent ?? "");
-    for (const credit of ["USGS", "NAIP", "Blue Marble", "Landsat", "EOX", "Copernicus", "Census", "Built by Levi Cheptoyek."]) if (!footer.includes(credit)) fail(`${where} footer`, `footer is missing "${credit}"`);
+    for (const credit of ["USGS", "NAIP", "Blue Marble", "Landsat", "EOX", "Copernicus", "CC BY 4.0", "s2maps.eu", "Census", "Built by Levi Cheptoyek."]) if (!footer.includes(credit)) fail(`${where} footer`, `footer is missing "${credit}"`);
+    // At the very end of the page (footer in view) the full-time card clears the fixed chrome.
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await page.waitForTimeout(1500);
+    const endClear = await page.evaluate(() => {
+      const card = document.querySelector("#full-time .reveal")?.getBoundingClientRect();
+      const chrome = [document.querySelector("nav[aria-label='Matchday sections'] > button"), document.querySelector("a[href*='cheptoyek-levi-portfolio'].fixed")].filter(Boolean).map((e) => e.getBoundingClientRect().bottom);
+      return { cardTop: card ? Math.round(card.top) : null, chromeBottom: Math.round(Math.max(0, ...chrome)) };
+    });
+    later[`${width}-end-clear`] = endClear;
+    if (endClear.cardTop === null || endClear.cardTop < endClear.chromeBottom + 8) fail(`${where} page end`, "the full-time card is under the scorebug or Quick view at the end of the page", endClear);
 
     // Jumps through every later section and back.
     const jumps = [];
@@ -470,6 +480,9 @@ try {
     await page.locator("[data-embed-shield]").first().focus();
     await page.keyboard.press("Enter");
     await page.waitForTimeout(300);
+    // Focus moves into the frame (or to Done if the frame cannot take it); never to the page body.
+    const keyFocus = await page.evaluate(() => document.activeElement?.tagName === "IFRAME" || /^Done/.test(document.activeElement?.textContent ?? ""));
+    if (!keyFocus) fail(where, "keyboard activation dropped focus to the page", await page.evaluate(() => document.activeElement?.tagName));
     await page.getByRole("button", { name: /^Done/ }).first().focus();
     await page.keyboard.press("Escape");
     await page.waitForTimeout(300);

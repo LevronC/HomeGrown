@@ -1,7 +1,7 @@
 /**
  * Scroll progress store shared by the DOM overlays and the 3D scene.
  *
- * ScrollTrigger writes here on every scroll update. The camera rig and other
+ * The scroll triggers (lib/scroll/triggers.ts) write here on every scroll update. The camera rig and other
  * `useFrame` consumers read values directly each frame, so scrolling never
  * re-renders the React tree. DOM components subscribe to a derived value
  * through `useScrollSelector`, which only re-renders when that value changes.

@@ -93,7 +93,7 @@ export function SecondHalf() {
 /** Broadcast transfer graphic: window strip, from/to, club and role, impact lines. */
 function TransferGraphic({ spell }: { spell: Spell }) {
   return (
-    <Reveal variant="wipe" className="w-full max-w-lg">
+    <Reveal className="w-full max-w-lg">
       <Panel className="overflow-hidden">
         <RevealItem index={0}>
           <div className="flex items-center justify-between gap-3 bg-black px-4 py-2 text-white">

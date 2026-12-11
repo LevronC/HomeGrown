@@ -88,30 +88,4 @@ export function stepDrawn(drawn: number, target: number, dt: number): number {
   return Math.abs(d) <= max ? target : drawn + Math.sign(d) * max;
 }
 
-/**
- * Screen position of a pitch point in a pre-rendered still shown with `object-fit: cover`.
- * `frame` is the camera frame the still was rendered with at `still` size; `bearingDeg` is the
- * stadium root's rotation (the field bearing). Returns CSS pixels in the viewport, or null if behind.
- */
-export function projectOntoCoverStill(
-  point: [number, number, number],
-  frame: { position: [number, number, number]; target: [number, number, number]; fov: number },
-  still: { width: number; height: number },
-  view: { width: number; height: number },
-  bearingDeg: number
-): { x: number; y: number } | null {
-  const p = new THREE.Vector3(...point).applyAxisAngle(new THREE.Vector3(0, 1, 0), (-bearingDeg * Math.PI) / 180);
-  const cam = new THREE.PerspectiveCamera(frame.fov, still.width / still.height, 0.5, 2000);
-  cam.position.set(...frame.position);
-  cam.lookAt(new THREE.Vector3(...frame.target));
-  cam.updateMatrixWorld();
-  const ndc = p.project(cam);
-  if (ndc.z > 1) return null;
-  const sx = ((ndc.x + 1) / 2) * still.width;
-  const sy = ((1 - ndc.y) / 2) * still.height;
-  const scale = Math.max(view.width / still.width, view.height / still.height);
-  return {
-    x: sx * scale + (view.width - still.width * scale) / 2,
-    y: sy * scale + (view.height - still.height * scale) / 2,
-  };
-}
+export { projectOntoCoverStill } from "./coverStill";

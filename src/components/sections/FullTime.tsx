@@ -6,7 +6,7 @@ import { Eyebrow, Panel, Reveal, RevealItem } from "@/components/overlays/primit
 import { CONTACT, FULL_TIME_LINE } from "@/content/secondHalf";
 
 const PILL =
-  "inline-flex min-h-11 items-center gap-2 rounded-full border border-black/15 bg-white px-4 py-2 text-sm font-medium text-black transition-colors duration-200 hover:border-stetson hover:bg-stetson hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stetson";
+  "inline-flex min-h-11 items-center gap-2 rounded-full border border-black/15 bg-white px-4 py-2 text-sm font-medium text-black transition-colors duration-200 ease-[var(--ease-ui)] hover:border-stetson hover:bg-stetson hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stetson";
 
 /**
  * Section 8, Full time. Dusk: the sun drops and the floodlights come on (components/stadium/
@@ -22,7 +22,9 @@ export function FullTime() {
     >
       {/* The lights come up over this stretch before the card arrives. */}
       <div className="h-[80svh]" aria-hidden="true" />
-      <div className="mx-auto flex min-h-svh max-w-7xl items-center px-4 pb-24 sm:px-6">
+      {/* On phones the card sits at the bottom of its block, so at the very end of the page, with the
+          footer in view, it still clears the fixed scorebug and Quick view (check:transitions asserts it). */}
+      <div className="mx-auto flex min-h-svh max-w-7xl items-end px-4 pt-24 pb-8 sm:items-center sm:px-6 sm:pb-24">
         <Reveal className="w-full max-w-xl">
           <Panel className="p-6 sm:p-8">
             <RevealItem index={0}>
@@ -99,9 +101,10 @@ export function MatchFooter() {
     <footer className="relative z-10 border-t border-black/10 bg-white px-4 py-8 text-xs leading-relaxed text-black sm:px-6">
       <div className="mx-auto max-w-7xl space-y-2">
         <p>
-          Imagery: USGS The National Map (NASA Blue Marble, Landsat, USDA NAIP). Sentinel-2 cloudless 2024 by EOX IT
-          Services GmbH (contains modified Copernicus Sentinel data 2024). Boundaries: US Census Bureau TIGER/Line
-          (Florida, Volusia County, DeLand; simplified, not an official Census product).
+          Imagery: USGS The National Map (NASA Blue Marble, Landsat, USDA NAIP), public domain. Stadium aerial: USDA
+          NAIP, October 2025, public domain. Kween: Sentinel-2 cloudless 2024 (s2maps.eu) by EOX IT Services GmbH
+          (contains modified Copernicus Sentinel data 2024), CC BY 4.0, colour-matched to the globe. Boundaries: US Census
+          Bureau TIGER/Line (Florida, Volusia County, DeLand; simplified, not an official Census product).
         </p>
         <p className="font-medium">Built by Levi Cheptoyek.</p>
       </div>

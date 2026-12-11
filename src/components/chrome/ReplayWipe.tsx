@@ -3,13 +3,14 @@
 import { useEffect, useRef } from "react";
 import { MATCH_SECTIONS } from "@/lib/sections/registry";
 import { getScrollState, subscribeScroll } from "@/lib/scroll/scrollStore";
-import { passedWipeCount } from "@/lib/stadium/cameraShots";
+import { passedWipeCount } from "@/lib/stadium/shotDescriptor";
 import { activateLatch, commitLatch, deactivateLatch, shownWipes } from "@/lib/stadium/wipeLatch";
+import { DURATION_MS, EASE_UI } from "@/lib/motion";
 
 /** Wipe timing (SHOTLIST rule 3: 280 ms): in, cut under full cover, out. */
-const IN_MS = 130;
+const IN_MS = DURATION_MS.replayWipe / 2;
 const HOLD_FRAMES = 2;
-const OUT_MS = 150;
+const OUT_MS = DURATION_MS.replayWipe / 2;
 /** Arriving on the page mid-section (reload, restored scroll): no wipe for this long after mount. */
 const SETTLE_MS = 900;
 
@@ -48,7 +49,7 @@ export function ReplayWipe() {
         while (!cancelled && shownWipes(target()) !== target()) {
           if (label.current) label.current.textContent = isReplayAt(target()) ? "Replay" : "Live";
           el.style.visibility = "visible";
-          await el.animate([{ transform: "translateX(-101%)" }, { transform: "translateX(0)" }], { duration: IN_MS, easing: "cubic-bezier(0.55,0,0.9,0.5)", fill: "forwards" }).finished;
+          await el.animate([{ transform: "translateX(-101%)" }, { transform: "translateX(0)" }], { duration: IN_MS, easing: EASE_UI, fill: "forwards" }).finished;
           if (cancelled) return;
           const from = shownWipes(target());
           const to = target();
@@ -58,7 +59,7 @@ export function ReplayWipe() {
           commitLatch(to);
           await frames(HOLD_FRAMES);
           if (cancelled) return;
-          await el.animate([{ transform: "translateX(0)" }, { transform: "translateX(101%)" }], { duration: OUT_MS, easing: "cubic-bezier(0.1,0.5,0.45,1)", fill: "forwards" }).finished;
+          await el.animate([{ transform: "translateX(0)" }, { transform: "translateX(101%)" }], { duration: OUT_MS, easing: EASE_UI, fill: "forwards" }).finished;
           el.style.visibility = "hidden";
         }
       } catch {

@@ -1,5 +1,22 @@
 # Kween pull-out: district, wide and ultra plates, then globe tiles
 
+## v3 (Phase 5, 2026-12-11): ultra plate colour-matched to the globe
+
+**Verdict: clean.** The ultra plates are now colour-matched to the Blue Marble globe tiles at build time (`scripts/prepare-kween.mjs`, `matchToGlobe`). The script builds the same Mercator crop from the exact globe tiles the map draws there (z5 desktop, z3 mobile, from `public/tiles/usgs`). It keeps EOX's detail and takes Blue Marble's low-frequency colour: `out = blur(BM) + (EOX - blur(EOX))`, with sigma equal to one globe pixel. Over water (dark in Blue Marble), it uses Blue Marble outright, so Lake Victoria is the globe's black lake on both sides of the handover. The correction ramps in outside the wide plate's footprint, so the wide-to-ultra step (EOX to EOX) is unchanged. The district and wide plates are byte-identical to v2. Ultra plate sizes: 147 KB desktop (cap 150), 68 KB mobile (cap 70).
+
+Same capture script, same build, before (`pullout-v3-before.json`, plates as v2) and after (`pullout-v3.json`). Mean absolute pixel change over the centre half of the frame, handover step vs the one-pixel scroll step just before it (control):
+
+| | District to wide | control | Wide to ultra | control | Ultra to globe | control | Ultra to globe vs control |
+|---|---|---|---|---|---|---|---|
+| 1440 before | 14.63 | 14.46 | 14.50 | 14.19 | 10.89 | 9.28 | +17.3% |
+| 1440 after | 14.63 | 14.46 | 13.45 | 13.19 | **9.11** | 9.02 | **+1.0%** |
+| 390 before | 10.01 | 9.91 | 11.73 | 11.60 | 13.23 | 11.68 | +13.3% |
+| 390 after | 10.01 | 9.91 | 11.79 | 11.66 | **11.59** | 11.62 | **-0.3%** |
+
+Every handover now changes the frame within about 2% of ordinary scrolling. Contact sheets: `pullout-v3-1440-contact.jpg`, `pullout-v3-390-contact.jpg` (before: `pullout-v3-before-*`). Remaining item 2 below (softer surround while a plate is smaller than the frame) is unchanged.
+
+## v2
+
 **Verdict (v2, last iteration): not clean.** The sharpness problems are fixed: there's no soft moment, no hard-edged rectangle and no sparkle, and the district→wide and wide→ultra handovers can't be seen. One defect remains, and it's about **colour**, not sharpness: the EOX ultra plate doesn't match the NASA Blue Marble globe tiles. Between z 5.5 and z 2 it shows as a softly feathered patch of a different tone, and on the ultra→globe step Lake Victoria pops from EOX's striped grey to Blue Marble's black.
 
 Contact sheets: `pullout-v2-1440-contact.jpg`, `pullout-v2-390-contact.jpg`. Numbers: `pullout-v2.json`. The v1 sheets (`pullout-1440-contact.jpg`, `pullout-390-contact.jpg`) are kept for comparison.

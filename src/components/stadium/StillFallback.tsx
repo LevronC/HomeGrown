@@ -23,7 +23,7 @@ export function StillFallback({ presetId }: StillFallbackProps) {
         fill
         priority
         sizes="100vw"
-        className="object-cover transition-opacity duration-500 ease-[var(--ease-out-expo)]"
+        className="object-cover transition-opacity duration-500 ease-[var(--ease-ui)]"
       />
       <div className="absolute inset-0 bg-white/10" />
     </div>

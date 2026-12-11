@@ -131,7 +131,7 @@ function MomentPanel({ moment: m }: { moment: Moment }) {
                   href={l.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-black/15 bg-white px-4 py-2 text-sm font-medium text-black transition-colors duration-200 hover:border-stetson hover:bg-stetson hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stetson"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-black/15 bg-white px-4 py-2 text-sm font-medium text-black transition-colors duration-200 ease-[var(--ease-ui)] hover:border-stetson hover:bg-stetson hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stetson"
                 >
                   {l.label}
                   <span className="sr-only"> for {m.title} (opens in a new tab)</span>
@@ -163,6 +163,7 @@ export function SimulatorEmbed({ src, title }: { src: string; title: string }) {
   const wrap = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const shield = useRef<HTMLButtonElement>(null);
+  const done = useRef<HTMLButtonElement>(null);
   const [near, setNear] = useState(false);
   const [active, setActive] = useState(false);
 
@@ -210,7 +211,12 @@ export function SimulatorEmbed({ src, title }: { src: string; title: string }) {
 
   const activate = () => {
     setActive(true);
-    requestAnimationFrame(() => frame.current?.focus());
+    // Focus goes into the frame; if it cannot take it yet (not created or still loading), Done
+    // takes it, so focus never drops to the page body when the shield disappears.
+    requestAnimationFrame(() => {
+      frame.current?.focus();
+      if (document.activeElement !== frame.current) done.current?.focus();
+    });
   };
 
   return (
@@ -247,7 +253,7 @@ export function SimulatorEmbed({ src, title }: { src: string; title: string }) {
             data-embed-shield
             className="group absolute inset-0 flex items-end justify-center bg-black/0 pb-4 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-stetson"
           >
-            <span className="inline-flex min-h-11 items-center rounded-full border border-black/15 bg-white px-4 py-2 text-sm font-medium text-black shadow-sm transition-colors duration-200 group-hover:border-stetson group-hover:bg-stetson group-hover:text-white">
+            <span className="inline-flex min-h-11 items-center rounded-full border border-black/15 bg-white px-4 py-2 text-sm font-medium text-black shadow-sm transition-colors duration-200 ease-[var(--ease-ui)] group-hover:border-stetson group-hover:bg-stetson group-hover:text-white">
               Click to interact
               <span className="sr-only"> with the {title}</span>
             </span>
@@ -263,6 +269,7 @@ export function SimulatorEmbed({ src, title }: { src: string; title: string }) {
         </p>
         {active ? (
           <button
+            ref={done}
             type="button"
             onClick={() => {
               setActive(false);

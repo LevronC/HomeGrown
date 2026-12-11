@@ -27,7 +27,7 @@ interface LineupCardProps {
 /** Section 1 broadcast lineup card. Wipes in left to right, then staggers its lines. */
 export function LineupCard({ portraitMode = "photo", portraitSrc = null }: LineupCardProps) {
   return (
-    <Reveal variant="wipe">
+    <Reveal>
       <Panel className="p-5 sm:p-8">
         <div className="grid grid-cols-[96px_1fr] items-start gap-4 border-b border-black/10 pb-5 sm:grid-cols-[160px_1fr] sm:gap-6 sm:pb-6 md:grid-cols-[200px_1fr] md:items-center">
           <RevealItem index={0}>
@@ -89,8 +89,9 @@ export function LineupCard({ portraitMode = "photo", portraitSrc = null }: Lineu
                 <dt className="mt-1.5 text-xs leading-snug text-muted">{item.label}</dt>
                 <dd className="font-broadcast tabular-nums-broadcast whitespace-nowrap text-2xl font-semibold leading-none text-stetson sm:text-3xl">
                   {item.value}
+                  {item.unit ? " " : null}
                   {item.unit ? (
-                    <span className="ml-1 text-base font-semibold text-stetson sm:text-lg">
+                    <span className="text-base font-semibold text-stetson sm:text-lg">
                       {item.unit}
                     </span>
                   ) : null}

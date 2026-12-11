@@ -1,0 +1,97 @@
+{
+ "base": "http://127.0.0.1:3111",
+ "runs": {
+  "mobile-390-dpr3": {
+   "totalMB": 8.37,
+   "bySectionMB": {
+    "pre-match": 8.24,
+    "team-news": 0.01,
+    "team-sheet": 0,
+    "first-half": 0.12,
+    "half-time": 0,
+    "second-half": 0,
+    "home-end": 0,
+    "stoppage-time": 0,
+    "full-time": 0
+   },
+   "byTypeMB": {
+    "Fetch": 6.45,
+    "Image": 0.96,
+    "Script": 0.73,
+    "Font": 0.18,
+    "Document": 0.04,
+    "Stylesheet": 0.01
+   }
+  },
+  "mobile-390-dpr1": {
+   "totalMB": 8.37,
+   "bySectionMB": {
+    "pre-match": 8.24,
+    "team-news": 0,
+    "team-sheet": 0,
+    "first-half": 0.12,
+    "half-time": 0,
+    "second-half": 0,
+    "home-end": 0,
+    "stoppage-time": 0,
+    "full-time": 0
+   },
+   "byTypeMB": {
+    "Fetch": 6.45,
+    "Image": 0.95,
+    "Script": 0.73,
+    "Font": 0.18,
+    "Document": 0.04,
+    "Stylesheet": 0.01
+   }
+  },
+  "desktop-1440": {
+   "totalMB": 15.53,
+   "bySectionMB": {
+    "pre-match": 15.4,
+    "team-news": 0.01,
+    "team-sheet": 0,
+    "first-half": 0.12,
+    "half-time": 0,
+    "second-half": 0,
+    "home-end": 0,
+    "stoppage-time": 0,
+    "full-time": 0
+   },
+   "byTypeMB": {
+    "Fetch": 13.49,
+    "Image": 1.07,
+    "Script": 0.73,
+    "Font": 0.18,
+    "Document": 0.04,
+    "Stylesheet": 0.01
+   }
+  }
+ },
+ "initialJs": {
+  "scripts": 10,
+  "rawKB": 573.8,
+  "gzipKB": 174,
+  "inlineGzipKB": 2.2,
+  "heavyLibsInInitial": [],
+  "budgetKB": 200,
+  "pass": true
+ },
+ "section0Budget": {
+  "390": {
+   "MB": 7.35,
+   "budgetMB": 8,
+   "pass": true
+  },
+  "1440": {
+   "MB": 14.51,
+   "budgetMB": 15,
+   "pass": true
+  }
+ },
+ "mobileFullScroll": {
+  "MB": 8.37,
+  "budgetMB": 25,
+  "pass": true
+ }
+}

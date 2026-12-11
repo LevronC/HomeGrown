@@ -21,7 +21,7 @@ export function TeamSheetList() {
         {FORMATION_LINES.map((line) => {
           const players = STARTING_XI.filter((s) => s.line === line);
           return (
-            <section key={line} aria-labelledby={`line-${line}`}>
+            <div key={line}>
               <h3
                 id={`line-${line}`}
                 className="text-xs font-semibold uppercase tracking-[0.18em] text-stetson"
@@ -34,7 +34,7 @@ export function TeamSheetList() {
                   <PlayerRow key={slot.id} slot={slot} />
                 ))}
               </ul>
-            </section>
+            </div>
           );
         })}
       </div>

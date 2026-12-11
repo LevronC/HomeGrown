@@ -7,6 +7,7 @@ import type { CameraPresetId } from "@/lib/sections/registry";
 import { getScrollState } from "@/lib/scroll/scrollStore";
 import { resolveForcedShot } from "@/lib/stadium/cameraShots";
 import { CUT_SHOT_IDS, resolveLiveShot } from "@/lib/stadium/liveShot";
+import { applyDrift, DRIFT_EASE_RATE } from "@/lib/stadium/drift";
 
 interface CameraRigProps {
   forcedPreset?: CameraPresetId | null;
@@ -29,6 +30,8 @@ export function CameraRig({ forcedPreset = null, onPresetChange }: CameraRigProp
   const lastShotId = useRef<string | null>(null);
   const up = useRef(new THREE.Vector3(0, 1, 0));
   const offset = useRef(new THREE.Vector3());
+  const drift = useRef({ t: 0, w: 0 });
+  const drawn = useRef(new THREE.Vector3());
 
   useFrame((state, delta) => {
     const persp = state.camera as THREE.PerspectiveCamera;
@@ -85,7 +88,17 @@ export function CameraRig({ forcedPreset = null, onPresetChange }: CameraRigProp
     else up.current.normalize();
     if (Math.abs(up.current.dot(offset.current)) / Math.max(offset.current.length(), 1e-4) > 0.98) up.current.set(0, 1, 0);
     persp.up.copy(up.current);
-    persp.position.copy(current.current.pos);
+    // Half-time drift (see drift.ts): eases in with the preset, eases out when it leaves.
+    const d = drift.current;
+    const wantDrift = !forcedPreset && shot.presetId === "half-time" ? 1 : 0;
+    d.w += (wantDrift - d.w) * (1 - Math.exp(-DRIFT_EASE_RATE * Math.min(delta, 0.1)));
+    if (d.w < 1e-3 && wantDrift === 0) d.w = 0;
+    if (d.w > 0) d.t += Math.min(delta, 0.1);
+    else d.t = 0;
+    drawn.current.copy(current.current.pos);
+    applyDrift(drawn.current, current.current.target, d.t, d.w);
+    (window as unknown as { __drift?: unknown }).__drift = { t: d.t, w: d.w };
+    persp.position.copy(drawn.current);
     persp.lookAt(current.current.target);
     if (Math.abs(persp.fov - current.current.fov) > 0.01) {
       persp.fov = current.current.fov;

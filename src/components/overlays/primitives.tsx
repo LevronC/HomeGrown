@@ -54,15 +54,12 @@ export function Eyebrow({ children, className }: { children: ReactNode; classNam
  * rise 24 px, 0.8 s ease-out-expo, children staggered 100 ms via `RevealItem`).
  * Items rise out of a mask instead of fading, so text never shows at reduced
  * contrast mid-animation.
- * `wipe` adds the broadcast graphic wipe (left to right) to the container.
  * Content stays visible without JavaScript and with reduced motion (see globals.css).
  */
 export function Reveal({
-  variant = "fade",
   className,
   children,
 }: {
-  variant?: "fade" | "wipe";
   className?: string;
   children: ReactNode;
 }) {
@@ -85,11 +82,10 @@ export function Reveal({
     return () => io.disconnect();
   }, []);
 
-  // The observed element is never clipped: IntersectionObserver treats a fully
-  // clipped target as not intersecting, so the wipe sits on an inner surface.
+  // Wipes are for replays only (BRIEF 6.5), so a reveal is the mask-and-rise of its items.
   return (
-    <div ref={ref} className={clsx("reveal", variant === "wipe" && "reveal-wipe", className)}>
-      <div className="reveal-surface">{children}</div>
+    <div ref={ref} className={clsx("reveal", className)}>
+      {children}
     </div>
   );
 }
