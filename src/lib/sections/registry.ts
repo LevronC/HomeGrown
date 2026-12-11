@@ -17,6 +17,8 @@ export type CameraPresetId =
   | "behind-goal-south"
   | "behind-goal-north"
   | "reverse"
+  | "half-time"
+  | "home-end"
   | "dusk";
 
 /**
@@ -39,6 +41,11 @@ export interface SectionShot {
   transition: "cut" | "wipe";
   /** Replay beat (freeze-frame with telestration). Replay-only presets are allowed only here. */
   replay?: boolean;
+  /**
+   * Preset on portrait screens (aspect < 1), when the landscape angle cannot hold the shot. Replays
+   * may use any angle; a live shot's portrait preset must stay on the west side like its landscape one.
+   */
+  portraitPreset?: CameraPresetId;
   /** Passing move shown in this shot (content id). */
   moveId?: string;
 }
@@ -98,12 +105,13 @@ export const MATCH_SECTIONS: readonly MatchSectionDefinition[] = [
     cameraTransition: "cut",
     // Each moment opens live from the main camera, then wipes into a replay from a second
     // preset and wipes back out to live play (BRIEF 6.5). The section's own entry is the
-    // kickoff cut to `main`.
+    // kickoff cut to `main`. On portrait screens every replay is from high behind the goal,
+    // so the pitch runs up the screen and fills it.
     shots: [
       { id: "gripper-live", preset: "main", transition: "cut", moveId: "gripper" },
-      { id: "gripper-replay", preset: "high-tactical", transition: "wipe", replay: true, moveId: "gripper" },
+      { id: "gripper-replay", preset: "high-tactical", portraitPreset: "behind-goal-south", transition: "wipe", replay: true, moveId: "gripper" },
       { id: "mukwano-live", preset: "main", transition: "wipe", moveId: "mukwano" },
-      { id: "mukwano-replay", preset: "reverse", transition: "wipe", replay: true, moveId: "mukwano" },
+      { id: "mukwano-replay", preset: "reverse", portraitPreset: "behind-goal-south", transition: "wipe", replay: true, moveId: "mukwano" },
       { id: "floor-live", preset: "main", transition: "wipe", moveId: "floor" },
       { id: "floor-replay", preset: "behind-goal-south", transition: "wipe", replay: true, moveId: "floor" },
       { id: "board", preset: "main", transition: "wipe" },
@@ -115,9 +123,10 @@ export const MATCH_SECTIONS: readonly MatchSectionDefinition[] = [
     label: "Half-time",
     shortLabel: "HT",
     phase: "half_time",
-    defaultPreset: "tight",
+    // High and still over the empty pitch (the scrub in is the only move: long and slow).
+    defaultPreset: "half-time",
     cameraTransition: "scrub",
-    implementedInSlice: false,
+    implementedInSlice: true,
   },
   {
     id: "second-half",
@@ -126,16 +135,17 @@ export const MATCH_SECTIONS: readonly MatchSectionDefinition[] = [
     phase: "second_half",
     defaultPreset: "aerial",
     cameraTransition: "scrub",
-    implementedInSlice: false,
+    implementedInSlice: true,
   },
   {
     id: "home-end",
     label: "Home end",
     shortLabel: "HOME",
     phase: "second_half",
-    defaultPreset: "aerial",
+    // The camera turns to the home (west) stand. Not live play: a crowd shot from the east side.
+    defaultPreset: "home-end",
     cameraTransition: "scrub",
-    implementedInSlice: false,
+    implementedInSlice: true,
   },
   {
     id: "stoppage-time",
@@ -144,16 +154,17 @@ export const MATCH_SECTIONS: readonly MatchSectionDefinition[] = [
     phase: "stoppage",
     defaultPreset: "tight",
     cameraTransition: "scrub",
-    implementedInSlice: false,
+    implementedInSlice: true,
   },
   {
     id: "full-time",
     label: "Full time",
     shortLabel: "FT",
     phase: "full_time",
+    // Dusk: the sun drops and the floodlights come on as the section scrolls in (MatchLighting).
     defaultPreset: "dusk",
     cameraTransition: "scrub",
-    implementedInSlice: false,
+    implementedInSlice: true,
   },
 ] as const;
 

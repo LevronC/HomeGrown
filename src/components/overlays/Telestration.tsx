@@ -109,9 +109,11 @@ function MoveGroup({ moment, forced }: { moment: Moment; forced: boolean | null 
 
     if (mode === "replay") {
       // A fresh replay starts with a clean frame, however the viewer arrived.
+      // The first frame shows the frozen frame with every label still masked, so even the first
+      // label rises in (its "out" state is on screen for a frame before it turns "in").
       if (!vis.wasReplay) vis.drawn = 0;
+      else vis.drawn = stepDrawn(vis.drawn, target, delta);
       vis.wasReplay = true;
-      vis.drawn = stepDrawn(vis.drawn, target, delta);
     } else {
       vis.wasReplay = false;
     }

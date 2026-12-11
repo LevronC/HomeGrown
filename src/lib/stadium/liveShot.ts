@@ -38,7 +38,7 @@ export function resolveShotFor(s: Readonly<ScrollState>, aspect: number, latched
   const shot = resolveCameraShot(MATCH_SECTIONS, s.globe, s.enter, aspect, latched);
   if (!shot.replay && shot.moveId) {
     pointOnMove(moveCurves(shot.moveId), liveBallProgress(s.play[shot.shotId] ?? 0), ball);
-    panTargetTo(shot.target, ball.z, aspect);
+    panTargetTo(shot.target, ball, shot.position, aspect);
   }
   return shot;
 }

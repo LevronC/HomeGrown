@@ -45,12 +45,17 @@ export function pointOnMove(curves: readonly THREE.QuadraticBezierCurve3[], t: n
  * landscape frame cannot hold the whole move, and a little on wide screens so live play feels live.
  */
 export function livePanAmount(aspect: number): number {
-  return aspect < 1 ? 1 : 0.3;
+  return aspect < 1 ? 1 : 0.5;
 }
 
-/** Pans a look-at target along the touchline (z) toward the ball. The camera itself does not move. */
-export function panTargetTo(target: THREE.Vector3, ballZ: number, aspect: number): THREE.Vector3 {
-  target.z += (ballZ - target.z) * livePanAmount(aspect);
+/**
+ * Pans the camera toward the ball: the look-at point slides along the touchline (z) so its bearing
+ * from the camera matches the ball's. The camera itself does not move.
+ */
+export function panTargetTo(target: THREE.Vector3, ball: THREE.Vector3, camera: THREE.Vector3, aspect: number): THREE.Vector3 {
+  const reach = (target.x - camera.x) / Math.max(1e-3, ball.x - camera.x);
+  const aimZ = camera.z + (ball.z - camera.z) * reach;
+  target.z += (aimZ - target.z) * livePanAmount(aspect);
   return target;
 }
 
@@ -62,9 +67,12 @@ export function telestrationTarget(play: number): number {
   return Math.max(0, Math.min(1, play / TELESTRATION_DRAW_SHARE));
 }
 
-/** Nodes the drawing has reached at progress t (the first node is there from the start). */
+/** The first node's label waits for the pen to start, so it rises in like the others. */
+export const FIRST_NODE_AT = 0.02;
+
+/** Nodes the drawing has reached at progress t. */
 export function nodesReached(nodeCount: number, t: number): number {
-  if (nodeCount <= 0) return 0;
+  if (nodeCount <= 0 || t < FIRST_NODE_AT) return 0;
   return Math.min(nodeCount, 1 + Math.floor(Math.max(0, t) * (nodeCount - 1) + 1e-6));
 }
 

@@ -47,16 +47,18 @@ export const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
   main: {
     id: "main",
     label: "Main camera (West stand)",
-    position: [-70, 27, 0],
-    target: [0, 0, 0],
-    fov: 50,
-    // Portrait: same position, a tighter lens. In live play the main camera pans with the ball
-    // (lib/pitch/passingMove.ts), so the ball stays in frame without the 75 degree widened FOV,
-    // which showed mostly sky and stand at 390 px.
+    // Gantry in front of the press box, under the west roof (the roof hides the near touchline
+    // from anywhere behind it). The frame's bottom edge lands just beyond the near touchline, on the
+    // pitch-side boards (it cuts them about halfway up); the far stand sits under the top edge.
+    position: [-50.5, 10.4, 0],
+    target: [-13.3, 0, 0],
+    fov: 40,
+    // Portrait: the same frame. In live play the main camera pans with the ball
+    // (lib/pitch/passingMove.ts), so the ball stays in frame on a narrow screen.
     portrait: {
-      position: [-70, 27, 0],
-      target: [0, 0, 0],
-      fov: 46,
+      position: [-50.5, 10.4, 0],
+      target: [-13.3, 0, 0],
+      fov: 40,
     },
   },
   tight: {
@@ -129,11 +131,42 @@ export const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
       fov: 70,
     },
   },
+  "half-time": {
+    id: "half-time",
+    label: "Half-time, high over the empty pitch",
+    // High in the west stand, square to halfway: the whole empty pitch, still.
+    position: [-74, 92, 18],
+    target: [0, 0, 2],
+    fov: 40,
+    // Portrait: high behind the south goal so the pitch runs up the screen (not live play).
+    portrait: {
+      position: [-8, 116, 64],
+      target: [0, 0, 4],
+      fov: 58,
+    },
+  },
+  "home-end": {
+    id: "home-end",
+    label: "Home end (West stand from the East)",
+    // Crowd shot, not live play: from the east touchline, looking back at the home stand
+    // and the supporters' card display. Never used for live play (replayOnly).
+    position: [24, 9, 30],
+    target: [-46, 5.5, -2],
+    fov: 40,
+    replayOnly: true,
+    portrait: {
+      position: [6, 10, 4],
+      target: [-46, 5.5, -1],
+      fov: 52,
+    },
+  },
   dusk: {
     id: "dusk",
     label: "Dusk establishing",
-    position: [34, 18, 66],
-    target: [-4, 4, -10],
+    // From the south-east corner, clear of the east stand's end wall, looking across to the home
+    // stand and the north-west floodlight against the dusk sky.
+    position: [16, 21, 74],
+    target: [-8, 3, -8],
     fov: 46,
   },
 };

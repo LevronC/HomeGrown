@@ -34,8 +34,6 @@ export interface Moment {
   links: readonly MomentLink[];
   /** The passing move: architecture as nodes and passes, in order. */
   move: readonly MoveNode[];
-  /** Replay angle as named on the broadcast bug. */
-  replayLabel: string;
   embed?: { src: string; title: string };
 }
 
@@ -77,7 +75,6 @@ export const MOMENTS: readonly Moment[] = [
       { id: "gate", label: "Evidence and citation gate", sub: "template fallback if thin", x: 4, z: -25 },
       { id: "answer", label: "Cited compliance explanation", x: -6, z: -40 },
     ],
-    replayLabel: "High tactical camera",
   },
   {
     id: "mukwano",
@@ -93,6 +90,8 @@ export const MOMENTS: readonly Moment[] = [
     stack: ["TypeScript", "Fastify", "React", "PostgreSQL", "Prisma", "Stripe", "Vitest", "Playwright"],
     results: [
       "202 tests: 153 API tests (unit and Postgres integration), 43 web unit tests and 6 Playwright end-to-end tests",
+      // Verified: refs/Mukwano-/packages/api/prisma/migrations/20261206120000_ledger_append_only_trigger/migration.sql
+      // installs BEFORE UPDATE and BEFORE DELETE triggers on ledger_entries that raise an exception.
       "Append-only ledger enforced in the database, not only in the API",
     ],
     links: [
@@ -109,11 +108,10 @@ export const MOMENTS: readonly Moment[] = [
       { id: "ledger", label: "Append-only ledger entry", sub: "DB trigger", x: 12, z: -22 },
       { id: "balance", label: "Updated circle treasury balance", x: -6, z: -37 },
     ],
-    replayLabel: "Reverse-angle replay",
   },
   {
     id: "floor",
-    minute: 44,
+    minute: 39,
     title: "Floor-Level Localization",
     kicker: "Which floor did you park on?",
     summary:
@@ -140,13 +138,19 @@ export const MOMENTS: readonly Moment[] = [
       { id: "viterbi", label: "Viterbi decoder", sub: "dynamic programming", x: -15, z: -18 },
       { id: "map", label: "MAP floor path estimate", x: 0, z: -35 },
     ],
-    replayLabel: "Replay from behind the goal",
     embed: {
       src: `${PORTFOLIO}/projects/floor-localization/`,
       title: "Floor-Level Localization simulator",
     },
   },
 ];
+
+/** Replay angle as named on the broadcast bug, by the preset on screen. */
+export const REPLAY_LABELS: Readonly<Record<string, string>> = {
+  "high-tactical": "High tactical camera",
+  reverse: "Reverse-angle replay",
+  "behind-goal-south": "Replay from behind the goal",
+};
 
 export const MOMENTS_BY_ID: Readonly<Record<string, Moment>> = Object.fromEntries(MOMENTS.map((m) => [m.id, m]));
 

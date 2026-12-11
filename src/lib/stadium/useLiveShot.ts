@@ -9,15 +9,21 @@ import { shownWipes, subscribeLatch } from "./wipeLatch";
 function subscribeBoth(onChange: () => void) {
   const a = subscribeScroll(onChange);
   const b = subscribeLatch(onChange);
+  window.addEventListener("resize", onChange);
   return () => {
     a();
     b();
+    window.removeEventListener("resize", onChange);
   };
 }
 
-/** The shot on screen (wipe latch applied). Aspect does not change which shot it is. */
+function viewportAspect(): number {
+  return typeof window === "undefined" ? 16 / 10 : window.innerWidth / Math.max(1, window.innerHeight);
+}
+
+/** The shot on screen (wipe latch applied), at the viewport's aspect (portrait screens use other presets). */
 export function currentShot(s: Readonly<ScrollState> = getScrollState()): ResolvedShot {
-  return resolveCameraShot(MATCH_SECTIONS, s.globe, s.enter, 16 / 10, shownWipes(passedWipeCount(s.enter, MATCH_SECTIONS)));
+  return resolveCameraShot(MATCH_SECTIONS, s.globe, s.enter, viewportAspect(), shownWipes(passedWipeCount(s.enter, MATCH_SECTIONS)));
 }
 
 /**

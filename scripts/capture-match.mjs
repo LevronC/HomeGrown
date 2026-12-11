@@ -17,6 +17,9 @@ await fs.mkdir(out, { recursive: true });
 
 /** Scroll y for a shot at play progress p (top at 67.5% to bottom at the bottom). */
 const shotY = (id, p) => `(() => { const r = document.getElementById('shot-${id}').getBoundingClientRect(); const top = r.top + scrollY, vh = innerHeight; return Math.round(top - 0.675*vh + ${p}*((top + r.height - vh) - (top - 0.675*vh))); })()`;
+/** Scroll y with the section's point at fraction f crossing the viewport centre (scorebug progress f). */
+const secY = (id, f) => `(() => { const s = document.getElementById('${id}'); return Math.round(s.offsetTop - innerHeight/2 + ${f}*s.offsetHeight); })()`;
+const spellY = (id) => `(() => { const a = document.querySelector('[data-spell=${id}]'); return Math.round(a.getBoundingClientRect().top + scrollY - innerHeight*0.25); })()`;
 const panelY = (m) => `(() => { const a = document.querySelector('[data-moment=${m}] .reveal'); return Math.round(a.getBoundingClientRect().top + scrollY - innerHeight*0.12); })()`;
 
 const BEATS = {
@@ -31,6 +34,45 @@ const BEATS = {
     ["17-added-time", shotY("board", 0.3), 1500],
     ["18-half-time", shotY("board", 0.95), 1500],
   ],
+  "half-time": [
+    ["01-arrive", secY("half-time", 0.08), 2200],
+    ["02-copy", secY("half-time", 0.45), 1600],
+    ["03-leave", secY("half-time", 0.9), 1400],
+  ],
+  "second-half": [
+    ["01-restart", secY("second-half", 0.02), 2200],
+    ["02-airtel", spellY("airtel"), 1600],
+    ["03-transfer", spellY("stetson"), 1600],
+    ["04-first-team", spellY("honors"), 1600],
+    ["05-loan-salvation-army", spellY("salvation-army"), 1600],
+    ["06-loan-adventhealth", spellY("adventhealth"), 1600],
+    ["07-blocks", `document.getElementById('armband-heading').getBoundingClientRect().top + scrollY - innerHeight*0.3`, 1600],
+  ],
+  "home-end": [
+    ["01-turn", secY("home-end", 0.06), 1200],
+    ["02-stand", secY("home-end", 0.2), 2200],
+    ["03-copy", secY("home-end", 0.55), 1600],
+  ],
+  "stoppage-time": [
+    ["01-board", secY("stoppage-time", 0.15), 2200],
+    ["02-90-plus", secY("stoppage-time", 0.6), 1400],
+  ],
+  "full-time": [
+    ["01-lights-coming-up", `document.getElementById('full-time').offsetTop - innerHeight*0.6`, 1400],
+    ["02-dusk", secY("full-time", 0.2), 2200],
+    ["03-contact", secY("full-time", 0.62), 1800],
+    ["04-footer", `document.documentElement.scrollHeight`, 1200],
+  ],
+};
+
+/** Reduced-motion beats (still route): replays for section 3, the settled section otherwise. */
+const REDUCED = {
+  "first-half": ["gripper", "mukwano", "floor"].map((m) => [m, shotY(`${m}-replay`, 0.6)]),
+  "half-time": [["still", secY("half-time", 0.45)]],
+  "second-half": [["still", spellY("stetson")]],
+  "home-end": [["still", secY("home-end", 0.55)]],
+  "stoppage-time": [["still", secY("stoppage-time", 0.4)]],
+  "full-time": [["still", secY("full-time", 0.62)]],
 };
 
 const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=metal"] });
@@ -51,7 +93,7 @@ try {
 
     // Contact sheet: every beat in order.
     const cw = width === 390 ? 195 : 360;
-    const cols = width === 390 ? 9 : 5;
+    const cols = Math.min(files.length, width === 390 ? 9 : 5);
     const tiles = [];
     let th = 0;
     for (const [i, f] of files.entries()) {
@@ -68,8 +110,8 @@ try {
     // Reduced motion: the still route on each replay.
     const rm = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: "reduce" });
     await rm.goto(base, { waitUntil: "networkidle" });
-    for (const m of ["gripper", "mukwano", "floor"]) {
-      await rm.evaluate((y) => window.scrollTo(0, y), await rm.evaluate(shotY(`${m}-replay`, 0.6)));
+    for (const [m, expr] of REDUCED[section]) {
+      await rm.evaluate((y) => window.scrollTo(0, y), await rm.evaluate(expr));
       await rm.waitForTimeout(900);
       await sharp(await rm.screenshot({ type: "png" })).jpeg({ quality: 78 }).toFile(`${out}/${section}-${width}-reduced-${m}.jpg`);
     }

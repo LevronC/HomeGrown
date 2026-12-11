@@ -104,6 +104,7 @@ Player stats (broadcast stat strip under the card): <!-- src: ~/Cheptoyek_Levi_P
 - What: Governance-first group-funding platform for diaspora Circles to pool money toward projects back home.
 - How: Append-only PostgreSQL ledger enforced by database `BEFORE UPDATE`/`BEFORE DELETE` triggers; per-circle `SELECT ... FOR UPDATE` row locking against concurrent overspend and double-funding; idempotent contribution endpoints; rotating refresh tokens with reuse detection and 5-minute TOTP step-up. Demo runs in `DEMO_MODE=true` with admin-verified contributions; no real money moves.
 - Stack: TypeScript, Fastify, React, PostgreSQL, Prisma, Stripe, Vitest, Playwright.
+- Result line on the site: "Append-only ledger enforced in the database, not only in the API". Verified 2026-12-11: `refs/Mukwano-/packages/api/prisma/migrations/20261206120000_ledger_append_only_trigger/migration.sql` installs `trg_prevent_ledger_entries_update` (`BEFORE UPDATE`) and `trg_prevent_ledger_entries_delete` (`BEFORE DELETE`) on `ledger_entries`, both raising `'ledger_entries is append-only'`. <!-- src: refs/Mukwano- migration, README.md L18, ARCHITECTURE.md L140 -->
 - Result: `202` tests verified across `/refs/Mukwano-` (`153` API tests listed via `vitest list` [`17` unit + `136` Postgres integration], `43` web unit tests passed via `vitest run`, `6` Playwright E2E tests listed via `playwright test --list`).
 - Links:
   - Live: `https://mukwano-web.vercel.app`
@@ -113,7 +114,7 @@ Player stats (broadcast stat strip under the card): <!-- src: ~/Cheptoyek_Levi_P
   `Member contribution -> Admin verification -> Fastify API + middleware guards -> Per-circle row lock (SELECT FOR UPDATE) -> Append-only ledger entry (DB trigger) -> Updated circle treasury balance`
 - Draft copy: "31'. Mukwano. Group funding for diaspora circles. Every contribution writes a new ledger row, never an edit, and a circle lock stops concurrent overspend."
 
-#### 44'. Floor-Level Localization
+#### 39'. Floor-Level Localization
 <!-- src: ~/Cheptoyek_Levi_Portfolio/src/content.ts#L335-344, L458-471; /refs/Floor---Level-Localization -->
 - What: Infers which parking-garage floor a car is on at every step of a trip from noisy phone sensors (barometer, GPS with dropout, turn count), using Hidden Markov Models and the Viterbi algorithm. Team project with Cornelius Mulyokela, CSCI 311 Algorithms Analysis (Fall 2026).
 - Levi's part: the naive baseline algorithm, plus the simulator and parameter-sweep experiment pipeline.
@@ -125,7 +126,7 @@ Player stats (broadcast stat strip under the card): <!-- src: ~/Cheptoyek_Levi_P
 - Embed: `https://cheptoyek-levi-portfolio.vercel.app/projects/floor-localization/` (bare simulator, lazy-loaded).
 - Passing move (5 nodes, verified against `/refs/Floor---Level-Localization/README.md`, `simulation.py`, `hmm_model.py`):
   `Barometer, GPS and turn readings -> Garage simulator (with GPS dropout) -> Banded HMM log-emission model -> Viterbi dynamic-programming decoder -> MAP floor path estimate`
-- Draft copy: "44'. Floor-Level Localization. Which floor did you park on? Barometer, GPS and turn readings decoded into the most likely floor sequence with a banded Hidden Markov Model. Built with Cornelius Mulyokela; my part was the naive baseline and the simulator."
+- Draft copy: "39'. Floor-Level Localization. Which floor did you park on? Barometer, GPS and turn readings decoded into the most likely floor sequence with a banded Hidden Markov Model. Built with Cornelius Mulyokela; my part was the naive baseline and the simulator."
 
 ---
 
@@ -156,6 +157,8 @@ Also played for (client and web work, compact list): <!-- src: ~/Cheptoyek_Levi_
 - MoConsulting: website for a legal nurse consulting practice (`https://mo-consulting-legal-nurse-consultin-eight.vercel.app/`)
 
 Work schedules are notes only. Do not show hrs/week on the site for any role.
+
+Site wording (`src/content/secondHalf.ts`): the transfer to Stetson carries one line, "Joined Stetson University in DeLand, Florida, in September 2024." (parent club joined Sep 2024, above; DeLand from the Section 0 facts). Airtel's second line shortens "(Bluetooth/serial)" out of the content.ts bullet.
 
 Honours (club-honours list format): <!-- src: ~/Cheptoyek_Levi_Portfolio/src/content.ts#L425-433; Algoverse wording Levi resume 2026-12-09 -->
 - Algoverse AI Research Program (2026). Selected for a mentored AI research cohort (~60 participants).
@@ -193,9 +196,9 @@ Armband (leadership; captain's armband graphic on the left arm): <!-- src: Levi 
 ### Section 8: Full time
 
 - Final score graphic: `"FT"` only, no score (`Levi Section E`).
-- Copy: "Full time. Open to Summer 2027 software engineering internships." <!-- src: ~/Cheptoyek_Levi_Portfolio/src/content.ts#L201 -->
+- Copy: "Full time. Looking for Summer 2027 software engineering internships." <!-- src: ~/Cheptoyek_Levi_Portfolio/src/content.ts#L201 (availability); wording per the Phase 4 prompt, 2026-12-11 -->
 - Links: email (`kweritlevi@gmail.com` with copy button), LinkedIn, GitHub, resume PDF, Quick view.
-- Footer: "Built by Levi Cheptoyek." Imagery credit includes USGS, USDA NAIP, and Sentinel-2 cloudless by EOX.
+- Footer: "Built by Levi Cheptoyek." Credits: USGS The National Map (NASA Blue Marble, Landsat, USDA NAIP); Sentinel-2 cloudless 2024 by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2024); boundaries US Census Bureau TIGER/Line (Florida, Volusia County, DeLand; simplified, not an official Census product). <!-- src: docs/PLAN.md imagery and boundary sources -->
 
 ---
 

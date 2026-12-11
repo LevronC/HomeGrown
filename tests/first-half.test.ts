@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
-import { MOMENTS } from "@/content/firstHalf";
+import { MOMENTS, REPLAY_LABELS } from "@/content/firstHalf";
 import { MATCH_SECTIONS, WIPE_SHOTS } from "@/lib/sections/registry";
 import { buildMoveCurves, pointOnMove } from "@/lib/pitch/passingMove";
 import { passedWipeCount, resolveCameraShot } from "@/lib/stadium/cameraShots";
@@ -44,18 +44,29 @@ describe("First half: broadcast camera grammar (BRIEF 6.5)", () => {
     }
   });
 
-  it("live shots stay on the west (press-box) side; the east reverse angle is replay-only and labelled", () => {
+  it("live never crosses the 180-degree line: live shots stay west at every width", () => {
     for (const shot of SHOTS) {
-      if (!shot.replay) {
-        expect(canUsePresetInLivePlay(shot.preset)).toBe(true);
-        expect(CAMERA_PRESETS[shot.preset].position[0]).toBeLessThan(0);
-      }
-      if (CAMERA_PRESETS[shot.preset].position[0] > 0) {
-        expect(shot.replay).toBe(true);
-        const moment = MOMENTS.find((m) => m.id === shot.moveId)!;
-        expect(moment.replayLabel.toLowerCase()).toContain("reverse-angle");
+      if (shot.replay) continue;
+      for (const preset of [shot.preset, shot.portraitPreset ?? shot.preset]) {
+        expect(canUsePresetInLivePlay(preset)).toBe(true);
+        expect(CAMERA_PRESETS[preset].position[0]).toBeLessThan(0);
+        expect((CAMERA_PRESETS[preset].portrait ?? CAMERA_PRESETS[preset]).position[0]).toBeLessThan(0);
       }
     }
+  });
+
+  it("replays may use any angle: 1440 keeps the reverse angle for Mukwano, portrait uses behind the goal for all three", () => {
+    const replays = SHOTS.filter((s) => s.replay);
+    expect(replays.find((s) => s.moveId === "mukwano")!.preset).toBe("reverse");
+    for (const r of replays) expect(r.portraitPreset ?? r.preset).toBe("behind-goal-south");
+    expect(REPLAY_LABELS.reverse.toLowerCase()).toContain("reverse-angle");
+    for (const r of replays) {
+      expect(REPLAY_LABELS[r.preset]).toBeTruthy();
+      expect(REPLAY_LABELS[r.portraitPreset ?? r.preset]).toBeTruthy();
+    }
+    const enter = { ...BEFORE, "gripper-live": 1, "gripper-replay": 1, "mukwano-live": 1, "mukwano-replay": 1 };
+    expect(resolveCameraShot(MATCH_SECTIONS, 1, enter, DESKTOP).presetId).toBe("reverse");
+    expect(resolveCameraShot(MATCH_SECTIONS, 1, enter, PHONE).presetId).toBe("behind-goal-south");
   });
 
   it("wipes into and out of every replay; the section entry is a hard cut", () => {
@@ -101,7 +112,7 @@ describe("First half: broadcast camera grammar (BRIEF 6.5)", () => {
 describe("First half: every passing move is in frame (desktop and 390 portrait)", () => {
   for (const [name, aspect] of [["1440", DESKTOP], ["390", PHONE]] as const) {
     for (const m of MOMENTS) {
-      const presets = SHOTS.filter((s) => s.moveId === m.id && s.replay).map((s) => s.preset);
+      const presets = SHOTS.filter((s) => s.moveId === m.id && s.replay).map((s) => (aspect < 1 && s.portraitPreset) || s.preset);
       it(`${m.title}: replay on ${presets.join(", ")} holds all ${m.move.length} nodes (${name})`, () => {
         for (const preset of presets) {
           for (const n of m.move) {
@@ -151,7 +162,9 @@ describe("First half: every passing move is in frame (desktop and 390 portrait)"
 describe("Telestration timing", () => {
   it("reveals nodes in order as the drawing reaches them", async () => {
     const { nodesReached } = await import("@/lib/pitch/passingMove");
-    expect(nodesReached(6, 0)).toBe(1);
+    // The first label waits for the pen, so it rises in like the others.
+    expect(nodesReached(6, 0)).toBe(0);
+    expect(nodesReached(6, 0.03)).toBe(1);
     expect(nodesReached(6, 0.19)).toBe(1);
     expect(nodesReached(6, 0.2)).toBe(2);
     expect(nodesReached(6, 0.99)).toBe(5);

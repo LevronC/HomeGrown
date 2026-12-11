@@ -10,7 +10,6 @@ import { LabelBus, LabelBusContext, LabelProjector } from "@/components/overlays
 import { MATCH_SECTIONS, type CameraPresetId } from "@/lib/sections/registry";
 import { useScrollSelector } from "@/lib/scroll/useScrollSelector";
 import { resolveCameraShot } from "@/lib/stadium/cameraShots";
-import { KICKOFF_SUN_POSITION } from "@/lib/stadium/presets";
 import { markingsReveal } from "./PitchMesh";
 import { currentGlobeProgress, useGlobeState } from "./useGlobeState";
 import { CameraRig } from "./CameraRig";
@@ -18,14 +17,14 @@ import { AerialGround } from "./AerialGround";
 import { FIELD_BEARING_DEG } from "@/lib/descent/path";
 import { PitchMesh } from "./PitchMesh";
 import { StandsAndLights } from "./StandsAndLights";
+import { Floodlights, MatchLighting } from "./MatchLighting";
+import { Supporters } from "./Supporters";
 import { StillFallback } from "./StillFallback";
 
 export type ToneMappingMode = "aces" | "agx";
 
 const BG_COLOR_ARGS: [string] = ["#ece8e0"];
 const FOG_ARGS: [string, number, number] = ["#ece8e0", 280, 860];
-const HEMI_ARGS: [string, string, number] = ["#ffffff", "#d8d2c7", 0.62];
-const SHADOW_MAP_SIZE: [number, number] = [1024, 1024];
 const CAMERA_DEFAULTS = {
   position: [-78, 86, 98] as [number, number, number],
   fov: 42,
@@ -284,6 +283,9 @@ export function StadiumCanvas({
     return <StillFallback presetId={forcedPreset ?? scrollPresetId} />;
   }
 
+  // Preset previews and stills: the dusk preset is lit for dusk, every other preset for the match.
+  const forcedDusk = forcedPreset ? (forcedPreset === "dusk" ? 1 : 0) : null;
+
   const preserveBuffer =
     Boolean(stillCaptureMode) ||
     process.env.NEXT_PUBLIC_PRESERVE_BUFFER === "1";
@@ -326,23 +328,8 @@ export function StadiumCanvas({
           onTelemetry={onTelemetry}
         />
 
-        {/* Calm editorial matte daylight + kickoff WSW sun */}
-        <hemisphereLight args={HEMI_ARGS} />
-        <directionalLight
-          position={KICKOFF_SUN_POSITION}
-          intensity={1.32}
-          color="#fff5e4"
-          castShadow={!isMobile}
-          shadow-mapSize={SHADOW_MAP_SIZE}
-          shadow-radius={3}
-          shadow-camera-near={10}
-          shadow-camera-far={300}
-          shadow-camera-left={-90}
-          shadow-camera-right={90}
-          shadow-camera-top={90}
-          shadow-camera-bottom={-90}
-          shadow-bias={-0.0004}
-        />
+        {/* Calm editorial matte daylight + kickoff WSW sun, turning to dusk at full time */}
+        <MatchLighting forcedDusk={forcedDusk} castShadow={!isMobile} />
 
         <CameraRig
           forcedPreset={forcedPreset}
@@ -356,6 +343,8 @@ export function StadiumCanvas({
           <MemoStandsAndLights lowDetail={isMobile} />
           <InSceneFormation mode={formation} />
           <Telestration forced={forcedPreset ? forcedMove ?? "" : null} />
+          <Supporters lowDetail={isMobile} forcedOn={forcedPreset === "home-end" || forcedPreset === "dusk"} />
+          <Floodlights forcedDusk={forcedDusk} />
         </group>
         <HandoverSync groupRef={stadiumGroupRef} forcedPreset={forcedPreset} />
         {preserveBuffer && <HandoverProbe />}

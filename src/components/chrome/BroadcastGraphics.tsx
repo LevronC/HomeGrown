@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { MOMENTS_BY_ID } from "@/content/firstHalf";
+import { MOMENTS_BY_ID, REPLAY_LABELS } from "@/content/firstHalf";
 import { getReached, subscribeReached } from "@/lib/pitch/telestrationStore";
 import { useLiveShot } from "@/lib/stadium/useLiveShot";
 
@@ -12,8 +12,8 @@ import { useLiveShot } from "@/lib/stadium/useLiveShot";
  * The readable copy is in the page flow (FirstHalf), so this layer is aria-hidden.
  */
 export function BroadcastGraphics({ still = false }: { still?: boolean }) {
-  const shot = useLiveShot((s) => (s.moveId ? `${s.moveId}|${s.replay ? "replay" : "live"}` : ""), "");
-  const [moveId, kind] = shot.split("|");
+  const shot = useLiveShot((s) => (s.moveId ? `${s.moveId}|${s.replay ? "replay" : "live"}|${s.presetId}` : ""), "");
+  const [moveId, kind, presetId] = shot.split("|");
   const moment = moveId ? MOMENTS_BY_ID[moveId] : null;
   if (!moment) return null;
 
@@ -22,7 +22,7 @@ export function BroadcastGraphics({ still = false }: { still?: boolean }) {
       {kind === "replay" ? (
         <div className="absolute right-3 top-[4.25rem] flex items-stretch overflow-hidden rounded-md shadow-sm sm:right-6 sm:top-[5.25rem]" data-replay-bug>
           <span className="font-broadcast flex items-center bg-stetson px-2.5 py-1 text-sm font-bold uppercase tracking-[0.16em] text-white sm:text-base">Replay</span>
-          <span className="flex items-center bg-white px-2.5 py-1 text-xs font-medium text-black sm:text-sm">{moment.replayLabel}</span>
+          <span className="flex items-center bg-white px-2.5 py-1 text-xs font-medium text-black sm:text-sm">{REPLAY_LABELS[presetId] ?? "Replay"}</span>
         </div>
       ) : null}
 

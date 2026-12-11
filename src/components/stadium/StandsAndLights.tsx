@@ -174,6 +174,19 @@ export function StandsAndLights({ lowDetail = false }: { lowDetail?: boolean }) 
     }
     paperParts.push(boxAt([1.2, 8.0, 94], [ex + 11.6, 4.0, 0]));
 
+    // Pitch-side boards on both touchlines (plain Stetson green and white, no logos), 2.6 m beyond
+    // the touchline, leaning back slightly; a paper walkway runs from the boards to each stand.
+    for (const side of [-1, 1]) {
+      const bx = side * 36.6;
+      const lean: [number, number, number] = [0, 0, side * 0.17];
+      for (let i = 0; i < 17; i++) {
+        const bz = -49.3 + i * 6.16;
+        const target = i % 2 === 0 ? green1Parts : whiteParts;
+        target.push(boxAt([0.12, 0.9, 5.96], [bx, 0.45, bz], lean));
+      }
+      paperParts.push(boxAt([2.6, 0.04, 104], [side * 38.4, 0.02, 0]));
+    }
+
     // North & South simple ends
     for (const zPos of [-60, 60]) {
       paperParts.push(boxAt([76, 2.5, 1.4], [0, 1.25, zPos]));
@@ -269,7 +282,7 @@ export function StandsAndLights({ lowDetail = false }: { lowDetail?: boolean }) 
       <group name="ground">
         {/* Paper plinth fading into exact #ece8e0 background (zero horizon edge). No fog,
             so it matches the globe's ground blend pixel for pixel at the handover. */}
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.06, 0]}>
+        <mesh name="plinth" rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.06, 0]}>
           <planeGeometry args={PLINTH_PLANE_ARGS} />
           <meshBasicMaterial map={plinthTexture} toneMapped={false} fog={false} />
         </mesh>
@@ -325,8 +338,8 @@ export function StandsAndLights({ lowDetail = false }: { lowDetail?: boolean }) 
         <mesh geometry={floodArmsGeo}>
           <meshStandardMaterial color="#f5f1ec" roughness={0.92} metalness={0} />
         </mesh>
-        <mesh geometry={floodHeadsGeo}>
-          <meshStandardMaterial color="#1b201d" roughness={0.7} metalness={0} />
+        <mesh name="flood-heads" geometry={floodHeadsGeo}>
+          <meshStandardMaterial color="#1b201d" roughness={0.7} metalness={0} emissive="#000000" />
         </mesh>
       </group>
     </group>

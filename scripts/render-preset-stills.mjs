@@ -5,7 +5,8 @@
  * into docs/ref/presets/.
  *
  * Also renders the section 3 replay stills (telestration drawn, no text: labels stay DOM) into
- * public/stills/moves/<move>-<1440|390>.webp for the still route (reduced motion, no WebGL).
+ * public/stills/moves/<move>-<1440|390>.webp for the still route (reduced motion, no WebGL), and a
+ * portrait still per preset (public/stills/<preset>-390.webp, the preset's portrait frame).
  *
  * Usage:
  *   node scripts/render-preset-stills.mjs            # presets and moves
@@ -48,11 +49,18 @@ const PRESETS = [
   "behind-goal-south",
   "behind-goal-north",
   "reverse",
+  "half-time",
+  "home-end",
   "dusk",
 ];
 
-// Section 3 replays: move id -> replay preset (src/lib/sections/registry.ts, first-half shots).
-const MOVES = { gripper: "high-tactical", mukwano: "reverse", floor: "behind-goal-south" };
+// Section 3 replays: move id -> replay preset at 1440 and on portrait screens
+// (src/lib/sections/registry.ts, first-half shots: every portrait replay is from behind the goal).
+const MOVES = {
+  gripper: { 1440: "high-tactical", 390: "behind-goal-south" },
+  mukwano: { 1440: "reverse", 390: "behind-goal-south" },
+  floor: { 1440: "behind-goal-south", 390: "behind-goal-south" },
+};
 const movesOnly = process.argv.includes("--moves");
 
 const projDir = process.cwd();
@@ -98,8 +106,9 @@ try {
   const sharp = (await import("sharp")).default;
   const movesDir = path.join(stillsDir, "moves");
   fs.mkdirSync(movesDir, { recursive: true });
-  for (const [move, preset] of Object.entries(MOVES)) {
+  for (const [move, presets] of Object.entries(MOVES)) {
     for (const [page, width] of [[pageDesktop, 1440], [pageMobile, 390]]) {
+      const preset = presets[width];
       await page.goto(`http://127.0.0.1:${port}/?preset=${preset}&still=1&move=${move}`, { waitUntil: "networkidle" });
       await page.waitForSelector('[data-still-ready="true"]', { timeout: 15000 });
       await page.waitForTimeout(600);
@@ -117,6 +126,12 @@ try {
     await pageDesktop.waitForSelector('[data-still-ready="true"]', { timeout: 15000 });
     await pageDesktop.waitForTimeout(400);
     await pageDesktop.screenshot({ path: path.join(stillsDir, `${preset}.png`) });
+
+    // 1b. Portrait still (390 x 844, the preset's portrait frame) for phones on the still route.
+    await pageMobile.goto(stillUrl, { waitUntil: "networkidle" });
+    await pageMobile.waitForSelector('[data-still-ready="true"]', { timeout: 15000 });
+    await pageMobile.waitForTimeout(400);
+    await sharp(await pageMobile.screenshot({ type: "png" })).webp({ quality: 82 }).toFile(path.join(stillsDir, `${preset}-390.webp`));
 
     // 2. Desktop 1440 gate screenshot with full shell & overlays
     const extra =

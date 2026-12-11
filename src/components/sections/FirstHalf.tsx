@@ -151,10 +151,20 @@ function MomentPanel({ moment: m }: { moment: Moment }) {
 /**
  * The bare simulator, mounted only once the panel is close to the viewport (nothing loads before).
  * The host sends no X-Frame-Options or CSP frame-ancestors (checked 2026-12-10), so it can be framed.
+ *
+ * A "Click to interact" shield sits over the frame so the page scrolls normally across it. Clicking,
+ * tapping or pressing Enter/Space on the shield hands input to the simulator; moving the pointer out
+ * of the panel, pressing Esc, or the "Done" button hands it back. Esc pressed while focus is inside
+ * the cross-origin frame never reaches this page (browsers do not forward it), so focus leaving the
+ * frame also deactivates, and "Done" is the next stop in the tab order.
  */
-function SimulatorEmbed({ src, title }: { src: string; title: string }) {
+export function SimulatorEmbed({ src, title }: { src: string; title: string }) {
   const ref = useRef<HTMLDivElement>(null);
+  const wrap = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLIFrameElement>(null);
+  const shield = useRef<HTMLButtonElement>(null);
   const [near, setNear] = useState(false);
+  const [active, setActive] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -172,22 +182,98 @@ function SimulatorEmbed({ src, title }: { src: string; title: string }) {
     return () => io.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!active) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setActive(false);
+        requestAnimationFrame(() => shield.current?.focus());
+      }
+    };
+    // Focus returning to this page from the frame (Tab out, click elsewhere) ends the session.
+    const onFocusIn = (e: FocusEvent) => {
+      if (!wrap.current?.contains(e.target as Node)) setActive(false);
+    };
+    // A tap or click anywhere else on the page (touch has no pointer leave) also ends it.
+    const onPointerDown = (e: PointerEvent) => {
+      if (!wrap.current?.contains(e.target as Node)) setActive(false);
+    };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("focusin", onFocusIn);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("focusin", onFocusIn);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [active]);
+
+  const activate = () => {
+    setActive(true);
+    requestAnimationFrame(() => frame.current?.focus());
+  };
+
   return (
-    <div className="mt-5 border-t border-black/10 pt-5">
+    <div ref={wrap} className="mt-5 border-t border-black/10 pt-5">
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-stetson">Run it</p>
-      <div ref={ref} className="mt-2 aspect-[4/3] w-full overflow-hidden rounded-xl border border-black/10 bg-surface sm:aspect-[16/10]">
+      <div
+        ref={ref}
+        data-embed={active ? "active" : "idle"}
+        onPointerLeave={(e) => {
+          if (e.pointerType === "mouse") setActive(false);
+        }}
+        className="relative mt-2 aspect-[4/3] w-full overflow-hidden rounded-xl border border-black/10 bg-surface sm:aspect-[16/10]"
+      >
         {near ? (
-          <iframe src={src} title={title} loading="lazy" className="h-full w-full" referrerPolicy="no-referrer" sandbox="allow-scripts allow-same-origin" />
+          <iframe
+            ref={frame}
+            src={src}
+            title={title}
+            loading="lazy"
+            tabIndex={active ? 0 : -1}
+            className="h-full w-full"
+            style={{ pointerEvents: active ? "auto" : "none" }}
+            referrerPolicy="no-referrer"
+            sandbox="allow-scripts allow-same-origin"
+          />
         ) : (
           <div className="flex h-full items-center justify-center text-sm text-muted">Loading the simulator</div>
         )}
+        {!active ? (
+          <button
+            ref={shield}
+            type="button"
+            onClick={activate}
+            data-embed-shield
+            className="group absolute inset-0 flex items-end justify-center bg-black/0 pb-4 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-stetson"
+          >
+            <span className="inline-flex min-h-11 items-center rounded-full border border-black/15 bg-white px-4 py-2 text-sm font-medium text-black shadow-sm transition-colors duration-200 group-hover:border-stetson group-hover:bg-stetson group-hover:text-white">
+              Click to interact
+              <span className="sr-only"> with the {title}</span>
+            </span>
+          </button>
+        ) : null}
       </div>
-      <p className="mt-2 text-xs text-muted">
-        The live simulator from the case study.{" "}
-        <a href={src} target="_blank" rel="noopener noreferrer" className="font-medium text-stetson underline underline-offset-2">
-          Open it full screen<span className="sr-only"> (opens in a new tab)</span>
-        </a>
-      </p>
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+        <p>
+          The live simulator from the case study.{" "}
+          <a href={src} target="_blank" rel="noopener noreferrer" className="font-medium text-stetson underline underline-offset-2">
+            Open it full screen<span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </p>
+        {active ? (
+          <button
+            type="button"
+            onClick={() => {
+              setActive(false);
+              requestAnimationFrame(() => shield.current?.focus());
+            }}
+            className="inline-flex min-h-11 items-center rounded-full border border-black/15 bg-white px-3 py-1.5 text-xs font-medium text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stetson"
+          >
+            Done<span className="sr-only"> with the simulator (or press Esc)</span>
+          </button>
+        ) : null}
+      </div>
     </div>
   );
 }
@@ -221,13 +307,13 @@ function AddedTimeBeat() {
 }
 
 /** Fourth official's board (BRIEF 6.2). Barlow Condensed figures on a dark LED panel. */
-export function FourthOfficialBoard({ minutes }: { minutes: number }) {
+export function FourthOfficialBoard({ minutes, half = "1H" }: { minutes: number; half?: "1H" | "2H" }) {
   return (
     <figure className="mx-auto w-[min(78vw,320px)] select-none" aria-label={`Fourth official's board: ${minutes} minutes added`} role="img">
       <div className="rounded-xl border-4 border-black bg-[#111] p-2 shadow-hero">
         <div className="flex items-center justify-between rounded-md bg-stetson px-3 py-1">
           <span className="font-broadcast text-xs font-semibold uppercase tracking-[0.2em] text-white">Added time</span>
-          <span className="font-broadcast text-xs font-semibold uppercase tracking-[0.2em] text-white">1H</span>
+          <span className="font-broadcast text-xs font-semibold uppercase tracking-[0.2em] text-white">{half}</span>
         </div>
         <div className="font-broadcast tabular-nums-broadcast flex items-center justify-center py-3 text-[7.5rem] font-bold leading-none text-white sm:text-[9rem]">
           +{minutes}

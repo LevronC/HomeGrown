@@ -26,22 +26,25 @@ try {
         await page.waitForTimeout(60);
         const hits = await page.evaluate(() => {
           const out = [];
-          const re = /\[CONFIRM[^\]]*\]?/gi;
-          for (const m of document.body.innerText.matchAll(re)) out.push(`text: ${m[0]}`);
-          document.querySelectorAll("[data-confirm]").forEach((el) => out.push(`placeholder: ${el.getAttribute("data-confirm")}`));
+          const sectionOf = (el) => el.closest("main > section, footer")?.id || (el.closest("footer") ? "footer" : "?");
+          // Placeholders (<Confirm>) and any loose [CONFIRM] text, each credited to the section holding it.
+          document.querySelectorAll("[data-confirm]").forEach((el) => out.push(`${sectionOf(el)} | ${el.getAttribute("data-confirm")}`));
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+            if (n.parentElement?.closest("[data-confirm]") || !/\[CONFIRM/i.test(n.textContent)) continue;
+            const visible = n.parentElement && n.parentElement.getClientRects().length > 0;
+            if (visible) out.push(`${sectionOf(n.parentElement)} | text: ${n.textContent.trim().slice(0, 160)}`);
+          }
           document.querySelectorAll("[aria-label],[alt],[title]").forEach((el) => {
             for (const a of ["aria-label", "alt", "title"]) {
               const v = el.getAttribute(a);
-              if (v && /\[CONFIRM/i.test(v)) out.push(`${a}: ${v}`);
+              if (v && /\[CONFIRM/i.test(v)) out.push(`${sectionOf(el)} | ${a}: ${v}`);
             }
           });
-          const section = [...document.querySelectorAll("main > section")].find((s) => {
-            const r = s.getBoundingClientRect();
-            return r.top <= innerHeight / 2 && r.bottom >= innerHeight / 2;
-          });
-          return out.map((h) => `${section?.id ?? "?"} | ${h}`);
+          return out;
         });
-        for (const h of hits) found.set(h, `${width}${reducedMotion === "reduce" ? " reduced motion" : ""}`);
+        const mode = `${width}${reducedMotion === "reduce" ? " reduced motion" : ""}`;
+        for (const h of hits) found.set(h, (found.get(h) ?? new Set()).add(mode));
       }
       await page.close();
     }
@@ -65,7 +68,7 @@ if (shipped.length) {
 }
 if (found.size) {
   console.log(`check:content FAILED: ${found.size} [CONFIRM] item(s) render in the production build:`);
-  for (const [h, where] of found) console.log(`  ${h}  (${where})`);
+  for (const [h, where] of found) console.log(`  ${h}  (${[...where].join(", ")})`);
   process.exitCode = 1;
 } else {
   console.log("check:content passed: no [CONFIRM] text renders (1440 and 390, with and without reduced motion).");

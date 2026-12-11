@@ -14,6 +14,11 @@ import { DescentStill } from "@/components/descent/DescentStill";
 import { BroadcastGraphics } from "@/components/chrome/BroadcastGraphics";
 import { ReplayWipe } from "@/components/chrome/ReplayWipe";
 import { FirstHalf } from "@/components/sections/FirstHalf";
+import { FullTime, MatchFooter } from "@/components/sections/FullTime";
+import { HalfTime } from "@/components/sections/HalfTime";
+import { HomeEnd } from "@/components/sections/HomeEnd";
+import { SecondHalf } from "@/components/sections/SecondHalf";
+import { StoppageTime } from "@/components/sections/StoppageTime";
 import { ShotStill } from "@/components/stadium/ShotStill";
 import type { ClockMark } from "@/lib/scroll/scrollStore";
 import { useScrollSelector } from "@/lib/scroll/useScrollSelector";
@@ -27,7 +32,6 @@ import {
   setScrollState,
   setSectionProgress,
 } from "@/lib/scroll/scrollStore";
-import { CAMERA_PRESETS } from "@/lib/stadium/presets";
 
 const StadiumCanvas = dynamic(
   () => import("@/components/stadium/StadiumCanvas").then((m) => m.StadiumCanvas),
@@ -148,6 +152,11 @@ function createSectionTriggers(): ScrollTrigger[] {
         onUpdate: (self) => {
           if (self.isActive) setScrollState({ phaseProgress: self.progress });
         },
+        // A load or jump straight into a section (reload mid-page, a resize) toggles nothing, so the
+        // owner of the viewport centre is also taken on every refresh.
+        onRefresh: (self) => {
+          if (self.isActive) setScrollState({ activeSectionId: section.id, phaseProgress: self.progress });
+        },
       })
     );
   }
@@ -171,7 +180,7 @@ function measureClockMarks(): void {
       const p = Math.max(0, Math.min(1, (m.getBoundingClientRect().top - box.top) / box.height));
       const d = m.dataset;
       if (d.clockSeconds !== undefined) marks.push({ p, seconds: Number(d.clockSeconds) });
-      else if (d.clockAdded !== undefined) marks.push({ p, added: Number(d.clockAdded) });
+      else if (d.clockAdded !== undefined) marks.push({ p, added: Number(d.clockAdded), base: Number(d.clockBase ?? 45) });
       else marks.push({ p, halfTime: true });
     });
     if (marks.length) setClockMarks(section.id, marks.sort((a, b) => a.p - b.p));
@@ -329,30 +338,14 @@ export function MatchdayShell({
         {/* Section 3: First half (three moments, then added time and the whistle) */}
         <FirstHalf />
 
-        {/* Sections 4..8 plain titled placeholders (Phase 4) */}
-        {MATCH_SECTIONS.filter((s) => !s.implementedInSlice).map((section) => (
-          <section
-            key={section.id}
-            id={section.id}
-            tabIndex={-1}
-            aria-labelledby={`${section.id}-heading`}
-            className="mx-auto flex min-h-[55vh] max-w-7xl items-center px-4 py-12 focus:outline-none sm:px-6"
-          >
-            <Panel variant="quiet" className="max-w-xl p-6 sm:p-8">
-              <p className="font-broadcast tabular-nums-broadcast text-xs font-semibold uppercase tracking-[0.16em] text-stetson">
-                {section.shortLabel} · {CAMERA_PRESETS[section.defaultPreset].label}
-              </p>
-              <h2
-                id={`${section.id}-heading`}
-                className="mt-2 text-2xl font-medium text-black sm:text-3xl"
-              >
-                {section.label}
-              </h2>
-            </Panel>
-          </section>
-        ))}
+        {/* Sections 4 to 8 */}
+        <HalfTime />
+        <SecondHalf />
+        <HomeEnd />
+        <StoppageTime />
+        <FullTime />
       </main>
-      <footer className="relative z-10 bg-white px-4 py-6 text-xs text-black">Imagery: USGS The National Map (NASA Blue Marble, USDA NAIP). Sentinel-2 cloudless by EOX (contains modified Copernicus Sentinel data). Boundaries: US Census Bureau.</footer>
+      <MatchFooter />
     </div>
   );
 }

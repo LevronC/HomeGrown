@@ -38,7 +38,11 @@ export function ShotStill() {
   const view = useViewport();
   const portrait = view.width < view.height;
   const stillSize = portrait ? MOVE_STILL_SIZES.portrait : MOVE_STILL_SIZES.landscape;
-  const src = moveId ? `/stills/moves/${moveId}-${stillSize.width}.webp` : `/stills/${presetId}.png`;
+  const src = moveId
+    ? `/stills/moves/${moveId}-${stillSize.width}.webp`
+    : portrait
+      ? `/stills/${presetId}-390.webp`
+      : `/stills/${presetId}.png`;
 
   // Crossfade: keep the previous still underneath while the new one fades in (derived state).
   const [layers, setLayers] = useState({ current: src, previous: src });

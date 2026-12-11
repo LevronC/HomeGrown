@@ -42,7 +42,7 @@ describe("First-half clock from page keyframes (section 3)", () => {
     { p: 0, seconds: 0 },
     { p: 0.2, seconds: 12 * 60 },
     { p: 0.45, seconds: 31 * 60 },
-    { p: 0.7, seconds: 44 * 60 },
+    { p: 0.7, seconds: 39 * 60 },
     { p: 0.85, seconds: 45 * 60 },
     { p: 0.89, added: 1 },
     { p: 0.93, added: 2 },
@@ -55,7 +55,7 @@ describe("First-half clock from page keyframes (section 3)", () => {
     expect(at(0.1)).toBe("6:00");
     expect(at(0.2)).toBe("12:00");
     expect(at(0.45)).toBe("31:00");
-    expect(at(0.7)).toBe("44:00");
+    expect(at(0.7)).toBe("39:00");
   });
 
   it("holds 45:00, then runs 45+1 and 45+2 (never 46:00) and ends on HT", () => {
@@ -86,5 +86,36 @@ describe("First-half clock from page keyframes (section 3)", () => {
     expect(formatMatchClock({ phase: "stoppage", phaseProgress: 0.01, secondHalfStoppage: 4 })).toBe("90+1");
     expect(formatMatchClock({ phase: "stoppage", phaseProgress: 1, secondHalfStoppage: 4 })).toBe("90+4");
     expect(formatMatchClock({ phase: "full_time", phaseProgress: 0 })).toBe("FT");
+  });
+});
+
+describe("second half and stoppage clock from page keyframes", () => {
+  const second = [
+    { p: 0, seconds: 45 * 60 },
+    { p: 1, seconds: 68 * 60 },
+  ];
+  const home = [
+    { p: 0, seconds: 68 * 60 },
+    { p: 1, seconds: 90 * 60 },
+  ];
+  const stoppage = [
+    { p: 0, seconds: 90 * 60 },
+    { p: 0.25, added: 1, base: 90 },
+    { p: 0.45, added: 2, base: 90 },
+    { p: 0.65, added: 3, base: 90 },
+  ];
+  it("restarts at 45:00, not 0:00, and runs to 90:00 across second half and home end", () => {
+    expect(formatMatchClock({ phase: "second_half", phaseProgress: 0, marks: second })).toBe("45:00");
+    expect(formatMatchClock({ phase: "second_half", phaseProgress: 0.5, marks: second })).toBe("56:30");
+    expect(formatMatchClock({ phase: "second_half", phaseProgress: 1, marks: home })).toBe("90:00");
+  });
+  it("shows 90+n in stoppage, then FT", () => {
+    expect(formatMatchClock({ phase: "stoppage", phaseProgress: 0.1, marks: stoppage })).toBe("90:00");
+    expect(formatMatchClock({ phase: "stoppage", phaseProgress: 0.3, marks: stoppage })).toBe("90+1");
+    expect(formatMatchClock({ phase: "stoppage", phaseProgress: 0.9, marks: stoppage })).toBe("90+3");
+    expect(formatMatchClock({ phase: "full_time", phaseProgress: 0.5, marks: stoppage })).toBe("FT");
+  });
+  it("keeps HT through half-time even with keyframes on the page", () => {
+    expect(formatMatchClock({ phase: "half_time", phaseProgress: 0.5, marks: second })).toBe("HT");
   });
 });

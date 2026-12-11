@@ -114,11 +114,12 @@ export function resolveCameraShot(
           : (enter[shot.id] ?? 0) >= 0.5;
       if (shot.transition === "wipe") wipeIndex++;
       if (!passed) break;
-      const f = getPresetFrame(shot.preset, aspect);
+      const preset = aspect < 1 && shot.portraitPreset ? shot.portraitPreset : shot.preset;
+      const f = getPresetFrame(preset, aspect);
       pose.position.set(...f.position);
       pose.target.set(...f.target);
       pose.fov = f.fov;
-      pose.presetId = shot.preset;
+      pose.presetId = preset;
       pose.shotId = shot.id;
       pose.replay = Boolean(shot.replay);
       pose.moveId = shot.moveId ?? null;

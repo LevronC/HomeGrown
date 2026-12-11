@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Section 3 onwards transition gate (part of `npm run check:transitions`; BASE_URL default
+ * Sections 3 to 8 transition gate (part of `npm run check:transitions`; BASE_URL default
  * http://127.0.0.1:3111, a `next start` of a production build).
  *
  * 1. Steps through every section 3 beat at 1440 and 390 (kickoff cut, live, wipe, replay, wipe out,
@@ -8,12 +8,18 @@
  *    follows the camera grammar (live play only on the main camera, west side; the east reverse
  *    angle only in a replay and labelled "Reverse-angle replay"); broadcast graphics match the shot;
  *    every replay cut landed while the wipe covered the whole frame; the clock starts at 0:00, never
- *    runs backwards, reads 12', 31' and 44' at the moments, shows 45+n and ends on HT.
+ *    runs backwards, reads 12', 31' and 39' at the moments, shows 45+n and ends on HT.
  * 2. Settles on each replay and checks every telestration label is shown, in the viewport, and that
  *    labels do not overlap.
  * 3. Jump safety: scorebug section links (forward and back), reload mid-page in a replay (no wipe on
  *    load, right shot), resizing across 768 px while in a replay. No console errors or page errors.
  * 4. Reduced motion: the still route shows the replay still with every label as DOM text.
+ * 5. Sections 4 to 8 at 1440 and 390: no blank frames; the clock holds HT, restarts at 45:00, runs
+ *    without going backwards to 90:00, 90+1 to 90+3, then FT; each section settles on its camera;
+ *    dusk only at full time, with the floodlights coming up part-way before fully on; the email copy
+ *    button and the footer credits; jumps between every later section; reload mid-section; resize
+ *    across 768 px at full time; the simulator embed shield (scroll passes over it, click, Done, Enter,
+ *    Esc, pointer leave); reduced-motion stills for every later section.
  *
  * Writes docs/match/transitions-<build>.json and exits 1 on any failure.
  */
@@ -143,9 +149,9 @@ try {
     const firstHalfClocks = steps.filter((s) => s.active === "First half").map((s) => s.clock);
     if (!firstHalfClocks.some((c) => /^45\+\d$/.test(c ?? ""))) fail(where, "no 45+n stoppage on the clock");
     if (firstHalfClocks.at(-1) !== "HT") fail(where, `first half ends on ${firstHalfClocks.at(-1)}, not HT`);
-    // Live beats read the moment's minute (12', 31', 44'). Samples taken while a wipe is still due
+    // Live beats read the moment's minute (12', 31', 39'). Samples taken while a wipe is still due
     // (the scroll has crossed a cut, the latch switches ~130 ms later) are left out.
-    for (const [move, minute] of [["gripper", 12], ["mukwano", 31], ["floor", 44]]) {
+    for (const [move, minute] of [["gripper", 12], ["mukwano", 31], ["floor", 39]]) {
       const live = steps.filter((st) => st.active === "First half" && !st.pending && st.shot?.shotId === `${move}-live`).map((st) => Math.floor(clockSeconds(st.clock) / 60));
       const onMinute = live.filter((m) => m === minute).length;
       if (!live.length || onMinute / live.length < 0.8) fail(where, `${move} live beat reads ${minute}' in ${onMinute} of ${live.length} samples`, live);
@@ -278,13 +284,235 @@ try {
     done();
     await page.close();
   }
+
+  // 5. Sections 4 to 8: step-through, clock, cameras, floodlights, jumps, reload, resize, reduced motion.
+  const LATER = ["half-time", "second-half", "home-end", "stoppage-time", "full-time"];
+  const LABEL = { "half-time": "Half-time", "second-half": "Second half", "home-end": "Home end", "stoppage-time": "Stoppage time", "full-time": "Full time" };
+  const PRESET = { "half-time": "half-time", "second-half": "aerial", "home-end": "home-end", "stoppage-time": "tight", "full-time": "dusk" };
+  // Order of the clock from half-time on: HT, then 45:00 to 90:00, 90+n, FT.
+  const laterSeconds = (label) => {
+    if (!label) return null;
+    if (label === "HT") return 2699;
+    if (label === "FT") return 1e7;
+    if (label.startsWith("90+")) return 5400 + Number(label.split("+")[1]) * 60;
+    if (!label.includes(":")) return null;
+    const [m, sec] = label.split(":").map(Number);
+    return m * 60 + sec;
+  };
+  const sectionY = (page, id, f) =>
+    page.evaluate(([id, f]) => { const s = document.getElementById(id); return Math.round(s.offsetTop - innerHeight / 2 + f * s.offsetHeight); }, [id, f]);
+  const later = (report.later = {});
+  for (const [width, height] of [[1440, 900], [390, 844]]) {
+    const where = `${width} sections 4-8`;
+    const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, permissions: ["clipboard-read", "clipboard-write"] });
+    const page = await ctx.newPage();
+    const done = watchConsole(page, where);
+    await page.goto(base, { waitUntil: "networkidle" });
+    const range = await page.evaluate(() => {
+      const a = document.getElementById("half-time"), b = document.getElementById("full-time");
+      return [a.offsetTop - innerHeight, b.offsetTop + b.offsetHeight - innerHeight];
+    });
+    await page.evaluate((y) => window.scrollTo(0, y), range[0]);
+    await page.waitForTimeout(1600);
+    const STEPS = Math.round(Number(process.env.STEPS ?? 220) * 0.6);
+    const steps = [];
+    let prev = -1;
+    const seen = {};
+    for (let i = 0; i <= STEPS; i++) {
+      const y = Math.round(range[0] + ((range[1] - range[0]) * i) / STEPS);
+      await page.evaluate((y) => window.scrollTo(0, y), y);
+      await frames(page, 3);
+      const s = await sample(page);
+      const sh = await shares(await page.screenshot({ type: "png" }));
+      steps.push({ i, y, clock: s.clock, active: s.active, preset: s.shot?.presetId, ...sh });
+      const at = `${where} step ${i}`;
+      if (sh.black > 0.95) fail(at, "blank black screenshot");
+      if (sh.paper > 0.9) fail(at, "paper-only screenshot");
+      const id = Object.keys(LABEL).find((k) => LABEL[k] === s.active);
+      if (!id) continue;
+      (seen[id] ??= []).push(s.clock);
+      const c = laterSeconds(s.clock);
+      if (c === null) fail(at, `unreadable clock ${s.clock} in ${s.active}`);
+      else {
+        if (c < prev) fail(at, `clock ran backwards: ${s.clock}`);
+        prev = Math.max(prev, c);
+      }
+    }
+    later[`${width}-steps`] = steps;
+    if (!(seen["half-time"] ?? []).every((c) => c === "HT")) fail(where, "half-time clock is not HT throughout", seen["half-time"]);
+    // Restart: 45:00 as the second half's top reaches the centre (the scorebug's phase start).
+    if (!(seen["second-half"] ?? []).length) fail(where, "no second-half samples");
+    await page.evaluate(() => { const s = document.getElementById("second-half"); window.scrollTo(0, s.offsetTop - innerHeight / 2 + 2); });
+    await page.waitForTimeout(500);
+    const restart = await sample(page);
+    later[`${width}-restart`] = restart.clock;
+    if (restart.active !== "Second half" || !/^45:0\d$/.test(restart.clock ?? "")) fail(where, `second half restarts at ${restart.clock} (${restart.active}), not 45:00`);
+    const homeEnd = seen["home-end"] ?? [];
+    if (!homeEnd.length || laterSeconds(homeEnd.at(-1)) < 88 * 60) fail(where, `home end ends at ${homeEnd.at(-1)}, not near 90:00`);
+    const stoppage = seen["stoppage-time"] ?? [];
+    if (!stoppage.some((c) => c === "90+1") || stoppage.at(-1) !== "90+3") fail(where, "stoppage does not run 90+1 to 90+3", stoppage);
+    if (!(seen["full-time"] ?? []).length || !(seen["full-time"] ?? []).every((c) => c === "FT")) fail(where, "full time is not FT throughout", seen["full-time"]);
+
+    // Settled camera per section, and the floodlights at full time.
+    for (const id of LATER) {
+      await page.evaluate((y) => window.scrollTo(0, y), await sectionY(page, id, 0.45));
+      await page.waitForTimeout(1800);
+      const s = await sample(page);
+      const light = await page.evaluate(() => window.__matchLight ?? null);
+      later[`${width}-${id}`] = { ...s, light };
+      if (s.active !== LABEL[id]) fail(`${where} ${id}`, `scorebug shows ${s.active}`);
+      if (s.shot?.presetId !== PRESET[id]) fail(`${where} ${id}`, `camera on ${s.shot?.presetId}, not ${PRESET[id]}`);
+      if (id === "full-time" && !(light && light.dusk > 0.99 && light.towers.every((t) => t > 0.99))) fail(`${where} full time`, "floodlights not fully on at full time", light);
+      if (id !== "full-time" && light && light.dusk > 0.01) fail(`${where} ${id}`, `dusk already ${light.dusk.toFixed(2)} before full time`);
+    }
+    // Floodlights come up gradually: part-way through the full-time entry they are part-way on.
+    await page.evaluate(() => { const s = document.getElementById("full-time"); window.scrollTo(0, s.offsetTop - innerHeight * 0.6); });
+    await page.waitForTimeout(900);
+    const mid = await page.evaluate(() => window.__matchLight ?? null);
+    later[`${width}-dusk-mid`] = mid;
+    if (!mid || !(mid.towers.some((t) => t > 0 && t < 1) || (mid.dusk > 0 && mid.dusk < 1))) fail(`${where} dusk`, "floodlights did not come up gradually (no part-way level)", mid);
+
+    // Email copy button.
+    await page.evaluate((y) => window.scrollTo(0, y), await sectionY(page, "full-time", 0.7));
+    await page.waitForTimeout(1200);
+    await page.locator("[data-copy-email]").click();
+    await page.waitForTimeout(300);
+    const copied = await page.evaluate(async () => ({ status: document.querySelector('#full-time [role="status"]')?.textContent, clip: await navigator.clipboard.readText().catch(() => null) }));
+    later[`${width}-copy`] = { status: copied.status, clipboardMatches: copied.clip === "kweritlevi@gmail.com" };
+    if (copied.clip !== "kweritlevi@gmail.com" || !/copied/i.test(copied.status ?? "")) fail(`${where} copy email`, "copy button did not copy the address", later[`${width}-copy`]);
+    const footer = await page.evaluate(() => document.querySelector("footer")?.textContent ?? "");
+    for (const credit of ["USGS", "NAIP", "Blue Marble", "Landsat", "EOX", "Copernicus", "Census", "Built by Levi Cheptoyek."]) if (!footer.includes(credit)) fail(`${where} footer`, `footer is missing "${credit}"`);
+
+    // Jumps through every later section and back.
+    const jumps = [];
+    for (const label of ["Half-time", "Full time", "Second half", "Stoppage time", "Home end", "First half", "Full time"]) {
+      const bug = page.locator("button[aria-controls]").first();
+      await bug.click();
+      await page.getByRole("navigation", { name: "Matchday sections" }).getByRole("button", { name: new RegExp(`^${label}`) }).click();
+      await page.waitForTimeout(2600);
+      const s = await sample(page);
+      jumps.push({ to: label, ...s });
+      if (s.active !== label) fail(`${where} jump to ${label}`, `scorebug shows ${s.active}`);
+      const id = Object.keys(LABEL).find((k) => LABEL[k] === label);
+      if (id && s.shot?.presetId !== PRESET[id]) fail(`${where} jump to ${label}`, `camera on ${s.shot?.presetId}`);
+    }
+    later[`${width}-jumps`] = jumps;
+
+    // Reload mid-section.
+    for (const id of ["home-end", "stoppage-time"]) {
+      await page.evaluate((y) => window.scrollTo(0, y), await sectionY(page, id, 0.45));
+      await page.waitForTimeout(900);
+      await page.reload({ waitUntil: "networkidle" });
+      await page.waitForTimeout(2500);
+      const s = await sample(page);
+      later[`${width}-reload-${id}`] = s;
+      if (s.active !== LABEL[id]) fail(`${where} reload in ${id}`, `scorebug shows ${s.active}`);
+      if (s.shot?.presetId !== PRESET[id]) fail(`${where} reload in ${id}`, `camera on ${s.shot?.presetId}`);
+      const c = laterSeconds(s.clock);
+      if (id === "home-end" && !(c >= 68 * 60 && c <= 90 * 60)) fail(`${where} reload in ${id}`, `clock ${s.clock}`);
+      if (id === "stoppage-time" && !/^90(\+\d|:00)$/.test(s.clock ?? "")) fail(`${where} reload in ${id}`, `clock ${s.clock}`);
+    }
+    done();
+    await ctx.close();
+  }
+
+  // Resize across 768 px at full time (dusk and FT hold).
+  {
+    const where = "sections 4-8 resize across 768";
+    const page = await browser.newPage({ viewport: { width: 900, height: 860 } });
+    const done = watchConsole(page, where);
+    await page.goto(base, { waitUntil: "networkidle" });
+    await page.evaluate(() => { const s = document.getElementById("full-time"); window.scrollTo(0, s.offsetTop - innerHeight / 2 + 0.45 * s.offsetHeight); });
+    await page.waitForTimeout(2000);
+    const seq = [];
+    for (const w of [700, 900, 500, 1100, 760, 780]) {
+      await page.setViewportSize({ width: w, height: 860 });
+      await page.waitForTimeout(900);
+      const s = await sample(page);
+      seq.push({ width: w, clock: s.clock, active: s.active, preset: s.shot?.presetId });
+      if (s.active !== "Full time" || s.clock !== "FT" || s.shot?.presetId !== "dusk") fail(`${where} ${w}`, "full time lost after resize", s);
+    }
+    later.resize = seq;
+    done();
+    await page.close();
+  }
+
+  // Simulator embed shield: the page scrolls over the frame until the visitor clicks in.
+  {
+    const where = "embed shield";
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    const done = watchConsole(page, where);
+    await page.goto(base, { waitUntil: "networkidle" });
+    const shield = page.locator("[data-embed-shield]").first();
+    await shield.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1500);
+    const box = await shield.boundingBox();
+    const y0 = await page.evaluate(() => scrollY);
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.wheel(0, 400);
+    await page.waitForTimeout(700);
+    const y1 = await page.evaluate(() => scrollY);
+    if (y1 - y0 < 200) fail(where, `page did not scroll over the idle embed (${y0} to ${y1})`);
+    await shield.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(600);
+    await page.locator("[data-embed-shield]").first().click();
+    await page.waitForTimeout(300);
+    const active = await page.evaluate(() => document.querySelector("[data-embed]")?.getAttribute("data-embed"));
+    if (active !== "active") fail(where, `click did not activate the embed (${active})`);
+    await page.getByRole("button", { name: /^Done/ }).first().click();
+    await page.waitForTimeout(300);
+    const afterDone = await page.evaluate(() => ({ state: document.querySelector("[data-embed]")?.getAttribute("data-embed"), focus: document.activeElement?.hasAttribute("data-embed-shield") }));
+    if (afterDone.state !== "idle" || !afterDone.focus) fail(where, "Done did not return control to the page and focus to the shield", afterDone);
+    // Keyboard: Enter on the shield activates; Esc (focus on the page) deactivates.
+    await page.locator("[data-embed-shield]").first().focus();
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(300);
+    await page.getByRole("button", { name: /^Done/ }).first().focus();
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(300);
+    const afterEsc = await page.evaluate(() => document.querySelector("[data-embed]")?.getAttribute("data-embed"));
+    if (afterEsc !== "idle") fail(where, `Esc did not deactivate (${afterEsc})`);
+    // Pointer leaving the panel deactivates.
+    await page.locator("[data-embed-shield]").first().click();
+    await page.waitForTimeout(200);
+    await page.mouse.move(5, 5);
+    await page.waitForTimeout(300);
+    const afterLeave = await page.evaluate(() => document.querySelector("[data-embed]")?.getAttribute("data-embed"));
+    if (afterLeave !== "idle") fail(where, `pointer leaving did not deactivate (${afterLeave})`);
+    report.embed = { y0, y1, active, afterDone, afterEsc, afterLeave };
+    done();
+    await page.close();
+  }
+
+  // Reduced motion: still route for sections 4 to 8.
+  for (const [width, height] of [[1440, 900], [390, 844]]) {
+    const where = `${width} reduced motion sections 4-8`;
+    const page = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
+    const done = watchConsole(page, where);
+    await page.goto(base, { waitUntil: "networkidle" });
+    for (const id of LATER) {
+      await page.evaluate((y) => window.scrollTo(0, y), await sectionY(page, id, 0.45));
+      await page.waitForTimeout(900);
+      const s = await page.evaluate(() => {
+        const still = document.querySelector("[data-shot-still]");
+        const img = still?.querySelector("img.still-in");
+        return { still: still?.getAttribute("data-shot-still"), img: img?.getAttribute("src"), loaded: img?.complete && img?.naturalWidth > 0, canvases: document.querySelectorAll("canvas").length, clock: document.querySelector("button[aria-controls] span.bg-black")?.textContent };
+      });
+      report.reduced[`${width}-${id}`] = s;
+      if (s.still !== PRESET[id]) fail(`${where} ${id}`, `still route shows ${s.still}, not ${PRESET[id]}`);
+      if (!s.loaded) fail(`${where} ${id}`, `still not loaded (${s.img})`);
+      if (s.canvases) fail(`${where} ${id}`, `${s.canvases} canvas(es) on the still route`);
+    }
+    done();
+    await page.close();
+  }
 } finally {
   await browser.close();
 }
 
 await fs.mkdir("docs/match", { recursive: true });
 await fs.writeFile(`docs/match/transitions-${build}.json`, JSON.stringify({ build, failures, report }, null, 1) + "\n");
-console.log(`Section 3 transitions (${build} build): ${failures.length} failures`);
+console.log(`Sections 3 to 8 transitions (${build} build): ${failures.length} failures`);
 if (failures.length) {
   console.log(JSON.stringify(failures.slice(0, 25), null, 1));
   process.exitCode = 1;

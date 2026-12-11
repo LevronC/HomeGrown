@@ -12,7 +12,8 @@ export interface MatchClockInput {
   /** Second-half stoppage minutes (shown in stoppage phase). Default: 3. */
   secondHalfStoppage?: number;
   /**
-   * Keyframes measured from the page (first half: kickoff, 12', 31', 44', 45:00, 45+n, HT).
+   * Keyframes measured from the page (first half: kickoff, 12', 31', 39', 45:00, 45+n, HT; second half:
+   * 45:00 restart to 90:00; stoppage: 90:00 then 90+n).
    * When given, they replace the linear default for that phase.
    */
   marks?: readonly ClockMark[];
@@ -70,7 +71,10 @@ export function formatMatchClock({
   marks,
 }: MatchClockInput): string {
   const p = clamp01(phaseProgress);
-  if (marks && marks.length > 0 && phase === "first_half") return formatClockFromMarks(marks, p);
+  // Page keyframes drive the running phases (first half, second half, stoppage). HT and FT are fixed.
+  if (marks && marks.length > 0 && (phase === "first_half" || phase === "second_half" || phase === "stoppage")) {
+    return formatClockFromMarks(marks, p);
+  }
 
   switch (phase) {
     case "pre_match":

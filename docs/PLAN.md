@@ -106,12 +106,39 @@ Branch `phase-4-match` from `main` at `06f27f0`. Systems added, each an extensio
 - **Replay wipe latch** (`wipeLatch.ts`, `ReplayWipe.tsx`): cuts into and out of replays happen under a 280 ms full-frame wipe. The scroll sets the target shot; the latch moves to it only at full cover, and the camera, telestration and broadcast graphics all read the latch. `check:transitions` logs every cut's coverage.
 - **Live pan** (`passingMove.ts`): in live play the main camera pans its look-at with the ball. That keeps the ball in frame at 390 without the 75 degree widened lens. Portrait frames were added for `main` (tighter lens), `high-tactical` and `reverse` (higher, same side), per BRIEF 6.5.
 - **Telestration** (`Telestration.tsx`, which replaces `InScenePassingMove`): the moves come from `src/content/firstHalf.ts` (CONTENT.md wording). In replay the frame freezes, the pen draws each pass with eased timing and caps its speed (a jump straight to a finished replay still draws, over 1.6 s), each node's ring pops, and its label rises out of a mask. Labels go through the single label layer: the anchor's `userData.labelState` is mirrored to `data-state`, and anchors in hidden groups hide their labels. Labels are fixed screen size. On phones the pitch shows step numbers and a numbered key names each step as the pen reaches it.
-- **Clock keyframes** (`clock.ts` `formatClockFromMarks`, `data-clock-*` in the page): 0:00 at the kickoff; each moment's minute runs from its live cut to its replay cut (12', 31', 44'); 45:00 at the fourth official's board, then 45+1, 45+2, then HT. Measured from the layout on every ScrollTrigger refresh.
+- **Clock keyframes** (`clock.ts` `formatClockFromMarks`, `data-clock-*` in the page): 0:00 at the kickoff; each moment's minute runs from its live cut to its replay cut (12', 31', 39'); 45:00 at the fourth official's board, then 45+1, 45+2, then HT. Measured from the layout on every ScrollTrigger refresh.
 - **Still route follows the shot** (`ShotStill.tsx`): with reduced motion or no WebGL, the still for the shot on screen crossfades in. Replays use pre-rendered telestration stills (`public/stills/moves/`, lines only) with DOM labels placed through `projectOntoCoverStill`. Previously the still route showed `aerial.png` for every section after section 0.
 - **[CONFIRM] handling:** `<Confirm note>` renders a visible dashed placeholder (dev and production alike). `npm run check:content` renders a production build at both widths, with and without reduced motion, and fails if any [CONFIRM] renders. Section 3 has none.
 - **Fixed on the way:** the section 0 caption scrim was `position: fixed` and darkened the bottom 40% of every later section. It is now scoped to section 0.
 
 Gate additions: `npm run check:transitions` now runs `scripts/check-match-transitions.mjs` after the descent check. It covers the section 3 step-through (frames, camera grammar, graphics, wipe coverage, clock), settled replay labels (count, in viewport, no overlap, phone key in sync), jump safety (scorebug links, reload mid-replay, resizing across 768 px, no console errors) and the reduced-motion still route. Captures: `node scripts/capture-match.mjs first-half` writes to `docs/match/`.
+
+## Phase 4, section 3 review fixes and sections 4 to 8 (2026-12-11)
+
+Review fixes:
+1. Floor-Level Localization moved to 39'. The clock never freezes: it runs through every replay and copy beat into 45:00, then +2 on the board, 45+1, 45+2, HT.
+2. Near-side foreground: plain pitch-side boards (Stetson green and white, no logos) 2.6 m beyond each touchline, with a walkway behind them (`StandsAndLights`). `main` moved to a gantry under the west roof, `(-50.5, 10.4, 0)` to `(-13.3, 0, 0)` at FOV 40, so the frame's bottom edge cuts the near-side boards just beyond the touchline. Raising it further brings the roof's underside into the frame; that is the limit. The live pan now turns toward the ball's bearing (`panTargetTo`) and is 50% on wide screens.
+3. Portrait replays: shots take a `portraitPreset`. All three replays use `behind-goal-south` on portrait screens; 1440 keeps `high-tactical`, `reverse` (Mukwano) and `behind-goal-south`. The replay bug names the preset on screen (`REPLAY_LABELS`). `currentShot` now resolves at the real viewport aspect.
+4. Simulator embed shield: "Click to interact". Pointer events reach the frame only after a click, tap, Enter or Space on the shield. Moving the pointer out of the panel, Esc (while focus is on the page), tapping elsewhere, focus leaving, or "Done" hands control back. Esc pressed while focus is inside the cross-origin frame never reaches the page, so "Done" is the keyboard way out.
+5. Mukwano fact check: verified. `refs/Mukwano-/packages/api/prisma/migrations/20261206120000_ledger_append_only_trigger/migration.sql` installs BEFORE UPDATE and BEFORE DELETE triggers on `ledger_entries` that raise an exception. The result line stays.
+6. The first telestration label waits for the pen (`FIRST_NODE_AT`), so it rises in like the others. Stills were re-rendered, plus portrait stills per preset (`<preset>-390.webp`), which the still route uses on portrait screens.
+
+Sections 4 to 8, built from the existing systems: registry sections, presets, scrub transitions, page clock keyframes, panels, reveals, the board, the still route.
+- **4 Half-time:** new `half-time` preset, high and still over the empty pitch (portrait from behind the south goal). One quiet editorial panel. HT throughout. Copy `[CONFIRM]`.
+- **5 Second half:** the clock restarts at 45:00 (keyframe at the section top) and runs to 68:00. Transfer graphics over `aerial`: first club (Airtel Uganda), the transfer to Stetson, the first team (Honors), and loans (The Salvation Army, AdventHealth). Impact lines only. Compact blocks follow: Also played for, Honours, Armband, with a back-view No. 27 shirt and the armband on the left arm (`ArmbandShirt`, tested).
+- **6 Home end:** new `home-end` preset (east touchline, looking at the home stand; replayOnly). The supporters are a card display in Stetson green and white (`Supporters.tsx`: one alpha-tested quad on the tier line, no figures). It goes up row by row with the section and stays up. HHI with `hhi2001.org`, RAAO, and Bonner `[CONFIRM]`; tone line `[CONFIRM]`. The clock runs 68:00 to 90:00.
+- **7 Stoppage time:** the board reads 2H +3; clock 90:00, then 90+1 to 90+3 (`data-clock-base=90`). Content `[CONFIRM]`.
+- **8 Full time:** dusk. `MatchLighting` moves the sun to `DUSK_SUN_POSITION` and warms it, dims the sky light and the paper. The four floodlights are spot lights that come up tower by tower, with emissive lamp faces and no bloom. FT on the scorebug. The copy line, email with a copy button, LinkedIn, GitHub, resume PDF, Quick view. The footer credits USGS (Blue Marble, Landsat, NAIP), EOX Sentinel-2 cloudless with Copernicus, and Census TIGER/Line, and says "Built by Levi Cheptoyek."
+- **Jump safety fix:** loading or reloading straight into a section left the scorebug on "Pre-match" until the first scroll. The section trigger now takes the viewport centre on every refresh.
+
+Gates: `check-match-transitions.mjs` part 5 covers sections 4 to 8 at 1440 and 390:
+- frames, and the clock order (HT, 45:00 restart, monotonic to 90:00, 90+1 to 90+3, FT)
+- the settled camera per section, and dusk only at full time with part-way floodlight levels
+- the email copy button and the footer credits
+- jumps between sections, reload mid-section, and resizing across 768 px at full time
+- the embed shield, and the reduced-motion stills
+
+`check:content` credits each `[CONFIRM]` to its section. Captures: `node scripts/capture-match.mjs <section>` for `first-half`, `half-time`, `second-half`, `home-end`, `stoppage-time` and `full-time`.
 
 ## 1. Library Check (Verified via npm on 2026-12-09)
 
