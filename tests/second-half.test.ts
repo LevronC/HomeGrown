@@ -73,3 +73,59 @@ describe("sections 4 to 8 cameras and light", () => {
     expect([...colours].sort()).toEqual(["green", "white"]);
   });
 });
+
+import fs from "node:fs";
+import path from "node:path";
+import { PORTRAIT_STILL_PRESETS, stillSrc } from "@/lib/stadium/stills";
+import { DUSK_PAPER_HEX, PAPER_HEX, contrastRatio, paperAt } from "@/lib/stadium/paper";
+import { HALF_TIME, HOME_END_COPY, SECOND_HALF_ADDED_MINUTES, STOPPAGE_COPY } from "@/content/secondHalf";
+import { getPresetFrame } from "@/lib/stadium/presets";
+
+describe("portrait stills", () => {
+  const stills = path.join(process.cwd(), "public/stills");
+  it("every preset a phone can show has a portrait still, and only those exist", () => {
+    const reachable = new Set<string>();
+    for (const s of MATCH_SECTIONS) {
+      if (s.cameraTransition !== "globe") reachable.add(s.defaultPreset);
+      for (const shot of s.shots ?? []) reachable.add(shot.portraitPreset ?? shot.preset);
+    }
+    reachable.add("aerial"); // section 0 arrival
+    for (const id of reachable) expect(PORTRAIT_STILL_PRESETS.has(id as never), id).toBe(true);
+    const files = fs.readdirSync(stills).filter((f) => f.endsWith("-390.webp")).map((f) => f.replace("-390.webp", ""));
+    expect(files.sort()).toEqual([...PORTRAIT_STILL_PRESETS].sort());
+  });
+  it("other presets fall back to their landscape still on a phone", () => {
+    expect(stillSrc("globe-elgon", true)).toBe("/stills/globe-elgon.png");
+    expect(stillSrc("high-tactical", true)).toBe("/stills/high-tactical.png");
+    expect(stillSrc("main", true)).toBe("/stills/main-390.webp");
+  });
+});
+
+describe("section 5 portrait frame", () => {
+  it("keeps aerial's landscape frame and has its own portrait frame (aerial is unchanged for the handover)", () => {
+    expect(getPresetFrame("second-half", 1.6)).toEqual(getPresetFrame("aerial", 1.6));
+    expect(CAMERA_PRESETS["second-half"].portrait).toBeDefined();
+    expect(CAMERA_PRESETS.aerial.portrait).toBeUndefined();
+  });
+});
+
+describe("dusk paper", () => {
+  it("runs from paper to dusk paper", () => {
+    expect(paperAt(0)).toBe(PAPER_HEX);
+    expect(paperAt(1)).toBe(DUSK_PAPER_HEX);
+  });
+  it("holds WCAG AA for body, muted and green text at every step", () => {
+    for (let d = 0; d <= 1; d += 0.1) {
+      const bg = paperAt(d);
+      for (const fg of ["#000000", "#454545", "#095540"]) expect(contrastRatio(fg, bg)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+});
+
+describe("final copy (Levi, stated 2026-12-11)", () => {
+  it("has no [CONFIRM] left and the stoppage line matches the board", () => {
+    const all = JSON.stringify({ HALF_TIME, HOME_END_COPY, STOPPAGE_COPY });
+    expect(all).not.toMatch(/CONFIRM/);
+    expect(STOPPAGE_COPY.intro.startsWith(`${SECOND_HALF_ADDED_MINUTES} minutes added.`)).toBe(true);
+  });
+});

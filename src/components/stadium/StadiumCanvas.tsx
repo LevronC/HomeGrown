@@ -293,7 +293,7 @@ export function StadiumCanvas({
   return (
     <LabelBusContext.Provider value={labelBus}>
     <div
-      className="fixed inset-0 z-0 pointer-events-none bg-[#ece8e0]"
+      className="fixed inset-0 z-0 pointer-events-none bg-paper"
       aria-hidden="true"
     >
       <Canvas

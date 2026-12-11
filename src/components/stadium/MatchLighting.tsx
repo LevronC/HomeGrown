@@ -4,6 +4,7 @@ import { useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { getScrollState } from "@/lib/scroll/scrollStore";
+import { PAPER_HEX, paperAt } from "@/lib/stadium/paper";
 import { DUSK_SUN_POSITION, KICKOFF_SUN_POSITION } from "@/lib/stadium/presets";
 
 const HEMI_ARGS: [string, string, number] = ["#ffffff", "#d8d2c7", 0.62];
@@ -17,8 +18,7 @@ const TOWERS: ReadonlyArray<[number, number]> = [
   [48, 62],
 ];
 
-const PAPER = new THREE.Color("#ece8e0");
-const DUSK_PAPER = new THREE.Color("#d6c3b6");
+const PAPER = new THREE.Color(PAPER_HEX);
 const SUN_DAY = new THREE.Color("#fff5e4");
 const SUN_DUSK = new THREE.Color("#ffb07a");
 const SKY_DAY = new THREE.Color("#ffffff");
@@ -80,7 +80,8 @@ export function MatchLighting({ forcedDusk = null, castShadow }: { forcedDusk?: 
     }
 
     // Background, fog and the paper plinth dim together so the horizon keeps no seam.
-    scratch.copy(PAPER).lerp(DUSK_PAPER, d);
+    // Same sRGB mix as the page's --paper (DuskPaper), so canvas and page agree at every step.
+    scratch.set(paperAt(d));
     if (scene.background instanceof THREE.Color) scene.background.copy(scratch);
     if (scene.fog) scene.fog.color.copy(scratch);
     const plinth = scene.getObjectByName("plinth") as THREE.Mesh | undefined;

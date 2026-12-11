@@ -1,6 +1,5 @@
 "use client";
 
-import { Confirm } from "@/components/overlays/Confirm";
 import { Eyebrow, Panel, Reveal, RevealItem } from "@/components/overlays/primitives";
 import { HALF_TIME } from "@/content/secondHalf";
 
@@ -27,17 +26,7 @@ export function HalfTime() {
             </h2>
           </RevealItem>
           <RevealItem index={2}>
-            <p className="mt-4 text-base leading-relaxed text-black sm:text-lg">{HALF_TIME.facts.join(" ")}</p>
-          </RevealItem>
-          <RevealItem index={3}>
-            <div className="mt-4 space-y-3 text-sm leading-relaxed sm:text-base">
-              <p>
-                <Confirm note={HALF_TIME.confirm.why} />
-              </p>
-              <p>
-                <Confirm note={HALF_TIME.confirm.heritage} />
-              </p>
-            </div>
+            <p className="mt-4 text-base leading-relaxed text-black sm:text-lg">{HALF_TIME.paragraph}</p>
           </RevealItem>
         </Panel>
       </Reveal>

@@ -5,6 +5,8 @@
   --foreground: #000000;
   --muted: #454545;
   --surface: #f5f1ec;
+  /* Paper behind the scene; DuskPaper warms it toward dusk at full time (lib/stadium/paper.ts). */
+  --paper: #ece8e0;
   --primary: #000000;
   --stetson-green: #095540;
   --stetson-green-dark: #063b2c;
@@ -23,6 +25,7 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-surface: var(--surface);
+  --color-paper: var(--paper);
   --color-primary: var(--primary);
   --color-stetson: var(--stetson-green);
   --color-stetson-dark: var(--stetson-green-dark);

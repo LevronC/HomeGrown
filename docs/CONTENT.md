@@ -132,14 +132,16 @@ Player stats (broadcast stat strip under the card): <!-- src: ~/Cheptoyek_Levi_P
 
 ### Section 4: Half-time
 
-Facts:
-- From Cheminy, Kween District, Uganda; first-generation college student. <!-- src: Levi, 2026-12-10 -->
-- `[CONFIRM: include family athletic heritage? Your call, and your wording]`
-- `[CONFIRM: 2 to 4 sentences, in your own words, on why software and how you work. Placeholder draft below for Levi to rewrite]`
+Heading: "In the dressing room."
+Copy (final; family heritage included at Levi's call): <!-- src: Levi, stated 2026-12-11 -->
+"I'm the seventh of fourteen children and the first in my family to go to college. Home is Cheminy, Kween District, in Uganda's Sebei region, which produces some of the world's best distance runners. My uncle, Joshua Cheptegei, is a two-time Olympic champion, at 5,000 m and 10,000 m. My family's legacy is on the track; mine is in software. I build the way they run: discipline, endurance, and getting a little better every lap."
+The earlier fact line ("From Cheminy, Kween District, Uganda. First-generation college student.") is removed from the page; the paragraph covers it.
 
 ---
 
 ### Section 5: Second half (transfers and loan spells)
+
+Heading on the site: "Transfer history." <!-- src: Levi, 2026-12-11 -->
 
 Parent club: Stetson University (joined Sep 2024). Airtel Uganda (May to Aug 2024) is shown as his first club in Uganda before transferring to Stetson; internships after joining Stetson are shown as loan spells, and ongoing roles at Stetson are first-team.
 <!-- src: ~/Cheptoyek_Levi_Portfolio/src/content.ts#L234-288; Levi Section A framing -->
@@ -178,18 +180,24 @@ Armband (leadership; captain's armband graphic on the left arm): <!-- src: Levi 
 
 ### Section 6: Home end (DeLand)
 
-<!-- src: ~/Cheptoyek_Levi_Portfolio/src/content.ts#L245-253, L271-277, L346-353 -->
-- Hispanic Health Initiatives, Database & Web Design Intern, Sep 2025 to present: migrated 20+ years of legacy program records into a normalized PostgreSQL schema, shipped the bilingual Next.js site (`https://hhi2001.org`, Playwright tests), administers Salesforce and integrated it via Omatic Cloud.
-- Rising Against All Odds, Systems & Data Assistant, Sep 2024 to Aug 2025: SQL dashboards and improved clinical intake workflows for faster operational reporting.
-- Bonner Program at Stetson: community service (`refs/resume.pdf`). `[CONFIRM: one line on what Bonner means to you]`
-- Draft copy: "The home end. Work done for people in this town, not for a grade." `[CONFIRM: tone]`
+Heading: "The home end." Subline: "Giving back to the communities that became my second home." <!-- src: Levi, stated 2026-12-11 -->
+
+<!-- src: ~/Cheptoyek_Levi_Portfolio/src/content.ts#L245-253, L271-277, L346-353, unless marked -->
+- Hispanic Health Initiatives, Database & Web Design Intern, Sep 2025 to present.
+  - Lead line: "Technology, health outreach and community campaigns that help underserved families in Central Florida reach essential health services." <!-- src: Levi, stated 2026-12-11 -->
+  - Fact lines (content.ts): migrated 20+ years of legacy program records into a normalized PostgreSQL schema and shipped a bilingual Next.js replacement site; Salesforce admin, integrated via Omatic Cloud. Link `https://hhi2001.org`.
+- Rising Against All Odds, Systems & Data Assistant, Sep 2024 to Aug 2025: "Beyond the data systems and clinical workflows, I joined community outreach and HIV prevention campaigns connecting underserved people with healthcare." (replaces the content.ts line) <!-- src: Levi, stated 2026-12-11 -->
+- Bonner Program at Stetson, community service: "Bonner turned my technical skills into community work. It taught me to measure success by whose lives improve, not only by what gets built." <!-- src: Levi, stated 2026-12-11 -->
 
 ---
 
 ### Section 7: Stoppage time
 
-- `[CONFIRM: what you are working on right now. Candidates from earlier notes: a Copilot Studio version of the ticket assistant and a Power Automate approval flow for HHI hours submission, both over Winter of Service.]`
-- Board shows added minutes; copy under it is one or two lines.
+Board: 2H, +3. Copy: <!-- src: Levi, stated 2026-12-11 -->
+- "3 minutes added. What I'm working on now:"
+- "Nonprofit tech: affordable tools and automation that keep small nonprofits running on small budgets."
+- "AI and automation: agents and LLM workflows that take manual work off people's desks."
+- Closing line: "The final whistle hasn't blown yet."
 
 ---
 
@@ -204,8 +212,6 @@ Armband (leadership; captain's armband graphic on the left arm): <!-- src: Levi 
 
 ### Open `[CONFIRM]` items remaining for Levi
 
-1. Section 4 Half-time copy (2 to 4 sentences in your own words on why software and how you work) and whether family athletic heritage is included.
-2. Section 6 Bonner Program one-liner and Home End tone (`"Work done for people in this town, not for a grade."`).
-3. Section 7 Stoppage time: what you are working on right now.
+None. The last five (half-time copy, family heritage, home-end tone, Bonner line, stoppage time) were supplied by Levi on 2026-12-11. `npm run check:content` passes with zero.
 
 CivicPulse stays off (`SHOW_CIVIC_PULSE_AI = false`). Confirmed 2026-12-10.

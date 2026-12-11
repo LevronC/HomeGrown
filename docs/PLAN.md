@@ -140,6 +140,15 @@ Gates: `check-match-transitions.mjs` part 5 covers sections 4 to 8 at 1440 and 3
 
 `check:content` credits each `[CONFIRM]` to its section. Captures: `node scripts/capture-match.mjs <section>` for `first-half`, `half-time`, `second-half`, `home-end`, `stoppage-time` and `full-time`.
 
+## Phase 4: final copy and weak-spot fixes (2026-12-11)
+
+- **Final copy** (Levi, stated 2026-12-11; recorded in CONTENT.md): half-time paragraph (family heritage included), home end subline, HHI lead line, RAAO line, Bonner line, stoppage-time items and closing line, "Transfer history." Zero `[CONFIRM]`; `check:content` passes.
+- **Pitch-side boards** have their own material with a modest emissive lift (lit panels, as real boards are). Near-side white panels measure about (210, 208, 206), the same as the far side, down from about 168 grey; nothing else in the scene changed.
+- **Section 5 portrait:** new `second-half` preset. Its landscape frame equals `aerial`; the portrait frame is high over the south end with the top edge on the north end wall, so the pitch fills the phone. `aerial` itself is unchanged because the section 0 handover depends on it.
+- **Portrait stills:** `PORTRAIT_STILL_PRESETS` (`src/lib/stadium/stills.ts`) lists the presets a phone can show. Only those have `-390.webp` stills; any other preset falls back to its landscape still. The broken or unreachable ones (globe-elgon, both 18yd, high-tactical, behind-goal-north, reverse) are deleted. A test checks the list covers every reachable preset and matches the files.
+- **Dusk paper:** `--paper` (globals.css) sits behind the canvas and the still route. `DuskPaper` drives it from the full-time entry with the same sRGB mix the scene's background and fog use (`src/lib/stadium/paper.ts`). Panels stay white; a test checks black, muted and green text hold AA on the paper at every step. `check:transitions` checks the paper at each section.
+- **`npm run check:copy`** (`scripts/check-copy.mjs`): BRIEF 3.3 over all rendered copy (text nodes including screen-reader text, aria-label, alt, title, page title and description) at 1440 and 390, with and without reduced motion. It flags dashes, banned words, emoji, and "→" outside figures. `CHECK_COPY_SELFTEST=1` plants banned copy to prove the check catches it.
+
 ## 1. Library Check (Verified via npm on 2026-12-09)
 
 | Package | Verified Version | Peer / Compatibility Notes | Role |

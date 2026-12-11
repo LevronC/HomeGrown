@@ -29,7 +29,8 @@ Coordinates are in **metres from the centre mark `(0, 0, 0)`** (`+X` = East, `-X
 | Preset ID | Broadcast Role | Position `(x, y, z)` m | Look-At Target `(x, y, z)` m | FOV (`deg`, vertical) | Portrait frame (aspect < 1) | Section(s) |
 |---|---|---|---|---|---|---|
 | `globe-elgon` | Section 0 start (over Mount Elgon on stylised globe) | Spline start `(0, 290, 165)`, x1.75 on portrait | `(0, -18, 0)` | `42` | Pulled back x1.75 | `0` Pre-match (scroll start) |
-| `aerial` | Aerial / blimp establishing | `(-78, 86, 98)` | `(0, 0, 0)` | `42` | FOV widened (`fitFovToAspect`) | `0` Pre-match (arrival), `1` Team news, `5` Second half (transfer graphics) |
+| `aerial` | Aerial / blimp establishing | `(-78, 86, 98)` | `(0, 0, 0)` | `42` | FOV widened (`fitFovToAspect`) | `0` Pre-match (arrival), `1` Team news |
+| `second-half` | Aerial for the transfer graphics | `(-78, 86, 98)` (as `aerial`) | `(0, 0, 0)` | `42` | `(-6, 112, 44)` to `(0, 0, 8)`, FOV `50` (pitch fills the phone, no paper) | `5` Second half |
 | `main` | Main camera (West halfway gantry, under the roof in front of the press box) | `(-50.5, 10.4, 0)` | `(-13.3, 0, 0)` | `40` | Same frame (pans with the ball in live play) | `3` First half: kickoff cut, every live beat, added time. Bottom edge cuts the near-side pitch-side boards just beyond the touchline |
 | `tight` | Tight camera (beside main, ball-carrier view) | `(-46, 16, 6)` | `(4, 0, -6)` | `34` | FOV widened | `7` Stoppage time |
 | `high-tactical` | High tactical camera (full outfield shape) | `(-82, 46, 0)` | `(0, 0, 0)` | `48` | `(-112, 84, -5)` to `(0, 0, -5)`, FOV `70` | `3` First half: `12'` Gripper replay (landscape; portrait uses `behind-goal-south`) |

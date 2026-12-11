@@ -1,8 +1,7 @@
 "use client";
 
-import { Confirm } from "@/components/overlays/Confirm";
 import { Eyebrow, Panel, Reveal, RevealItem } from "@/components/overlays/primitives";
-import { HOME_END, HOME_END_CONFIRM } from "@/content/secondHalf";
+import { HOME_END, HOME_END_COPY } from "@/content/secondHalf";
 import { SECOND_HALF_HANDOFF_MINUTE } from "./SecondHalf";
 
 /**
@@ -34,9 +33,7 @@ export function HomeEnd() {
               <h2 id="home-end-heading" className="mt-2 text-2xl font-medium leading-tight text-black sm:text-3xl">
                 The home end.
               </h2>
-              <p className="mt-2 text-sm">
-                <Confirm note={HOME_END_CONFIRM.tone} />
-              </p>
+              <p className="mt-2 text-base leading-relaxed text-muted">{HOME_END_COPY.subline}</p>
             </RevealItem>
             <RevealItem index={2}>
               <ul className="mt-4 space-y-4 border-t border-black/10 pt-4">
@@ -46,6 +43,7 @@ export function HomeEnd() {
                     <p className="text-sm text-muted">
                       {c.role} · <span className="font-broadcast tabular-nums-broadcast">{c.dates}</span>
                     </p>
+                    {c.lead ? <p className="mt-1.5 text-sm font-medium leading-relaxed text-black sm:text-base">{c.lead}</p> : null}
                     <ul className="mt-1.5 space-y-1.5 text-sm leading-relaxed text-black sm:text-base">
                       {c.impact.map((line) => (
                         <li key={line}>{line}</li>
@@ -67,9 +65,7 @@ export function HomeEnd() {
                 <li>
                   <h3 className="text-lg font-medium text-black">Bonner Program at Stetson</h3>
                   <p className="text-sm text-muted">Community service</p>
-                  <p className="mt-1.5 text-sm">
-                    <Confirm note={HOME_END_CONFIRM.bonner} />
-                  </p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-black sm:text-base">{HOME_END_COPY.bonner}</p>
                 </li>
               </ul>
             </RevealItem>

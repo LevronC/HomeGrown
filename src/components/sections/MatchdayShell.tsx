@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { DuskPaper } from "@/components/chrome/DuskPaper";
 import { DebugOverlay, type DebugTelemetry } from "@/components/chrome/DebugOverlay";
 import { QuickViewLink } from "@/components/chrome/QuickViewLink";
 import { Scorebug } from "@/components/chrome/Scorebug";
@@ -279,6 +280,7 @@ export function MatchdayShell({
       {!initialPreset && <BroadcastGraphics still={stillRoute} />}
       {scrollDriven && !stillRoute && <ReplayWipe />}
 
+      {!initialPreset && <DuskPaper />}
       <Scorebug forceVisible={!scrollDriven} />
       <QuickViewLink />
       {debugEnabled && <DebugOverlay telemetry={telemetry} />}

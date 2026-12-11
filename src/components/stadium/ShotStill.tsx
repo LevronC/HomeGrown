@@ -6,7 +6,9 @@ import { MOMENTS_BY_ID } from "@/content/firstHalf";
 import { FIELD_BEARING_DEG } from "@/lib/descent/path";
 import { projectOntoCoverStill } from "@/lib/pitch/passingMove";
 import { getPresetFrame } from "@/lib/stadium/presets";
+import { stillSrc } from "@/lib/stadium/stills";
 import { useLiveShot } from "@/lib/stadium/useLiveShot";
+import type { CameraPresetId } from "@/lib/sections/registry";
 
 /** Sizes the move stills are rendered at (scripts/render-preset-stills.mjs). */
 export const MOVE_STILL_SIZES = {
@@ -40,9 +42,7 @@ export function ShotStill() {
   const stillSize = portrait ? MOVE_STILL_SIZES.portrait : MOVE_STILL_SIZES.landscape;
   const src = moveId
     ? `/stills/moves/${moveId}-${stillSize.width}.webp`
-    : portrait
-      ? `/stills/${presetId}-390.webp`
-      : `/stills/${presetId}.png`;
+    : stillSrc(presetId as CameraPresetId, portrait);
 
   // Crossfade: keep the previous still underneath while the new one fades in (derived state).
   const [layers, setLayers] = useState({ current: src, previous: src });
@@ -53,7 +53,7 @@ export function ShotStill() {
   const compact = view.width < 768;
 
   return (
-    <div className="fixed inset-0 z-0 overflow-hidden bg-surface" aria-hidden="true" data-shot-still={moveId || presetId}>
+    <div className="fixed inset-0 z-0 overflow-hidden bg-paper" aria-hidden="true" data-shot-still={moveId || presetId}>
       {layers.previous !== layers.current ? (
         <Image key={`prev-${layers.previous}`} src={layers.previous} alt="" fill sizes="100vw" className="object-cover" />
       ) : null}

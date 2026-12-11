@@ -114,6 +114,8 @@ export function StandsAndLights({ lowDetail = false }: { lowDetail?: boolean }) 
     floodArmsGeo,
     floodHeadsGeo,
     roofGeo,
+    boardWhiteGeo,
+    boardGreenGeo,
   } = useMemo(() => {
     const westTiers = lowDetail ? [0, 1, 2] : [0, 1, 2, 3, 4];
     const eastTiers = lowDetail ? [0, 1] : [0, 1, 2, 3];
@@ -128,6 +130,8 @@ export function StandsAndLights({ lowDetail = false }: { lowDetail?: boolean }) 
     const floodArmParts: THREE.BufferGeometry[] = [];
     const floodHeadParts: THREE.BufferGeometry[] = [];
     const roofParts: THREE.BufferGeometry[] = [];
+    const boardWhiteParts: THREE.BufferGeometry[] = [];
+    const boardGreenParts: THREE.BufferGeometry[] = [];
 
     // West main stand (offset -42, 0, 0)
     const wx = -42;
@@ -181,7 +185,7 @@ export function StandsAndLights({ lowDetail = false }: { lowDetail?: boolean }) 
       const lean: [number, number, number] = [0, 0, side * 0.17];
       for (let i = 0; i < 17; i++) {
         const bz = -49.3 + i * 6.16;
-        const target = i % 2 === 0 ? green1Parts : whiteParts;
+        const target = i % 2 === 0 ? boardGreenParts : boardWhiteParts;
         target.push(boxAt([0.12, 0.9, 5.96], [bx, 0.45, bz], lean));
       }
       paperParts.push(boxAt([2.6, 0.04, 104], [side * 38.4, 0.02, 0]));
@@ -234,6 +238,8 @@ export function StandsAndLights({ lowDetail = false }: { lowDetail?: boolean }) 
       floodArmsGeo: mergeBatch(floodArmParts),
       floodHeadsGeo: mergeBatch(floodHeadParts),
       roofGeo: mergeBatch(roofParts),
+      boardWhiteGeo: mergeBatch(boardWhiteParts),
+      boardGreenGeo: mergeBatch(boardGreenParts),
     };
   }, [lowDetail]);
 
@@ -317,6 +323,14 @@ export function StandsAndLights({ lowDetail = false }: { lowDetail?: boolean }) 
         </mesh>
         <mesh geometry={greenSecondaryGeo} castShadow={!lowDetail} receiveShadow={!lowDetail}>
           <meshStandardMaterial ref={green2Mat} color="#0b5e47" roughness={0.92} metalness={0} />
+        </mesh>
+        {/* Pitch-side boards: lit panels, as real ones are. A little self-light keeps the white
+            panels white in the stand's shadow; they still take the sun and shadows on top. */}
+        <mesh name="pitch-boards-white" geometry={boardWhiteGeo} castShadow={!lowDetail} receiveShadow={!lowDetail}>
+          <meshStandardMaterial color="#f8f7f3" emissive="#f8f7f3" emissiveIntensity={0.85} roughness={0.9} metalness={0} />
+        </mesh>
+        <mesh name="pitch-boards-green" geometry={boardGreenGeo} castShadow={!lowDetail} receiveShadow={!lowDetail}>
+          <meshStandardMaterial color="#095540" emissive="#095540" emissiveIntensity={0.45} roughness={0.9} metalness={0} />
         </mesh>
         <mesh geometry={darkInkGeo}>
           <meshStandardMaterial color="#1b201d" roughness={0.7} metalness={0} />

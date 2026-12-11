@@ -14,7 +14,7 @@ export function StillFallback({ presetId }: StillFallbackProps) {
 
   return (
     <div
-      className="fixed inset-0 z-0 overflow-hidden bg-surface"
+      className="fixed inset-0 z-0 overflow-hidden bg-paper"
       aria-hidden="true"
     >
       <Image

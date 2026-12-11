@@ -145,6 +145,21 @@ export const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
       fov: 58,
     },
   },
+  "second-half": {
+    id: "second-half",
+    label: "Aerial (second half)",
+    position: [-78, 86, 98],
+    target: [0, 0, 0],
+    fov: 42,
+    // Portrait: high over the south end, looking up the pitch, so the pitch and stands fill a
+    // phone with no paper around them.
+    // Top edge on the north end wall, bottom edge short of the south end, sides inside the pitch.
+    portrait: {
+      position: [-6, 112, 44],
+      target: [0, 0, 8],
+      fov: 50,
+    },
+  },
   "home-end": {
     id: "home-end",
     label: "Home end (West stand from the East)",

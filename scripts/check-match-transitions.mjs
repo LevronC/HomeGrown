@@ -288,7 +288,7 @@ try {
   // 5. Sections 4 to 8: step-through, clock, cameras, floodlights, jumps, reload, resize, reduced motion.
   const LATER = ["half-time", "second-half", "home-end", "stoppage-time", "full-time"];
   const LABEL = { "half-time": "Half-time", "second-half": "Second half", "home-end": "Home end", "stoppage-time": "Stoppage time", "full-time": "Full time" };
-  const PRESET = { "half-time": "half-time", "second-half": "aerial", "home-end": "home-end", "stoppage-time": "tight", "full-time": "dusk" };
+  const PRESET = { "half-time": "half-time", "second-half": "second-half", "home-end": "home-end", "stoppage-time": "tight", "full-time": "dusk" };
   // Order of the clock from half-time on: HT, then 45:00 to 90:00, 90+n, FT.
   const laterSeconds = (label) => {
     if (!label) return null;
@@ -359,6 +359,9 @@ try {
       await page.waitForTimeout(1800);
       const s = await sample(page);
       const light = await page.evaluate(() => window.__matchLight ?? null);
+      const paper = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--paper").trim());
+      if (id === "full-time" && paper !== "#d6c3b6") fail(`${where} full time`, `page paper is ${paper}, not the dusk paper`);
+      if (id !== "full-time" && paper !== "#ece8e0") fail(`${where} ${id}`, `page paper is ${paper} before full time`);
       later[`${width}-${id}`] = { ...s, light };
       if (s.active !== LABEL[id]) fail(`${where} ${id}`, `scorebug shows ${s.active}`);
       if (s.shot?.presetId !== PRESET[id]) fail(`${where} ${id}`, `camera on ${s.shot?.presetId}, not ${PRESET[id]}`);

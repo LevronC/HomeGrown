@@ -12,12 +12,9 @@ export interface Link {
 /* ------------------------------------------------------------------ Section 4: Half-time */
 
 export const HALF_TIME = {
-  // src: Levi, 2026-12-10 (CONTENT.md Section 4)
-  facts: ["From Cheminy, Kween District, Uganda.", "First-generation college student."],
-  confirm: {
-    why: "2 to 4 sentences, in your own words, on why software and how you work",
-    heritage: "include family athletic heritage? Your call, and your wording",
-  },
+  // src: Levi, stated 2026-12-11 (CONTENT.md Section 4). Family heritage included at Levi's call.
+  paragraph:
+    "I'm the seventh of fourteen children and the first in my family to go to college. Home is Cheminy, Kween District, in Uganda's Sebei region, which produces some of the world's best distance runners. My uncle, Joshua Cheptegei, is a two-time Olympic champion, at 5,000 m and 10,000 m. My family's legacy is on the track; mine is in software. I build the way they run: discipline, endurance, and getting a little better every lap.",
 } as const;
 
 /* --------------------------------------------------------- Section 5: Second half (career) */
@@ -145,6 +142,8 @@ export interface CommunitySpell {
   club: string;
   role: string;
   dates: string;
+  /** Lead line about the organisation's community work (Levi, stated 2026-12-11). */
+  lead?: string;
   impact: string[];
   link?: Link;
 }
@@ -156,6 +155,7 @@ export const HOME_END: readonly CommunitySpell[] = [
     club: "Hispanic Health Initiatives",
     role: "Database & Web Design Intern",
     dates: "Sep 2025 to present",
+    lead: "Technology, health outreach and community campaigns that help underserved families in Central Florida reach essential health services.",
     impact: [
       "Migrated 20+ years of legacy program records into a normalized PostgreSQL schema and shipped a bilingual Next.js replacement site.",
       "Salesforce admin; integrated Salesforce with existing systems via Omatic Cloud.",
@@ -167,21 +167,30 @@ export const HOME_END: readonly CommunitySpell[] = [
     club: "Rising Against All Odds",
     role: "Systems & Data Assistant",
     dates: "Sep 2024 to Aug 2025",
-    impact: ["Built SQL dashboards and improved clinical intake workflows for faster operational reporting."],
+    // Line replaced at Levi's request (stated 2026-12-11).
+    impact: ["Beyond the data systems and clinical workflows, I joined community outreach and HIV prevention campaigns connecting underserved people with healthcare."],
   },
 ];
 
-export const HOME_END_CONFIRM = {
-  bonner: "one line on what the Bonner Program at Stetson means to you",
-  tone: 'tone of the home-end line, draft: "The home end. Work done for people in this town, not for a grade."',
+// src: Levi, stated 2026-12-11
+export const HOME_END_COPY = {
+  subline: "Giving back to the communities that became my second home.",
+  bonner: "Bonner turned my technical skills into community work. It taught me to measure success by whose lives improve, not only by what gets built.",
 } as const;
 
 /* ---------------------------------------------------------- Section 7: Stoppage time */
 
 export const SECOND_HALF_ADDED_MINUTES = 3;
 
-export const STOPPAGE_CONFIRM =
-  "what you are working on right now (candidates from earlier notes: a Copilot Studio version of the ticket assistant, and a Power Automate approval flow for HHI hours submission)";
+// src: Levi, stated 2026-12-11
+export const STOPPAGE_COPY = {
+  intro: "3 minutes added. What I'm working on now:",
+  items: [
+    "Nonprofit tech: affordable tools and automation that keep small nonprofits running on small budgets.",
+    "AI and automation: agents and LLM workflows that take manual work off people's desks.",
+  ],
+  closing: "The final whistle hasn't blown yet.",
+} as const;
 
 /* --------------------------------------------------------------- Section 8: Full time */
 

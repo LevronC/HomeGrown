@@ -35,7 +35,7 @@ export function SecondHalf() {
         <Panel variant="quiet" className="max-w-md px-4 py-3 sm:p-6">
           <Eyebrow>05 · Second half · 45:00</Eyebrow>
           <h2 id="second-half-heading" className="mt-1 text-xl font-medium leading-tight text-black sm:mt-1.5 sm:text-4xl">
-            The career, as transfers.
+            Transfer history.
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
             First club in Uganda, the move to Stetson, the first team, and two summer loans.

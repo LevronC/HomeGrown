@@ -18,6 +18,7 @@ export type CameraPresetId =
   | "behind-goal-north"
   | "reverse"
   | "half-time"
+  | "second-half"
   | "home-end"
   | "dusk";
 
@@ -133,7 +134,9 @@ export const MATCH_SECTIONS: readonly MatchSectionDefinition[] = [
     label: "Second half",
     shortLabel: "2H",
     phase: "second_half",
-    defaultPreset: "aerial",
+    // Aerial on wide screens; its own portrait frame so the pitch fills a phone (not aerial's
+    // portrait, which the section 0 handover depends on).
+    defaultPreset: "second-half",
     cameraTransition: "scrub",
     implementedInSlice: true,
   },

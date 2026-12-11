@@ -50,6 +50,7 @@ const PRESETS = [
   "behind-goal-north",
   "reverse",
   "half-time",
+  "second-half",
   "home-end",
   "dusk",
 ];
@@ -61,6 +62,8 @@ const MOVES = {
   mukwano: { 1440: "reverse", 390: "behind-goal-south" },
   floor: { 1440: "behind-goal-south", 390: "behind-goal-south" },
 };
+// Keep in step with PORTRAIT_STILL_PRESETS (src/lib/stadium/stills.ts); a test checks the files match.
+const PORTRAIT_STILLS = new Set(["aerial", "main", "tight", "behind-goal-south", "half-time", "second-half", "home-end", "dusk"]);
 const movesOnly = process.argv.includes("--moves");
 
 const projDir = process.cwd();
@@ -127,11 +130,14 @@ try {
     await pageDesktop.waitForTimeout(400);
     await pageDesktop.screenshot({ path: path.join(stillsDir, `${preset}.png`) });
 
-    // 1b. Portrait still (390 x 844, the preset's portrait frame) for phones on the still route.
+    // 1b. Portrait still (390 x 844, the preset's portrait frame) for phones on the still route,
+    // only for presets a phone can show (PORTRAIT_STILL_PRESETS in src/lib/stadium/stills.ts).
+    if (PORTRAIT_STILLS.has(preset)) {
     await pageMobile.goto(stillUrl, { waitUntil: "networkidle" });
     await pageMobile.waitForSelector('[data-still-ready="true"]', { timeout: 15000 });
     await pageMobile.waitForTimeout(400);
     await sharp(await pageMobile.screenshot({ type: "png" })).webp({ quality: 82 }).toFile(path.join(stillsDir, `${preset}-390.webp`));
+    }
 
     // 2. Desktop 1440 gate screenshot with full shell & overlays
     const extra =
