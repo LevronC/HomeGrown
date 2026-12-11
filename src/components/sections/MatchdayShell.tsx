@@ -11,7 +11,11 @@ import { LineupCard } from "@/components/overlays/LineupCard";
 import { Eyebrow, Panel } from "@/components/overlays/primitives";
 import { DescentCaptions } from "@/components/descent/DescentCaptions";
 import { DescentStill } from "@/components/descent/DescentStill";
-import { StillFallback } from "@/components/stadium/StillFallback";
+import { BroadcastGraphics } from "@/components/chrome/BroadcastGraphics";
+import { ReplayWipe } from "@/components/chrome/ReplayWipe";
+import { FirstHalf } from "@/components/sections/FirstHalf";
+import { ShotStill } from "@/components/stadium/ShotStill";
+import type { ClockMark } from "@/lib/scroll/scrollStore";
 import { useScrollSelector } from "@/lib/scroll/useScrollSelector";
 import { HANDOVER } from "@/lib/descent/path";
 import { TeamSheetList } from "@/components/overlays/TeamSheetList";
@@ -19,6 +23,7 @@ import type { ToneMappingMode } from "@/components/stadium/StadiumCanvas";
 import { MATCH_SECTIONS, type CameraPresetId } from "@/lib/sections/registry";
 import {
   resetScrollState,
+  setClockMarks,
   setScrollState,
   setSectionProgress,
 } from "@/lib/scroll/scrollStore";
@@ -37,7 +42,8 @@ const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayout
 
 interface MatchdayShellProps {
   initialPreset?: CameraPresetId | null;
-  previewPassingMove?: boolean;
+  /** Section 3 move shown fully drawn on a forced preset (previews and still capture). */
+  previewMove?: string | null;
   stillCaptureMode?: boolean;
   toneMapping?: ToneMappingMode;
   debugEnabled?: boolean;
@@ -108,6 +114,29 @@ function createSectionTriggers(): ScrollTrigger[] {
       );
     }
 
+    // Section shots (BRIEF 6.5 live and replay beats): entry window like a section's, plus play
+    // progress from the cut (top at 67.5%, the entry midpoint) until the beat's bottom leaves.
+    for (const shot of section.shots ?? []) {
+      const shotEl = document.getElementById(`shot-${shot.id}`);
+      if (!shotEl) continue;
+      triggers.push(
+        ScrollTrigger.create({
+          trigger: shotEl,
+          start: "top bottom",
+          end: "top 35%",
+          onUpdate: (self) => setSectionProgress("enter", shot.id, self.progress),
+          onRefresh: (self) => setSectionProgress("enter", shot.id, self.progress),
+        }),
+        ScrollTrigger.create({
+          trigger: shotEl,
+          start: "top 67.5%",
+          end: "bottom bottom",
+          onUpdate: (self) => setSectionProgress("play", shot.id, self.progress),
+          onRefresh: (self) => setSectionProgress("play", shot.id, self.progress),
+        })
+      );
+    }
+
     triggers.push(
       ScrollTrigger.create({
         trigger: el,
@@ -126,9 +155,32 @@ function createSectionTriggers(): ScrollTrigger[] {
   return triggers;
 }
 
+/**
+ * Match-clock keyframes from the layout: every `data-clock-*` element in a section is a keyframe at
+ * the progress where it crosses the viewport centre (the scorebug's phase progress runs from the
+ * section's top at the centre to its bottom at the centre).
+ */
+function measureClockMarks(): void {
+  for (const section of MATCH_SECTIONS) {
+    const el = document.getElementById(section.id);
+    if (!el) continue;
+    const box = el.getBoundingClientRect();
+    if (box.height <= 0) continue;
+    const marks: ClockMark[] = [];
+    el.querySelectorAll<HTMLElement>("[data-clock-seconds],[data-clock-added],[data-clock-ht]").forEach((m) => {
+      const p = Math.max(0, Math.min(1, (m.getBoundingClientRect().top - box.top) / box.height));
+      const d = m.dataset;
+      if (d.clockSeconds !== undefined) marks.push({ p, seconds: Number(d.clockSeconds) });
+      else if (d.clockAdded !== undefined) marks.push({ p, added: Number(d.clockAdded) });
+      else marks.push({ p, halfTime: true });
+    });
+    if (marks.length) setClockMarks(section.id, marks.sort((a, b) => a.p - b.p));
+  }
+}
+
 export function MatchdayShell({
   initialPreset = null,
-  previewPassingMove = false,
+  previewMove = null,
   stillCaptureMode = false,
   toneMapping = "agx",
   debugEnabled = false,
@@ -151,6 +203,7 @@ export function MatchdayShell({
 
   useIsoLayoutEffect(() => {
     if (!triggersEnabled) {
+      measureClockMarks();
       resetScrollState({
         ...settledState(),
         globe: initialPreset === "globe-elgon" ? 0 : 1,
@@ -159,8 +212,13 @@ export function MatchdayShell({
     }
     resetScrollState(reducedMotion ? { reveal: settledState().reveal } : {});
     const triggers = createSectionTriggers();
+    ScrollTrigger.addEventListener("refresh", measureClockMarks);
     ScrollTrigger.refresh();
-    return () => triggers.forEach((t) => t.kill());
+    measureClockMarks();
+    return () => {
+      ScrollTrigger.removeEventListener("refresh", measureClockMarks);
+      triggers.forEach((t) => t.kill());
+    };
   }, [triggersEnabled, reducedMotion, initialPreset]);
 
   const formationMode = initialPreset
@@ -171,7 +229,7 @@ export function MatchdayShell({
     ? "on"
     : "auto";
 
-  const showPassingMove = previewPassingMove || initialPreset === "high-tactical";
+  const forcedMove = initialPreset ? previewMove : null;
 
   if (stillCaptureMode && initialPreset) {
     return (
@@ -183,6 +241,7 @@ export function MatchdayShell({
         <StadiumCanvas
           forcedPreset={initialPreset}
           formation="off"
+          forcedMove={previewMove}
           stillCaptureMode
           toneMapping={toneMapping}
           debugEnabled={debugEnabled}
@@ -198,8 +257,8 @@ export function MatchdayShell({
     <div className="relative min-h-screen">
       {(initialPreset || (prepareStadium && !reducedMotion && !noWebGL)) && <StadiumCanvas
         forcedPreset={initialPreset}
-        formation={formationMode}
-        showPassingMove={showPassingMove}
+        formation={forcedMove ? "off" : formationMode}
+        forcedMove={forcedMove}
         toneMapping={toneMapping}
         debugEnabled={debugEnabled}
         onTelemetry={setTelemetry}
@@ -207,7 +266,9 @@ export function MatchdayShell({
       />}
       {mapVisible && <DescentStill posterOnly={!stillRoute} />}
       {mapVisible && !stillRoute && <DescentMap onUnavailable={() => setNoWebGL(true)} />}
-      {!mapVisible && stillRoute && <StillFallback presetId="aerial" />}
+      {!mapVisible && stillRoute && <ShotStill />}
+      {!initialPreset && <BroadcastGraphics still={stillRoute} />}
+      {scrollDriven && !stillRoute && <ReplayWipe />}
 
       <Scorebug forceVisible={!scrollDriven} />
       <QuickViewLink />
@@ -265,7 +326,10 @@ export function MatchdayShell({
           </Panel>
         </section>
 
-        {/* Sections 3..8 plain titled placeholders (Phase 4) */}
+        {/* Section 3: First half (three moments, then added time and the whistle) */}
+        <FirstHalf />
+
+        {/* Sections 4..8 plain titled placeholders (Phase 4) */}
         {MATCH_SECTIONS.filter((s) => !s.implementedInSlice).map((section) => (
           <section
             key={section.id}

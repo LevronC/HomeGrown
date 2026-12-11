@@ -19,6 +19,26 @@ export interface CameraPose {
 export interface ResolvedShot extends CameraPose {
   /** Preset the camera is on or heading to (still fallback and debug label). */
   presetId: CameraPresetId;
+  /** Shot on screen: a section id, or a section shot id once one has been passed. */
+  shotId: string;
+  /** True while a replay shot is on screen. */
+  replay: boolean;
+  /** Passing move of the shot on screen, if any. */
+  moveId: string | null;
+}
+
+/** Wipe shots whose entry midpoint the scroll has passed (the latch's target). */
+export function passedWipeCount(enter: Readonly<Record<string, number>>, sections: readonly MatchSectionDefinition[] = []): number {
+  let n = 0;
+  for (const section of sections) {
+    if (section.cameraTransition !== "globe" && (enter[section.id] ?? 0) < 0.5) return n;
+    for (const shot of section.shots ?? []) {
+      if (shot.transition !== "wipe") continue;
+      if ((enter[shot.id] ?? 0) >= 0.5) n++;
+      else return n;
+    }
+  }
+  return n;
 }
 
 /**
@@ -31,7 +51,12 @@ export function resolveCameraShot(
   sections: readonly MatchSectionDefinition[],
   globeProgress: number,
   enter: Readonly<Record<string, number>>,
-  aspect: number
+  aspect: number,
+  /**
+   * Wipe shots shown on screen (the replay wipe latch). Omitted: the scroll decides, as for
+   * cuts. The latch only changes while the wipe covers the frame.
+   */
+  latchedWipes?: number
 ): ResolvedShot {
   const aerial = getPresetFrame("aerial", aspect);
   const height = typeof window === "undefined" ? 900 : window.innerHeight;
@@ -45,7 +70,11 @@ export function resolveCameraShot(
     target: new THREE.Vector3(...aerial.target),
     fov: aerial.fov,
     presetId: globeProgress < 0.86 ? "globe-elgon" : "aerial",
+    shotId: "pre-match",
+    replay: false,
+    moveId: null,
   };
+  let wipeIndex = 0;
 
   for (const section of sections) {
     if (section.cameraTransition === "globe") continue;
@@ -72,6 +101,28 @@ export function resolveCameraShot(
       pose.fov = THREE.MathUtils.lerp(pose.fov, frame.fov, e);
       if (p >= 0.5) pose.presetId = section.defaultPreset;
     }
+    if (p >= 0.5) {
+      pose.shotId = section.id;
+      pose.replay = false;
+      pose.moveId = null;
+    }
+
+    for (const shot of p >= 0.5 ? section.shots ?? [] : []) {
+      const passed =
+        shot.transition === "wipe" && latchedWipes !== undefined
+          ? wipeIndex < latchedWipes
+          : (enter[shot.id] ?? 0) >= 0.5;
+      if (shot.transition === "wipe") wipeIndex++;
+      if (!passed) break;
+      const f = getPresetFrame(shot.preset, aspect);
+      pose.position.set(...f.position);
+      pose.target.set(...f.target);
+      pose.fov = f.fov;
+      pose.presetId = shot.preset;
+      pose.shotId = shot.id;
+      pose.replay = Boolean(shot.replay);
+      pose.moveId = shot.moveId ?? null;
+    }
   }
 
   return pose;
@@ -87,6 +138,9 @@ export function resolveForcedShot(id: CameraPresetId, aspect: number): ResolvedS
       target: g.cameraTarget,
       fov: aerial.fov,
       presetId: id,
+      shotId: id,
+      replay: false,
+      moveId: null,
     };
   }
   const frame = getPresetFrame(id, aspect);
@@ -95,5 +149,8 @@ export function resolveForcedShot(id: CameraPresetId, aspect: number): ResolvedS
     target: new THREE.Vector3(...frame.target),
     fov: frame.fov,
     presetId: CAMERA_PRESETS[id].id,
+    shotId: id,
+    replay: Boolean(CAMERA_PRESETS[id].replayOnly),
+    moveId: null,
   };
 }

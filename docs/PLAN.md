@@ -98,6 +98,21 @@ USGS path tiles stay the descent imagery. Tiles whose near-black pixels were che
   Share one visibility hook between the scene part and the DOM part so anchor and label appear together (see `InSceneFormation.tsx`). **Why:** drei `<Html>` creates a ReactDOM root per label and unmounts it synchronously inside the R3F commit. Under React 19 this logged "Attempted to synchronously unmount a root while React was already rendering", crashed with `removeChild ... not a child of this node`, and dropped labels (fixed in `8cd2763`). The projection, scale and z-index match drei's `<Html center distanceFactor>` and are unit-tested in `tests/scene-labels.test.ts`.
 - **Shadow maps:** request `PCFShadowMap` explicitly (`shadows="percentage"` on the R3F `<Canvas>`). `shadows={true}` asks for `PCFSoftShadowMap`, which three r187 has removed: it swaps in PCF with a console warning. The swap was verified pixel-identical on the aerial handover and the team sheet.
 
+## Phase 4, section 3: First half (2026-12-10)
+
+Branch `phase-4-match` from `main` at `06f27f0`. Systems added, each an extension of an existing one:
+
+- **Section shots** (`registry.ts` `shots`, `cameraShots.ts`): live and replay beats inside a section, each a marker element `#shot-<id>` with the section entry window. The camera rig resolves them in order. Live beats are `main` only; replays use a second preset; the east `reverse` angle appears only in a replay and is labelled "Reverse-angle replay". Tested in `tests/first-half.test.ts`.
+- **Replay wipe latch** (`wipeLatch.ts`, `ReplayWipe.tsx`): cuts into and out of replays happen under a 280 ms full-frame wipe. The scroll sets the target shot; the latch moves to it only at full cover, and the camera, telestration and broadcast graphics all read the latch. `check:transitions` logs every cut's coverage.
+- **Live pan** (`passingMove.ts`): in live play the main camera pans its look-at with the ball. That keeps the ball in frame at 390 without the 75 degree widened lens. Portrait frames were added for `main` (tighter lens), `high-tactical` and `reverse` (higher, same side), per BRIEF 6.5.
+- **Telestration** (`Telestration.tsx`, which replaces `InScenePassingMove`): the moves come from `src/content/firstHalf.ts` (CONTENT.md wording). In replay the frame freezes, the pen draws each pass with eased timing and caps its speed (a jump straight to a finished replay still draws, over 1.6 s), each node's ring pops, and its label rises out of a mask. Labels go through the single label layer: the anchor's `userData.labelState` is mirrored to `data-state`, and anchors in hidden groups hide their labels. Labels are fixed screen size. On phones the pitch shows step numbers and a numbered key names each step as the pen reaches it.
+- **Clock keyframes** (`clock.ts` `formatClockFromMarks`, `data-clock-*` in the page): 0:00 at the kickoff; each moment's minute runs from its live cut to its replay cut (12', 31', 44'); 45:00 at the fourth official's board, then 45+1, 45+2, then HT. Measured from the layout on every ScrollTrigger refresh.
+- **Still route follows the shot** (`ShotStill.tsx`): with reduced motion or no WebGL, the still for the shot on screen crossfades in. Replays use pre-rendered telestration stills (`public/stills/moves/`, lines only) with DOM labels placed through `projectOntoCoverStill`. Previously the still route showed `aerial.png` for every section after section 0.
+- **[CONFIRM] handling:** `<Confirm note>` renders a visible dashed placeholder (dev and production alike). `npm run check:content` renders a production build at both widths, with and without reduced motion, and fails if any [CONFIRM] renders. Section 3 has none.
+- **Fixed on the way:** the section 0 caption scrim was `position: fixed` and darkened the bottom 40% of every later section. It is now scoped to section 0.
+
+Gate additions: `npm run check:transitions` now runs `scripts/check-match-transitions.mjs` after the descent check. It covers the section 3 step-through (frames, camera grammar, graphics, wipe coverage, clock), settled replay labels (count, in viewport, no overlap, phone key in sync), jump safety (scorebug links, reload mid-replay, resizing across 768 px, no console errors) and the reduced-motion still route. Captures: `node scripts/capture-match.mjs first-half` writes to `docs/match/`.
+
 ## 1. Library Check (Verified via npm on 2026-12-09)
 
 | Package | Verified Version | Peer / Compatibility Notes | Role |
@@ -166,7 +181,7 @@ matchday-27/
 │   └── components/
 │       ├── chrome/              # Scorebug, ScorebugNav, QuickViewLink, AttributionFooter
 │       ├── stadium/             # StadiumScene, PitchMesh, Stands, Floodlights, CameraRig, StillFallback
-│       ├── overlays/            # InSceneFormation, InScenePassingMove, LineupCard
+│       ├── overlays/            # InSceneFormation, Telestration, LineupCard
 │       ├── splat/               # SplatPortrait (lazy R3F + Spark)
 │       └── sections/            # Section renderers 0..8
 └── tests/

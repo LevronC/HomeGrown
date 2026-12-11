@@ -34,6 +34,7 @@ export function Scorebug({ forceVisible = false }: ScorebugProps) {
       formatMatchClock({
         phase: (MATCH_SECTIONS.find((m) => m.id === s.activeSectionId) ?? MATCH_SECTIONS[0]).phase,
         phaseProgress: s.phaseProgress,
+        marks: s.clockMarks[s.activeSectionId],
       }),
     formatMatchClock({ phase: "pre_match", phaseProgress: 0 })
   );

@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "render:stills": "node scripts/render-preset-stills.mjs",
-    "check:transitions": "node scripts/check-descent-transitions.mjs"
+    "check:transitions": "node scripts/check-descent-transitions.mjs && node scripts/check-match-transitions.mjs",
+    "check:content": "node scripts/check-content.mjs",
+    "check:match": "node scripts/check-match-transitions.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

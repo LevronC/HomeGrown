@@ -3,9 +3,10 @@
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import * as THREE from "three";
-import { MATCH_SECTIONS, type CameraPresetId } from "@/lib/sections/registry";
+import type { CameraPresetId } from "@/lib/sections/registry";
 import { getScrollState } from "@/lib/scroll/scrollStore";
-import { resolveCameraShot, resolveForcedShot } from "@/lib/stadium/cameraShots";
+import { resolveForcedShot } from "@/lib/stadium/cameraShots";
+import { CUT_SHOT_IDS, resolveLiveShot } from "@/lib/stadium/liveShot";
 
 interface CameraRigProps {
   forcedPreset?: CameraPresetId | null;
@@ -25,6 +26,7 @@ export function CameraRig({ forcedPreset = null, onPresetChange }: CameraRigProp
   const current = useRef<{ pos: THREE.Vector3; target: THREE.Vector3; fov: number } | null>(null);
   const lastResolvedPos = useRef(new THREE.Vector3());
   const lastPreset = useRef<CameraPresetId | null>(null);
+  const lastShotId = useRef<string | null>(null);
   const up = useRef(new THREE.Vector3(0, 1, 0));
   const offset = useRef(new THREE.Vector3());
 
@@ -35,15 +37,25 @@ export function CameraRig({ forcedPreset = null, onPresetChange }: CameraRigProp
 
     const shot = forcedPreset
       ? resolveForcedShot(forcedPreset, aspect)
-      : resolveCameraShot(MATCH_SECTIONS, scroll.globe, scroll.enter, aspect);
+      : resolveLiveShot(aspect);
 
     if (shot.presetId !== lastPreset.current) {
       lastPreset.current = shot.presetId;
       onPresetChange?.(shot.presetId);
     }
 
+    // Live cuts and replay wipes switch in one frame; scrub sections ease.
+    const shotCut =
+      lastShotId.current !== shot.shotId &&
+      (CUT_SHOT_IDS.has(shot.shotId) || (lastShotId.current !== null && CUT_SHOT_IDS.has(lastShotId.current)));
+    if (lastShotId.current !== shot.shotId) {
+      // Read by `npm run check:transitions` (section 3 camera grammar); written only on change.
+      (window as unknown as { __liveShot?: unknown }).__liveShot = { shotId: shot.shotId, presetId: shot.presetId, replay: shot.replay, moveId: shot.moveId };
+    }
+    lastShotId.current = shot.shotId;
     const isCut =
       !current.current ||
+      shotCut ||
       Boolean(forcedPreset) ||
       scroll.globe < 1 ||
       lastResolvedPos.current.distanceTo(shot.position) > CUT_DISTANCE_M;

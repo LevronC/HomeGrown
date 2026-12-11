@@ -73,3 +73,28 @@ describe('scene labels (drei <Html center distanceFactor> replacement)', () => {
     expect(writes.length).toBe(first);
   });
 });
+
+describe('scene labels: visibility and choreography state from the scene', () => {
+  it('hides a label whose anchor sits in an invisible group, and shows it again', () => {
+    const { camera, bus, style, written } = setup([0, 0, 0], 100);
+    const parent = new THREE.Group();
+    parent.add(bus.anchors.get('a')!);
+    parent.visible = false;
+    projectLabels(bus, camera, size, written);
+    expect(style.display).toBe('none');
+    parent.visible = true;
+    projectLabels(bus, camera, size, written);
+    expect(style.display).toBe('block');
+  });
+
+  it('mirrors the anchor labelState to data-state', () => {
+    const { camera, bus, el, written } = setup([0, 0, 0], 100);
+    (el as unknown as { dataset: Record<string, string> }).dataset = {};
+    bus.anchors.get('a')!.userData.labelState = 'out';
+    projectLabels(bus, camera, size, written);
+    expect(el.dataset.state).toBe('out');
+    bus.anchors.get('a')!.userData.labelState = 'in';
+    projectLabels(bus, camera, size, written);
+    expect(el.dataset.state).toBe('in');
+  });
+});

@@ -4,8 +4,12 @@
  * into public/stills/<preset>.png, plus 1440x900 and 390x844 gate screenshots
  * into docs/ref/presets/.
  *
+ * Also renders the section 3 replay stills (telestration drawn, no text: labels stay DOM) into
+ * public/stills/moves/<move>-<1440|390>.webp for the still route (reduced motion, no WebGL).
+ *
  * Usage:
- *   node scripts/render-preset-stills.mjs
+ *   node scripts/render-preset-stills.mjs            # presets and moves
+ *   node scripts/render-preset-stills.mjs --moves    # section 3 move stills only
  */
 
 import { spawn } from "node:child_process";
@@ -47,6 +51,10 @@ const PRESETS = [
   "dusk",
 ];
 
+// Section 3 replays: move id -> replay preset (src/lib/sections/registry.ts, first-half shots).
+const MOVES = { gripper: "high-tactical", mukwano: "reverse", floor: "behind-goal-south" };
+const movesOnly = process.argv.includes("--moves");
+
 const projDir = process.cwd();
 const stillsDir = path.join(projDir, "public/stills");
 const gateDir = path.join(projDir, "docs/ref/presets");
@@ -87,7 +95,22 @@ try {
   const ctxMobile = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const pageMobile = await ctxMobile.newPage();
 
-  for (const preset of PRESETS) {
+  const sharp = (await import("sharp")).default;
+  const movesDir = path.join(stillsDir, "moves");
+  fs.mkdirSync(movesDir, { recursive: true });
+  for (const [move, preset] of Object.entries(MOVES)) {
+    for (const [page, width] of [[pageDesktop, 1440], [pageMobile, 390]]) {
+      await page.goto(`http://127.0.0.1:${port}/?preset=${preset}&still=1&move=${move}`, { waitUntil: "networkidle" });
+      await page.waitForSelector('[data-still-ready="true"]', { timeout: 15000 });
+      await page.waitForTimeout(600);
+      const png = await page.screenshot({ type: "png" });
+      const file = path.join(movesDir, `${move}-${width}.webp`);
+      await sharp(png).webp({ quality: 82 }).toFile(file);
+      console.log(`Rendered move still: ${move} on ${preset} (${width}) ${fs.statSync(file).size} bytes`);
+    }
+  }
+
+  for (const preset of movesOnly ? [] : PRESETS) {
     // 1. Clean still for public/stills/<preset>.png (fallback for reduced motion / no-WebGL)
     const stillUrl = `http://127.0.0.1:${port}/?preset=${preset}&still=1`;
     await pageDesktop.goto(stillUrl, { waitUntil: "networkidle" });

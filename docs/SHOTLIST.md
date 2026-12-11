@@ -30,28 +30,16 @@ Coordinates are in **metres from the centre mark `(0, 0, 0)`** (`+X` = East, `-X
 |---|---|---|---|---|---|---|
 | `globe-elgon` | Section 0 start (over Mount Elgon on stylised globe) | Spline start `(0, 290, 165)`, x1.75 on portrait | `(0, -18, 0)` | `42` | Pulled back x1.75 | `0` Pre-match (scroll start) |
 | `aerial` | Aerial / blimp establishing | `(-78, 86, 98)` | `(0, 0, 0)` | `42` | FOV widened (`fitFovToAspect`) | `0` Pre-match (arrival), `1` Team news, `5` Second half, `6` Home end |
-| `main` | Main camera (West halfway, press box) | `(-70, 27, 0)` | `(0, 0, 0)` | `50` | FOV widened | `3` First half live opening (hard cut) |
+| `main` | Main camera (West halfway, press box) | `(-70, 27, 0)` | `(0, 0, 0)` | `50` | Same position, FOV `46` (pans with the ball in live play) | `3` First half: kickoff cut, every live beat, added time |
 | `tight` | Tight camera (beside main, ball-carrier view) | `(-46, 16, 6)` | `(4, 0, -6)` | `34` | FOV widened | `4` Half-time, `7` Stoppage time |
-| `high-tactical` | High tactical camera (full outfield shape) | `(-82, 46, 0)` | `(0, 0, 0)` | `48` | FOV widened | `3` First half: `12'` Gripper replay |
+| `high-tactical` | High tactical camera (full outfield shape) | `(-82, 46, 0)` | `(0, 0, 0)` | `48` | `(-112, 84, -5)` to `(0, 0, -5)`, FOV `70` | `3` First half: `12'` Gripper replay |
 | `18yd-south` | 18-yard camera (West side, own penalty area) | `(-56, 18, 36)` | `(0, 0, 36)` | `40` | FOV widened | Available |
 | `18yd-north` | 18-yard camera (West side, attack penalty area) | `(-56, 18, -36)` | `(0, 0, -36)` | `40` | FOV widened | Available |
 | `behind-goal-south` | High behind-goal, own goal end (looking North, attacking up the screen) | `(0, 64, 94)` | `(0, 0, 4)` | `40` | `(0, 102, 60)` to `(0, 0, 8)`, FOV `60` | `2` Team sheet (4-3-3, own goal at the bottom per BRIEF 6.4); `3` First half: `44'` replay |
 | `behind-goal-north` | High behind-goal (North end, looking South) | `(0, 28, -76)` | `(0, 0, 8)` | `50` | FOV widened | Available |
-| `reverse` | Reverse angle (East stand, **replays only**) | `(66, 26, 0)` | `(0, 0, 0)` | `46` | FOV widened | `3` First half: `31'` Mukwano replay (never live) |
+| `reverse` | Reverse angle (East stand, **replays only**) | `(66, 26, 0)` | `(0, 0, 0)` | `46` | `(112, 84, -5)` to `(0, 0, -5)`, FOV `70` | `3` First half: `31'` Mukwano replay, labelled "Reverse-angle replay" (never live) |
 | `dusk` | Dusk establishing (Full time) | `(34, 18, 66)` | `(-4, 4, -10)` | `46` | FOV widened | `8` Full time |
 
----|---|---|---|---|---|
-| `globe-elgon` | Section 0 start (over Cheminy on the real-imagery globe) | Continuous spline start over `(1.41° N, 34.58° E)` | Globe tangent toward DeLand | `42` | `0` Pre-match (scroll start) |
-| `aerial` | Aerial / blimp establishing | `(-78, 86, 98)` | `(0, 0, 0)` | `42` | `0` Pre-match (arrival), `5` Second half, `6` Home end (pulls wide) |
-| `main` | Main camera (West halfway press box) | `(-64, 24, 0)` | `(0, 0, 0)` | `46` | `2` Team sheet, `3` First half live opening |
-| `tight` | Tight camera (beside main, ball-carrier view) | `(-46, 16, 6)` | `(4, 0, -6)` | `34` | Available in camera rig; `7` Stoppage time touchline framing |
-| `high-tactical` | High tactical camera (full outfield shape) | `(-82, 46, 0)` | `(0, 0, 0)` | `48` | `3` First half: `12'` Gripper showpiece replay |
-| `18yd-south` | 18-yard camera (West side, own penalty area) | `(-56, 18, 36)` | `(0, 0, 36)` | `40` | Available in camera rig (`BRIEF.md` 6.5) |
-| `18yd-north` | 18-yard camera (West side, attack penalty area) | `(-56, 18, -36)` | `(0, 0, -36)` | `40` | Available in camera rig (`BRIEF.md` 6.5) |
-| `behind-goal-south` | High behind-goal (South end, looking North) | `(0, 28, 76)` | `(0, 0, -8)` | `50` | `3` First half: `44'` Floor-Level Localization replay |
-| `behind-goal-north` | High behind-goal (North end, looking South) | `(0, 28, -76)` | `(0, 0, 8)` | `50` | Available in camera rig (`BRIEF.md` 6.5) |
-| `reverse` | Reverse angle (East stand, **replays only**) | `(66, 26, 0)` | `(0, 0, 0)` | `46` | `3` First half: `31'` Mukwano replay (never used for live play) |
-| `dusk` | Dusk establishing (Full time) | `(34, 18, 66)` | `(-4, 4, -10)` | `46` | `8` Full time |
 
 ---
 
@@ -60,5 +48,7 @@ Coordinates are in **metres from the centre mark `(0, 0, 0)`** (`+X` = East, `-X
 1. **180-degree rule (`BRIEF.md` 6.5):** Every live-play camera (`main`, `tight`, `high-tactical`, `18yd-south`, `18yd-north`) stays on the West (`x < 0`) press-box side.
 2. **Replays only:** `reverse` (`x > 0`, East stand) is flagged `replayOnly: true` and is only selectable during replay transitions (never live play).
 3. **Transitions (registry `cameraTransition`):** the camera pose is a pure function of scroll. Each section's entry window runs from its top at the viewport bottom to its top at 35% from the top. `scrub` sections ease (smootherstep) from the previous pose into their preset across that window; `cut` sections (live play) hard-cut at the window's midpoint. The rig adds only a short damped follow (rate 14/s) to smooth wheel and touch steps, and skips it for cuts. Replay wipes (`280 ms`) are a DOM overlay over a cut.
-4. **Still fallbacks:** `scripts/render-preset-stills.mjs` captures one still per preset ID into `public/stills/<preset>.webp` (or `.png`) so `prefers-reduced-motion` and no-WebGL devices crossfade cleanly without running WebGL.
-5. **Portrait viewports:** presets with a `portrait` frame use it when the viewport aspect is below 1; others keep their landscape frame and widen the FOV so horizontal coverage never drops below what an aspect of 0.62 shows (`fitFovToAspect`, capped at 75 deg).
+4. **Section shots (section 3):** a section may declare `shots` (registry): live and replay beats, each with a marker element `#shot-<id>` and the same entry window as a section. First half: kickoff cut to `main`; per moment `<id>-live` (`main`) then `<id>-replay` (second preset); then `board` (`main`). Into and out of every replay is a `wipe`: the cut happens under a 280 ms DOM wipe (130 ms in, cut at full cover, 150 ms out). The **wipe latch** (`src/lib/stadium/wipeLatch.ts`) holds the shot on screen and only moves to the scroll's target while the wipe covers the frame, so the camera, telestration and broadcast graphics switch together and the switch is never seen. Shots crossed during a wipe fold into it. No wipe plays in the first 900 ms on the page (reload mid-section).
+5. **Live play pans:** during a live beat the main camera stays where it is and pans its look-at along the touchline with the ball (fully on portrait screens, 30% on wide screens). A pure function of scroll (`resolveShotFor`).
+6. **Still fallbacks:** `scripts/render-preset-stills.mjs` captures one still per preset ID into `public/stills/<preset>.png`, plus each section 3 replay with its telestration drawn (`public/stills/moves/<move>-<1440|390>.webp`, lines only). The still route follows the shot on screen and crossfades; replay labels are DOM text placed with the frame the still was rendered with.
+7. **Portrait viewports:** presets with a `portrait` frame use it when the viewport aspect is below 1; others keep their landscape frame and widen the FOV so horizontal coverage never drops below what an aspect of 0.62 shows (`fitFovToAspect`, capped at 75 deg).

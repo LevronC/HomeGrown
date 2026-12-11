@@ -134,9 +134,47 @@ html.lenis body {
 .descent-captions p.caption-pair .line,.descent-captions p.caption-pair .sub { font-size:1em; white-space:nowrap; }
 .descent-captions p.caption-pair .sub { margin-top:.06em; }
 .descent-captions::before { content:'';position:fixed;inset:60% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.74));z-index:-1; }
+.descent-captions[data-scrim="off"]::before { display:none; }
 @media(max-width:767px) {
   .descent-captions {bottom:36px;left:16px;right:16px;height:160px;}
   .descent-captions p {font-size:2.35rem;max-width:350px;}
   .descent-captions p.caption-origin { font-size:1.2rem; max-width:100%; }
   .descent-captions p.caption-pair { font-size:1.7rem; }
 }
+
+/*
+ * Section 3 telestration labels (components/overlays/Telestration.tsx). The scene sets data-state on
+ * each label as the telestrator pen reaches its node; the label rises out of a mask (same motion
+ * language as Reveal), never fading, so it is at full contrast whenever it is readable.
+ */
+.tele-label {
+  transition:
+    clip-path 560ms var(--ease-out-expo),
+    transform 560ms var(--ease-out-expo);
+}
+[data-state="out"] .tele-label {
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(12px);
+}
+[data-state="in"] .tele-label {
+  clip-path: inset(-6px -6px -6px -6px);
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tele-label { transition: none; }
+}
+
+/* Replay wipe (components/chrome/ReplayWipe.tsx): a full-frame panel that the cut happens under. */
+.replay-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  transform: translateX(-101%);
+  visibility: hidden;
+}
+.tele-key { transition: opacity 0s; }
+.tele-key[data-state="out"] { visibility: hidden; }
+/* Still route crossfade: opacity only, allowed with reduced motion. */
+@keyframes still-in { from { opacity: 0; } to { opacity: 1; } }
+.still-in { animation: still-in 320ms linear both; }

@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { MOMENTS_BY_ID } from "@/content/firstHalf";
 import { MatchdayShell } from "@/components/sections/MatchdayShell";
 import type { ToneMappingMode } from "@/components/stadium/StadiumCanvas";
 import type { CameraPresetId } from "@/lib/sections/registry";
@@ -10,6 +11,7 @@ interface PageProps {
     preset?: string;
     still?: string;
     passingMove?: string;
+    move?: string;
     tonemap?: string;
     debug?: string;
   }>;
@@ -38,7 +40,7 @@ export default async function HomePage({ searchParams }: PageProps) {
     <MatchdayShell
       initialPreset={validPreset}
       stillCaptureMode={params.still === "1"}
-      previewPassingMove={params.passingMove === "1"}
+      previewMove={params.move && MOMENTS_BY_ID[params.move] ? params.move : params.passingMove === "1" ? "gripper" : null}
       toneMapping={toneMapping}
       debugEnabled={params.debug === "1"}
       portraitSrc={portraitSrc}

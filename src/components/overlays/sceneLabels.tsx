@@ -72,6 +72,12 @@ export function SceneLabel({
   );
 }
 
+/** An anchor inside a hidden group hides its label (the scene owns visibility, frame by frame). */
+function visibleChain(obj: THREE.Object3D): boolean {
+  for (let o: THREE.Object3D | null = obj; o; o = o.parent) if (!o.visible) return false;
+  return true;
+}
+
 const objectPos = new THREE.Vector3();
 const cameraPos = new THREE.Vector3();
 const cameraDir = new THREE.Vector3();
@@ -81,7 +87,8 @@ const ndc = new THREE.Vector3();
 /**
  * One frame of projection, matching drei <Html center distanceFactor> (10.7.9): screen position of the anchor,
  * scale objectScale * distanceFactor, z-index linear in camera distance across zIndexRange, hidden behind the
- * camera. `written` holds the last style per element so unchanged labels cost no DOM writes.
+ * camera, and hidden when the anchor or any parent is invisible. An anchor's `userData.labelState` is mirrored to the
+ * label's `data-state` (choreography in CSS). `written` holds the last style per element so unchanged labels cost no DOM writes.
  */
 export function projectLabels(bus: LabelBus, camera: THREE.Camera, size: { width: number; height: number }, written: WeakMap<HTMLElement, string>) {
   camera.updateMatrixWorld();
@@ -90,7 +97,7 @@ export function projectLabels(bus: LabelBus, camera: THREE.Camera, size: { width
   for (const [id, label] of bus.labels) {
     const anchor = bus.anchors.get(id);
     let next = "hidden";
-    if (anchor) {
+    if (anchor && visibleChain(anchor)) {
       anchor.updateWorldMatrix(true, false);
       objectPos.setFromMatrixPosition(anchor.matrixWorld);
       const dist = objectPos.distanceTo(cameraPos);
@@ -111,7 +118,7 @@ export function projectLabels(bus: LabelBus, camera: THREE.Camera, size: { width
           const a = (zFar - zNear) / (camera.far - camera.near);
           z = Math.round(a * dist + (zFar - a * camera.far));
         }
-        next = `translate3d(${x}px,${y}px,0) scale(${scale})|${z}`;
+        next = `translate3d(${x}px,${y}px,0) scale(${scale})|${z}|${anchor.userData.labelState ?? ""}`;
       }
     }
     if (written.get(label.el) === next) continue;
@@ -119,10 +126,13 @@ export function projectLabels(bus: LabelBus, camera: THREE.Camera, size: { width
     if (next === "hidden") {
       label.el.style.display = "none";
     } else {
-      const [transform, z] = next.split("|");
+      const [transform, z, labelState] = next.split("|");
       label.el.style.display = "block";
       label.el.style.transform = transform;
       label.el.style.zIndex = z;
+      const ds = label.el.dataset;
+      if (ds && labelState) ds.state = labelState;
+      else if (ds) delete ds.state;
     }
   }
 }

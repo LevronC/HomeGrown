@@ -22,7 +22,8 @@ const FORMATION_GROUP_POS: [number, number, number] = [0, 0.08, 0];
 /** Shared by the scene meshes and the DOM labels so both show the same players at the same time. */
 function useFormationState(mode: FormationMode) {
   // Coarse subscriptions: re-render only when visibility or the revealed line count changes.
-  const autoVisible = useScrollSelector((s) => (s.enter["team-sheet"] ?? 0) > 0.35, false);
+  // Off once section 3 cuts to live play: the first half has its own passing moves.
+  const autoVisible = useScrollSelector((s) => (s.enter["team-sheet"] ?? 0) > 0.35 && (s.enter["first-half"] ?? 0) < 0.5, false);
   const autoLines = useScrollSelector((s) => revealedLineCount(s.reveal["team-sheet"] ?? 0), 0);
   const visible = mode === "on" || (mode === "auto" && autoVisible);
   const linesShown = mode === "on" ? FORMATION_LINES.length : autoLines;

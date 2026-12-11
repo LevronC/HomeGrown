@@ -50,6 +50,14 @@ export const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
     position: [-70, 27, 0],
     target: [0, 0, 0],
     fov: 50,
+    // Portrait: same position, a tighter lens. In live play the main camera pans with the ball
+    // (lib/pitch/passingMove.ts), so the ball stays in frame without the 75 degree widened FOV,
+    // which showed mostly sky and stand at 390 px.
+    portrait: {
+      position: [-70, 27, 0],
+      target: [0, 0, 0],
+      fov: 46,
+    },
   },
   tight: {
     id: "tight",
@@ -64,6 +72,13 @@ export const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
     position: [-82, 46, 0],
     target: [0, 0, 0],
     fov: 48,
+    // Portrait: higher and further back in the west stand so a whole first-half passing move
+    // (about 70 m of pitch length) fits a 390 px width. Same side of the 180-degree line.
+    portrait: {
+      position: [-112, 84, -5],
+      target: [0, 0, -5],
+      fov: 70,
+    },
   },
   "18yd-south": {
     id: "18yd-south",
@@ -107,6 +122,12 @@ export const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
     target: [0, 0, 0],
     fov: 46,
     replayOnly: true,
+    // Portrait: the high-tactical portrait frame mirrored to the east stand (replays only).
+    portrait: {
+      position: [112, 84, -5],
+      target: [0, 0, -5],
+      fov: 70,
+    },
   },
   dusk: {
     id: "dusk",

@@ -7,7 +7,10 @@ export function DescentCaptions() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const update = () => {
-      const stage = stageAt(getScrollState().globe);
+      const globe = getScrollState().globe;
+      const stage = stageAt(globe);
+      // The caption scrim is position: fixed; it belongs to section 0 only, not to the sections after it.
+      if (ref.current) ref.current.dataset.scrim = globe < 0.999 ? 'on' : 'off';
       ref.current?.querySelectorAll<HTMLElement>('[data-caption]').forEach((el) => {
         const shown = el.dataset.caption === stage.id;
         el.style.opacity = shown ? '1' : '0';

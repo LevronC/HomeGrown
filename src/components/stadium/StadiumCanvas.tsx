@@ -5,7 +5,7 @@ import { memo, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import * as THREE from "three";
 import type { DebugTelemetry } from "@/components/chrome/DebugOverlay";
 import { FormationLabels, InSceneFormation } from "@/components/overlays/InSceneFormation";
-import { InScenePassingMove, PassingMoveLabels } from "@/components/overlays/InScenePassingMove";
+import { Telestration, TelestrationLabels } from "@/components/overlays/Telestration";
 import { LabelBus, LabelBusContext, LabelProjector } from "@/components/overlays/sceneLabels";
 import { MATCH_SECTIONS, type CameraPresetId } from "@/lib/sections/registry";
 import { useScrollSelector } from "@/lib/scroll/useScrollSelector";
@@ -41,7 +41,8 @@ interface StadiumCanvasProps {
   forcedPreset?: CameraPresetId | null;
   /** `auto`: shown and revealed by team-sheet scroll; `on`: fully shown; `off`: hidden. */
   formation?: FormationMode;
-  showPassingMove?: boolean;
+  /** Section 3 move fully drawn (forced previews and still capture); otherwise moves follow the scroll. */
+  forcedMove?: string | null;
   stillCaptureMode?: boolean;
   toneMapping?: ToneMappingMode;
   debugEnabled?: boolean;
@@ -253,7 +254,7 @@ function RendererTuning({
 export function StadiumCanvas({
   forcedPreset = null,
   formation = "auto",
-  showPassingMove = false,
+  forcedMove = null,
   stillCaptureMode = false,
   toneMapping = "agx",
   debugEnabled = false,
@@ -354,16 +355,19 @@ export function StadiumCanvas({
           <MemoPitchMesh lowDetail={isMobile} />
           <MemoStandsAndLights lowDetail={isMobile} />
           <InSceneFormation mode={formation} />
-          <InScenePassingMove visible={showPassingMove} showLabels={showPassingMove} />
+          <Telestration forced={forcedPreset ? forcedMove ?? "" : null} />
         </group>
         <HandoverSync groupRef={stadiumGroupRef} forcedPreset={forcedPreset} />
         {preserveBuffer && <HandoverProbe />}
         <LabelProjector />
       </Canvas>
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" data-scene-labels>
-        <FormationLabels mode={formation} compactLabels={isMobile} />
-        <PassingMoveLabels visible={showPassingMove} />
-      </div>
+      {/* Still capture bakes geometry only: text stays DOM (the still route places its own labels). */}
+      {!stillCaptureMode && (
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" data-scene-labels>
+          <FormationLabels mode={formation} compactLabels={isMobile} />
+          <TelestrationLabels compact={isMobile} />
+        </div>
+      )}
     </div>
     </LabelBusContext.Provider>
   );
