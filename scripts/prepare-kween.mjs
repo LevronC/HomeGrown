@@ -11,7 +11,8 @@ import { EARTH_CIRCUMFERENCE, KWEEN, KWEEN_OPEN_FRAME_M, mercator, lngLat } from
 const CLOSE_Z = 12;
 const WIDE_Z = 10;
 const LAYER = 's2cloudless-2024_3857';
-const UA = 'Matchday27-Portfolio/1.0 (Kween district opening; kweritlevi@gmail.com)';
+// Identifies the one-off build script; no personal contact details in outbound requests.
+const UA = 'Matchday27-Portfolio-build/1.0 (one-off image preparation; low request rate)';
 const cache = '.cache/eox';
 const margin = 1.22;
 
@@ -35,25 +36,67 @@ function tileRange(z, west, north, east, south) {
   return { x0, x1, y0, y1, n };
 }
 
+const MAX_ATTEMPTS = 6;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let fetched = 0;
+let cached = 0;
+
+/** Transient failures (network, body read, 408, 429, 5xx) back off and retry; anything else fails loudly. */
+async function download(url) {
+  let lastError = 'unknown';
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+    if (attempt > 0) {
+      const base = Math.min(30_000, 1000 * 2 ** (attempt - 1));
+      await sleep(base + Math.random() * base * 0.25);
+    }
+    let response;
+    try {
+      response = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30_000) });
+    } catch (error) {
+      lastError = `network: ${error?.cause?.code ?? error?.name ?? error}`;
+      console.warn(`retry ${attempt + 1}/${MAX_ATTEMPTS} ${url} (${lastError})`);
+      continue;
+    }
+    if (response.ok) {
+      try {
+        const buf = Buffer.from(await response.arrayBuffer());
+        if (buf.length > 0) return buf;
+        lastError = 'empty body';
+      } catch (error) {
+        lastError = `body read: ${error?.cause?.code ?? error?.name ?? error}`;
+      }
+      console.warn(`retry ${attempt + 1}/${MAX_ATTEMPTS} ${url} (${lastError})`);
+      continue;
+    }
+    lastError = `HTTP ${response.status}`;
+    if (![408, 429].includes(response.status) && response.status < 500) break;
+    const retryAfter = Number(response.headers.get('retry-after'));
+    if (retryAfter > 0) await sleep(Math.min(60, retryAfter) * 1000);
+    console.warn(`retry ${attempt + 1}/${MAX_ATTEMPTS} ${url} (${lastError})`);
+  }
+  throw new Error(`${url} failed: ${lastError}`);
+}
+
+/** Cache-first, so an interrupted run resumes where it stopped. Writes are atomic: no half-written tiles. */
 async function tile(z, x, y) {
   const file = path.join(cache, `${z}_${y}_${x}.jpg`);
   try {
-    return await fs.readFile(file);
-  } catch {
-    const url = `https://tiles.maps.eox.at/wmts/1.0.0/${LAYER}/default/g/${z}/${y}/${x}.jpg`;
-    let response = null;
-    for (let attempt = 0; attempt < 4; attempt++) {
-      response = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30000) }).catch(() => null);
-      if (response?.ok) break;
-      await new Promise((r) => setTimeout(r, 500 * 2 ** attempt));
+    const buf = await fs.readFile(file);
+    if (buf.length > 0) {
+      cached++;
+      return buf;
     }
-    if (!response?.ok) throw new Error(`${url} HTTP ${response?.status ?? 'network'}`);
-    const buf = Buffer.from(await response.arrayBuffer());
-    await fs.mkdir(cache, { recursive: true });
-    await fs.writeFile(file, buf);
-    await new Promise((r) => setTimeout(r, 250));
-    return buf;
+  } catch {
+    // Not cached yet.
   }
+  const buf = await download(`https://tiles.maps.eox.at/wmts/1.0.0/${LAYER}/default/g/${z}/${y}/${x}.jpg`);
+  await fs.mkdir(cache, { recursive: true });
+  const tmp = `${file}.${process.pid}.part`;
+  await fs.writeFile(tmp, buf);
+  await fs.rename(tmp, file);
+  fetched++;
+  await sleep(250);
+  return buf;
 }
 
 async function render(name, width, height) {
@@ -175,4 +218,4 @@ const metadata = {
   wideMobile,
 };
 await fs.writeFile('public/aerial/kween.json', JSON.stringify(metadata, null, 2) + '\n');
-console.log({ desktop: desktop.bytes, mobile: mobile.bytes });
+console.log({ desktop: desktop.bytes, mobile: mobile.bytes, wideDesktop: wideDesktop.bytes, wideMobile: wideMobile.bytes, tilesFromCache: cached, tilesFetched: fetched });

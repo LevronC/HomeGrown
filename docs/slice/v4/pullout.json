@@ -1,0 +1,118 @@
+{
+  "390": {
+    "pullOut": {
+      "districtMinZoom": 8.097333523370267,
+      "wideMinZoom": 2,
+      "mpp": {
+        "district": 46.134453781512605,
+        "wide": 285.7142857142857,
+        "globe": 19561.95428941199
+      }
+    },
+    "handovers": {
+      "district to wide": {
+        "zoom": 8.097333523370267,
+        "scrollPx": [
+          478,
+          479
+        ],
+        "layers": [
+          [
+            "kween",
+            "kween-wide"
+          ],
+          [
+            "kween-wide"
+          ]
+        ],
+        "handoverStep": {
+          "mean": 9.94,
+          "max": 136
+        },
+        "controlStep": {
+          "mean": 10.21,
+          "max": 151
+        }
+      },
+      "wide to globe": {
+        "zoom": 2,
+        "scrollPx": [
+          582,
+          583
+        ],
+        "layers": [
+          [
+            "kween-wide"
+          ],
+          []
+        ],
+        "handoverStep": {
+          "mean": 11.49,
+          "max": 187
+        },
+        "controlStep": {
+          "mean": 11.51,
+          "max": 190
+        }
+      }
+    }
+  },
+  "1440": {
+    "pullOut": {
+      "districtMinZoom": 8.705016100591507,
+      "wideMinZoom": 4,
+      "mpp": {
+        "district": 19.9977233921457,
+        "wide": 187.5,
+        "globe": 4890.488572352998
+      }
+    },
+    "handovers": {
+      "district to wide": {
+        "zoom": 8.705016100591507,
+        "scrollPx": [
+          521,
+          522
+        ],
+        "layers": [
+          [
+            "kween",
+            "kween-wide"
+          ],
+          [
+            "kween-wide"
+          ]
+        ],
+        "handoverStep": {
+          "mean": 14.15,
+          "max": 171
+        },
+        "controlStep": {
+          "mean": 14.23,
+          "max": 189
+        }
+      },
+      "wide to globe": {
+        "zoom": 4,
+        "scrollPx": [
+          602,
+          603
+        ],
+        "layers": [
+          [
+            "kween-wide"
+          ],
+          []
+        ],
+        "handoverStep": {
+          "mean": 9.09,
+          "max": 188
+        },
+        "controlStep": {
+          "mean": 9.05,
+          "max": 188
+        }
+      }
+    }
+  }
+}

@@ -2,7 +2,8 @@
 import { useEffect, useRef } from 'react';
 import type { Map as LibreMap, GeoJSONSource, StyleSpecification } from 'maplibre-gl';
 import { getScrollState, subscribeScroll } from '@/lib/scroll/scrollStore';
-import { cameraAt, FIELD, KWEEN, HANDOVER, STAGES, clamp, stageAt, groundMpp } from '@/lib/descent/path';
+import { cameraAt, FIELD, KWEEN, HANDOVER, STAGES, clamp, stageAt } from '@/lib/descent/path';
+import { maxTileZoomAt, pullOutHandovers, type PullOut } from '@/lib/descent/plates';
 import { createArc } from '@/lib/descent/arc';
 import { releaseMap } from '@/lib/descent/mapLifecycle';
 import { TileQueue } from '@/lib/descent/tiles';
@@ -60,16 +61,16 @@ export function DescentMap({ onUnavailable }: { onUnavailable: () => void }) {
       };
       ml.addProtocol('usgs', protocol);
       removeProtocol = () => ml.removeProtocol('usgs');
-      // The district JPEG is the hero. Globe tiles stream as the camera pulls out.
-      type Plate = { file: string; bounds: [number, number, number, number]; sourceMpp?: number };
+      // The district JPEG is the hero. The wide plate follows it, then globe tiles stream as the camera pulls out.
+      type Plate = { file: string; bounds: [number, number, number, number]; sourceMpp: number };
       let kweenShot: Plate | null = null;
       let wideShot: Plate | null = null;
       try {
         const kweenMeta = await fetch('/aerial/kween.json').then((r) => (r.ok ? r.json() : null));
         kweenShot = width < 768 ? kweenMeta?.mobile : kweenMeta?.desktop;
         wideShot = width < 768 ? kweenMeta?.wideMobile : kweenMeta?.wideDesktop;
+        // Only this breakpoint's hero loads first. The wide plate is requested by its map source right after.
         if (kweenShot?.file) await fetch(kweenShot.file);
-        if (wideShot?.file) fetch(wideShot.file).catch(() => {});
       } catch (error) {
         if (cancelled) return;
         console.error('Kween opening', error);
@@ -84,7 +85,7 @@ export function DescentMap({ onUnavailable }: { onUnavailable: () => void }) {
         { id: 'base', type: 'raster', source: 'base', paint: { 'raster-fade-duration': 0 } },
         { id: 'imagery', type: 'raster', source: 'imagery', paint: { 'raster-fade-duration': 0 } },
       ];
-      const plate = (id: string, shot: Plate) => {
+      const plate = (id: string, shot: Plate, minzoom?: number) => {
         const [west, south, east, north] = shot.bounds;
         sources[id] = {
           type: 'image',
@@ -96,10 +97,20 @@ export function DescentMap({ onUnavailable }: { onUnavailable: () => void }) {
             [west, south],
           ],
         };
-        layers.push({ id, type: 'raster', source: id, paint: { 'raster-fade-duration': 0 } });
+        layers.push({ id, type: 'raster', source: id, ...(minzoom === undefined ? {} : { minzoom }), paint: { 'raster-fade-duration': 0 } });
       };
-      if (wideShot) plate('kween-wide', wideShot);
-      if (kweenShot) plate('kween', kweenShot);
+      // Each plate hides below the zoom where the layer under it is as sharp on screen (see plates.ts).
+      let handovers: PullOut | null = null;
+      if (kweenShot?.sourceMpp && wideShot?.sourceMpp) {
+        try {
+          handovers = pullOutHandovers(KWEEN[1], kweenShot.sourceMpp, wideShot.sourceMpp, maxTileZoomAt(allowed, KWEEN));
+        } catch (error) {
+          console.error('Kween pull-out', error);
+        }
+      }
+      if (wideShot && handovers) plate('kween-wide', wideShot, handovers.wideMinZoom);
+      if (kweenShot) plate('kween', kweenShot, handovers?.districtMinZoom);
+      (window as unknown as { __pullOut?: PullOut | null }).__pullOut = handovers;
       try {
         map = new ml.Map({
           container: host.current,

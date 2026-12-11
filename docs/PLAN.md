@@ -59,9 +59,11 @@ District-scale opening over Kween District, then one continuous pull-out to the 
 | Tiles | `https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg` |
 | Licence | CC BY 4.0 |
 | Credit | Sentinel-2 cloudless by EOX (contains modified Copernicus Sentinel data 2024) |
-| Committed files | `public/aerial/kween-1440.jpg` and `public/aerial/kween-390.jpg`. Source tiles stay in `.cache/`. |
+| Committed files | District plates `public/aerial/kween-1440.jpg` and `public/aerial/kween-390.jpg` (z12 source tiles); wide pull-out plates `public/aerial/kween-wide-1440.jpg` and `public/aerial/kween-wide-390.jpg` (z10 source tiles), same mosaic, licence and credit; metadata in `public/aerial/kween.json`. Source tiles stay in `.cache/eox`. |
 
 Native Sentinel-2 resolution is 10 m. The JPEGs are resampled near the on-screen scale of each opening frame so the first paint is not an upscale. Only the file for the current breakpoint is loaded with the hero. Measured files: 226 KB desktop, 69 KB mobile. Cold-cache section 0 transfer after adding them: 14.11 MB desktop, 7.18 MB mobile.
+
+Wide pull-out plate (added 2026-12-10). Centred on the same rounded point. Desktop 240 x 150 km at 1280 x 800 px (187.5 m/px, 162 KB, budget 200 KB); mobile 160 x 280 km at 560 x 980 px (285.7 m/px, 70 KB, budget 100 KB). `sourceMpp` for every plate is recorded in `kween.json`. Layer order is district plate, then wide plate, then globe tiles. Each plate hides (MapLibre `minzoom`) at the zoom where the layer beneath is at least as sharp on screen, `zoomForMpp(lat, next.sourceMpp)` from `src/lib/descent/plates.ts`: desktop z 8.705 then z 4.000 (the finest globe tile at Kween is z5, 4890 m/px); mobile z 8.097 then z 2.000 (z3, 19 562 m/px). The wide plate is requested by its map source after the hero has arrived. Cold-cache section 0 transfer after adding it: 14.35 MB desktop, 7.27 MB mobile. Contact sheets and the remaining soft-moment note are in `docs/slice/v4/PULLOUT.md`. The tile script retries transient failures with backoff, writes the cache atomically so an interrupted run resumes, fetches only tiles inside the four frames, and sends a generic user agent with no personal contact details.
 
 USGS path tiles stay the descent imagery. Tiles whose near-black pixels were checked against the source had no alpha; that darkness is water in the opaque imagery, not a no-data hole. The repair script is idempotent and a second run fetches nothing.
 

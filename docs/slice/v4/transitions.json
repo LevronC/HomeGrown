@@ -2124,7 +2124,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.0012253086419753087,
+        "black": 0.0009382716049382716,
         "released": false
       },
       {
@@ -2430,7 +2430,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0.00003395061728395062,
-        "black": 0.33280864197530863,
+        "black": 0.3328055555555556,
         "released": false
       },
       {
@@ -2646,7 +2646,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.0008302469135802469,
+        "black": 0.0008333333333333334,
         "released": false
       },
       {
@@ -2691,7 +2691,7 @@
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.0009104938271604938,
+        "black": 0.0009135802469135803,
         "released": false
       },
       {
@@ -3146,21 +3146,31 @@
       },
       {
         "t": 0.7333333333333333,
-        "contexts": 1,
+        "contexts": 2,
         "peak": 2,
         "mapVisible": true,
-        "paper": 0.0000154320987654321,
+        "paper": 0.000006172839506172839,
         "black": 0,
-        "released": false
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
       },
       {
         "t": 0.7388888888888889,
-        "contexts": 1,
+        "contexts": 2,
         "peak": 2,
         "mapVisible": true,
         "paper": 0.000018518518518518518,
         "black": 0,
-        "released": false
+        "released": false,
+        "probe": {
+          "globeVisible": true,
+          "stadiumVisible": false,
+          "translucent": []
+        }
       },
       {
         "t": 0.7444444444444445,
