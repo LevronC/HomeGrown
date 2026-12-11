@@ -59,11 +59,32 @@ District-scale opening over Kween District, then one continuous pull-out to the 
 | Tiles | `https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg` |
 | Licence | CC BY 4.0 |
 | Credit | Sentinel-2 cloudless by EOX (contains modified Copernicus Sentinel data 2024) |
-| Committed files | District plates `public/aerial/kween-1440.jpg` and `public/aerial/kween-390.jpg` (z12 source tiles); wide pull-out plates `public/aerial/kween-wide-1440.jpg` and `public/aerial/kween-wide-390.jpg` (z10 source tiles), same mosaic, licence and credit; metadata in `public/aerial/kween.json`. Source tiles stay in `.cache/eox`. |
+| Committed files | Six feathered WebPs with alpha, three per breakpoint: `public/aerial/kween-{1440,390}.webp` (district, z12 source tiles), `kween-wide-{1440,390}.webp` (z10), `kween-ultra-{1440,390}.webp` (z8 desktop, z7 mobile). Same mosaic, licence and credit; metadata in `public/aerial/kween.json`. Source tiles stay in `.cache/eox`. |
 
-Native Sentinel-2 resolution is 10 m. The JPEGs are resampled near the on-screen scale of each opening frame so the first paint is not an upscale. Only the file for the current breakpoint is loaded with the hero. Measured files: 226 KB desktop, 69 KB mobile. Cold-cache section 0 transfer after adding them: 14.11 MB desktop, 7.18 MB mobile.
+Native Sentinel-2 resolution is 10 m. The plates are resampled near the on-screen scale of each opening frame so the first paint is not an upscale. Only the file for the current breakpoint is loaded with the hero. Measured files: 226 KB desktop, 69 KB mobile. Cold-cache section 0 transfer after adding them: 14.11 MB desktop, 7.18 MB mobile.
 
-Wide pull-out plate (added 2026-12-10). Centred on the same rounded point. Desktop 240 x 150 km at 1280 x 800 px (187.5 m/px, 162 KB, budget 200 KB); mobile 160 x 280 km at 560 x 980 px (285.7 m/px, 70 KB, budget 100 KB). `sourceMpp` for every plate is recorded in `kween.json`. Layer order is district plate, then wide plate, then globe tiles. Each plate hides (MapLibre `minzoom`) at the zoom where the layer beneath is at least as sharp on screen, `zoomForMpp(lat, next.sourceMpp)` from `src/lib/descent/plates.ts`: desktop z 8.705 then z 4.000 (the finest globe tile at Kween is z5, 4890 m/px); mobile z 8.097 then z 2.000 (z3, 19 562 m/px). The wide plate is requested by its map source after the hero has arrived. Cold-cache section 0 transfer after adding it: 14.35 MB desktop, 7.27 MB mobile. Contact sheets and the remaining soft-moment note are in `docs/slice/v4/PULLOUT.md`. The tile script retries transient failures with backoff, writes the cache atomically so an interrupted run resumes, fetches only tiles inside the four frames, and sends a generic user agent with no personal contact details.
+Pull-out plates (revised 2026-12-10, final iteration). All are centred on the same rounded point. Layer order is district, wide, ultra, then globe tiles.
+
+| | Desktop | Mobile |
+|---|---|---|
+| District | 20.0 m/px, 223 KB | 46.1 m/px, 65 KB |
+| Wide | 240 x 150 km, 187.5 m/px, 192 KB | 160 x 280 km, 285.7 m/px, 96 KB |
+| Ultra | 1500 x 937.5 km, 961.5 m/px, 139 KB | 1500 x 2600 km, 2362 m/px, 68 KB |
+| Handover zooms | 8.705, 6.347, 4.000 | 8.097, 5.050, 2.000 |
+
+- **Handovers.** A plate hides (MapLibre `minzoom`) at `zoomForMpp(lat, next.sourceMpp)`, where the layer beneath is at least as sharp on screen (`src/lib/descent/plates.ts`, unit-tested). Globe tiles at Kween stop at z5 (desktop) and z3 (mobile).
+- **Feather.** It's baked into the alpha (smoothstep over 10% of each dimension; 8% for the district plate, so the opening frame stays opaque). WebP with alpha beat or matched JPEG at equal bytes on five of six plates and carries the feather for free.
+- **Copies.** MapLibre image and canvas sources aren't mipmapped. Each plate gets 1/2, 1/4 (and 1/8 where needed) copies made in the browser by canvas halving, with no extra download. Each copy covers a zoom band in which it's shrunk at most 2×.
+- **Loading.** Hero first, read by the map from a blob URL with no second request; then the wide plate, then the ultra plate.
+- **Transfer.** Cold-cache section 0 transfer: 14.52 MB desktop, 7.37 MB mobile.
+- **Status.** The result is not clean: see `docs/slice/v4/PULLOUT.md` for the remaining colour mismatch between the ultra plate and Blue Marble.
+- **Tile script.** It retries transient failures with backoff, writes its cache atomically so an interrupted run resumes, fetches only tiles inside the frames, and sends a generic user agent with no personal contact details.
+
+### Transition checks: readPixels vs screenshots
+
+`npm run check:transitions` reads WebGL pixels with `readPixels`. That only works for a context created with `preserveDrawingBuffer`, which means the map (always) and the stadium only in the `NEXT_PUBLIC_PRESERVE_BUFFER=1` test build. On the normal production build the stadium reads back 100% black after compositing. Those were the 52 "blank black frame" failures at t >= 0.861. Page screenshots of the same 52 steps on the normal build all show the stadium: black share at most 1.0%, paper share at most 20.5% (`docs/slice/v4/handover-normal-{1440,390}.jpg`).
+
+The check now takes a page screenshot (the composited output) at every step and applies the paper-only and blank checks to it on every build. It also checks that the stadium canvas is the visible full-screen renderer after the handover. The readPixels checks count only when the renderer reports a preserved buffer. Results are written to `transitions.json` for the test-flag build and `transitions-normal.json` for the normal build. Both builds must report 0 failures.
 
 USGS path tiles stay the descent imagery. Tiles whose near-black pixels were checked against the source had no alpha; that darkness is water in the opaque imagery, not a no-data hole. The repair script is idempotent and a second run fetches nothing.
 

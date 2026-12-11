@@ -8,68 +8,155 @@
     34.58,
     1.41
   ],
-  "desktop": {
-    "file": "/aerial/kween-1440.jpg",
-    "bytes": 226087,
-    "quality": 76,
-    "bounds": [
-      34.42213617135016,
-      1.3113629407481473,
-      34.737863828649836,
-      1.5086328797622277
+  "format": "WebP with a baked feather alpha; plates listed sharpest first",
+  "plates": {
+    "390": [
+      {
+        "key": "district",
+        "file": "/aerial/kween-390.webp",
+        "bytes": 65296,
+        "jpegBytesSameQuality": 61750,
+        "quality": 72,
+        "px": [
+          476,
+          1030
+        ],
+        "bounds": [
+          34.48133510709383,
+          1.196534410745847,
+          34.67866489290617,
+          1.623446015372557
+        ],
+        "frameKm": [
+          21.96,
+          47.523692307692315
+        ],
+        "sourceMpp": 46.134453781512605,
+        "sourceZoom": 12,
+        "feather": 0.08
+      },
+      {
+        "key": "wide",
+        "file": "/aerial/kween-wide-390.webp",
+        "bytes": 96476,
+        "jpegBytesSameQuality": 70197,
+        "quality": 70,
+        "px": [
+          560,
+          980
+        ],
+        "bounds": [
+          33.861130106330364,
+          0.15211984723858754,
+          35.29886989366963,
+          2.6672008114670405
+        ],
+        "frameKm": [
+          160,
+          280
+        ],
+        "sourceMpp": 285.7142857142857,
+        "sourceZoom": 10,
+        "feather": 0.1
+      },
+      {
+        "key": "ultra",
+        "file": "/aerial/kween-ultra-390.webp",
+        "bytes": 68492,
+        "jpegBytesSameQuality": 52731,
+        "quality": 50,
+        "px": [
+          635,
+          1100
+        ],
+        "bounds": [
+          27.840594746847103,
+          -10.216913459560184,
+          41.319405253152894,
+          12.979323012673097
+        ],
+        "frameKm": [
+          1500,
+          2600
+        ],
+        "sourceMpp": 2362.2047244094488,
+        "sourceZoom": 7,
+        "feather": 0.1
+      }
     ],
-    "frameKm": [
-      35.136,
-      21.96
-    ],
-    "sourceMpp": 19.9977233921457
-  },
-  "mobile": {
-    "file": "/aerial/kween-390.jpg",
-    "bytes": 69056,
-    "quality": 76,
-    "bounds": [
-      34.48133510709383,
-      1.196534410745847,
-      34.67866489290617,
-      1.623446015372557
-    ],
-    "frameKm": [
-      21.96,
-      47.523692307692315
-    ],
-    "sourceMpp": 46.134453781512605
-  },
-  "wideDesktop": {
-    "file": "/aerial/kween-wide-1440.jpg",
-    "bytes": 161842,
-    "quality": 70,
-    "bounds": [
-      33.50169515949554,
-      0.7361815575100684,
-      35.65830484050446,
-      2.0836234505686977
-    ],
-    "frameKm": [
-      240,
-      150
-    ],
-    "sourceMpp": 187.5
-  },
-  "wideMobile": {
-    "file": "/aerial/kween-wide-390.jpg",
-    "bytes": 70197,
-    "quality": 70,
-    "bounds": [
-      33.861130106330364,
-      0.15211984723858754,
-      35.29886989366963,
-      2.6672008114670405
-    ],
-    "frameKm": [
-      160,
-      280
-    ],
-    "sourceMpp": 285.7142857142857
+    "1440": [
+      {
+        "key": "district",
+        "file": "/aerial/kween-1440.webp",
+        "bytes": 223078,
+        "jpegBytesSameQuality": 258103,
+        "quality": 80,
+        "px": [
+          1757,
+          1098
+        ],
+        "bounds": [
+          34.42213617135016,
+          1.3113629407481473,
+          34.737863828649836,
+          1.5086328797622277
+        ],
+        "frameKm": [
+          35.136,
+          21.96
+        ],
+        "sourceMpp": 19.9977233921457,
+        "sourceZoom": 12,
+        "feather": 0.08
+      },
+      {
+        "key": "wide",
+        "file": "/aerial/kween-wide-1440.webp",
+        "bytes": 191628,
+        "jpegBytesSameQuality": 120124,
+        "quality": 58,
+        "px": [
+          1280,
+          800
+        ],
+        "bounds": [
+          33.50169515949554,
+          0.7361815575100684,
+          35.65830484050446,
+          2.0836234505686977
+        ],
+        "frameKm": [
+          240,
+          150
+        ],
+        "sourceMpp": 187.5,
+        "sourceZoom": 10,
+        "feather": 0.1
+      },
+      {
+        "key": "ultra",
+        "file": "/aerial/kween-ultra-1440.webp",
+        "bytes": 139030,
+        "jpegBytesSameQuality": 94938,
+        "quality": 42,
+        "px": [
+          1560,
+          975
+        ],
+        "bounds": [
+          27.840594746847103,
+          -2.8008697439551145,
+          41.319405253152894,
+          5.613269536561805
+        ],
+        "frameKm": [
+          1500,
+          937.5
+        ],
+        "sourceMpp": 961.5384615384615,
+        "sourceZoom": 8,
+        "feather": 0.1
+      }
+    ]
   }
 }

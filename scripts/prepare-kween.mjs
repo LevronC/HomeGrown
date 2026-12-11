@@ -1,7 +1,7 @@
 /**
- * District-scale Sentinel-2 cloudless opening over Kween.
- * EOX s2cloudless-2024, CC BY 4.0. Source tiles stay in .cache/eox.
- * The committed files are the two JPEGs and kween.json.
+ * Sentinel-2 cloudless plates over Kween for the opening and its pull-out: district, wide and ultra-wide,
+ * each centred on the rounded point. EOX s2cloudless-2024, CC BY 4.0. Source tiles stay in .cache/eox.
+ * The committed files are six feathered WebPs (three per breakpoint) and kween.json.
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -10,16 +10,14 @@ import { EARTH_CIRCUMFERENCE, KWEEN, KWEEN_OPEN_FRAME_M, mercator, lngLat } from
 
 const CLOSE_Z = 12;
 const WIDE_Z = 10;
+// Finest source zoom still at or below each ultra plate's output resolution (z8 611 m/px, z7 1222 m/px at 1.41 N).
+const ULTRA_Z = { desktop: 8, mobile: 7 };
 const LAYER = 's2cloudless-2024_3857';
 // Identifies the one-off build script; no personal contact details in outbound requests.
 const UA = 'Matchday27-Portfolio-build/1.0 (one-off image preparation; low request rate)';
 const cache = '.cache/eox';
 const margin = 1.22;
 
-function view(width, height) {
-  const mpp = KWEEN_OPEN_FRAME_M / Math.min(width, height);
-  return { mpp, widthM: width * mpp * margin, heightM: height * mpp * margin, outW: Math.round(width * margin), outH: Math.round(height * margin) };
-}
 
 function mercOf(eastM, northM) {
   const scale = EARTH_CIRCUMFERENCE * Math.cos(KWEEN[1] * Math.PI / 180);
@@ -99,112 +97,111 @@ async function tile(z, x, y) {
   return buf;
 }
 
-async function render(name, width, height) {
-  const frame = view(width, height);
-  const halfW = frame.widthM / 2;
-  const halfH = frame.heightM / 2;
-  const nw = mercOf(-halfW, halfH);
-  const se = mercOf(halfW, -halfH);
-  const west = nw[0];
-  const north = nw[1];
-  const east = se[0];
-  const south = se[1];
-  const range = tileRange(CLOSE_Z, west, north, east, south);
-  const tiles = [];
-  for (let y = range.y0; y <= range.y1; y++) {
-    for (let x = range.x0; x <= range.x1; x++) tiles.push(await tile(CLOSE_Z, x, y));
+/** Feather band per edge, as a fraction of the plate's size along that axis. */
+const FEATHER = { district: 0.08, wide: 0.1, ultra: 0.1 };
+
+/** Alpha mask: opaque centre, smoothstep fade to zero at every edge. Corners multiply both axes. */
+function featherMask(w, h, f) {
+  const mask = Buffer.alloc(w * h);
+  const bw = Math.max(1, f * w);
+  const bh = Math.max(1, f * h);
+  const s = (v) => { const t = Math.max(0, Math.min(1, v)); return t * t * (3 - 2 * t); };
+  for (let y = 0; y < h; y++) {
+    const ay = s(Math.min(y + 0.5, h - y - 0.5) / bh);
+    for (let x = 0; x < w; x++) mask[y * w + x] = Math.round(255 * ay * s(Math.min(x + 0.5, w - x - 0.5) / bw));
   }
-  const cols = range.x1 - range.x0 + 1;
-  const rows = range.y1 - range.y0 + 1;
-  const composites = [];
-  let i = 0;
-  for (let y = range.y0; y <= range.y1; y++) {
-    for (let x = range.x0; x <= range.x1; x++) {
-      composites.push({ input: tiles[i++], left: (x - range.x0) * 256, top: (y - range.y0) * 256 });
-    }
-  }
-  const sheetW = cols * 256;
-  const sheetH = rows * 256;
-  const left = Math.max(0, Math.min(sheetW - 2, Math.floor((west * range.n - range.x0) * 256)));
-  const top = Math.max(0, Math.min(sheetH - 2, Math.floor((north * range.n - range.y0) * 256)));
-  const right = Math.max(left + 1, Math.min(sheetW, Math.ceil((east * range.n - range.x0) * 256)));
-  const bottom = Math.max(top + 1, Math.min(sheetH, Math.ceil((south * range.n - range.y0) * 256)));
-  const sheetBuf = await sharp({
-    create: { width: sheetW, height: sheetH, channels: 3, background: { r: 7, g: 27, b: 36 } },
-  }).composite(composites).png().toBuffer();
-  const extracted = await sharp(sheetBuf).extract({
-    left,
-    top,
-    width: Math.max(1, right - left),
-    height: Math.max(1, bottom - top),
-  }).toBuffer();
-  let quality = 76;
-  let jpeg = await sharp(extracted).resize(frame.outW, frame.outH, { fit: 'fill' }).jpeg({ quality, mozjpeg: true }).toBuffer();
-  const cap = width < 768 ? 500_000 : 800_000;
-  while (jpeg.length > cap && quality > 52) {
-    quality -= 6;
-    jpeg = await sharp(extracted).resize(frame.outW, frame.outH, { fit: 'fill' }).jpeg({ quality, mozjpeg: true }).toBuffer();
-  }
-  const file = `public/aerial/kween-${width}.jpg`;
-  await fs.writeFile(file, jpeg);
-  const [wLon, nLat] = lngLat([west, north]);
-  const [eLon, sLat] = lngLat([east, south]);
-  console.log(name, { bytes: jpeg.length, quality, px: [frame.outW, frame.outH], km: [+(frame.widthM / 1000).toFixed(1), +(frame.heightM / 1000).toFixed(1)], tiles: tiles.length });
-  const sourceMpp = frame.widthM / frame.outW;
-  return { file: `/aerial/kween-${width}.jpg`, bytes: jpeg.length, quality, bounds: [wLon, sLat, eLon, nLat], frameKm: [frame.widthM / 1000, frame.heightM / 1000], sourceMpp };
+  return mask;
 }
 
-/** Wider pull-out plate, 150 to 300 km, compressed under the hero-adjacent byte cap. */
-async function renderWide(name, widthKm, heightKm, outW, outH, cap) {
-  const widthM = widthKm * 1000;
-  const heightM = heightKm * 1000;
+/**
+ * One georeferenced plate: Web Mercator tiles at zoom z, cropped to widthM x heightM around KWEEN,
+ * resized to outW x outH, feathered, and encoded as WebP with alpha under `cap` bytes.
+ */
+async function renderPlate({ key, bp, z, widthM, heightM, outW, outH, cap, quality: q0, minQuality }) {
   const nw = mercOf(-widthM / 2, heightM / 2);
   const se = mercOf(widthM / 2, -heightM / 2);
-  const west = nw[0], north = nw[1], east = se[0], south = se[1];
-  const range = tileRange(WIDE_Z, west, north, east, south);
-  const tiles = [];
-  for (let y = range.y0; y <= range.y1; y++) {
-    for (let x = range.x0; x <= range.x1; x++) tiles.push(await tile(WIDE_Z, x, y));
-  }
-  const cols = range.x1 - range.x0 + 1;
-  const rows = range.y1 - range.y0 + 1;
+  const [west, north] = nw;
+  const [east, south] = se;
+  const range = tileRange(z, west, north, east, south);
   const composites = [];
-  let i = 0;
   for (let y = range.y0; y <= range.y1; y++) {
     for (let x = range.x0; x <= range.x1; x++) {
-      composites.push({ input: tiles[i++], left: (x - range.x0) * 256, top: (y - range.y0) * 256 });
+      composites.push({ input: await tile(z, x, y), left: (x - range.x0) * 256, top: (y - range.y0) * 256 });
     }
   }
-  const sheetW = cols * 256;
-  const sheetH = rows * 256;
+  const sheetW = (range.x1 - range.x0 + 1) * 256;
+  const sheetH = (range.y1 - range.y0 + 1) * 256;
   const left = Math.max(0, Math.min(sheetW - 2, Math.floor((west * range.n - range.x0) * 256)));
   const top = Math.max(0, Math.min(sheetH - 2, Math.floor((north * range.n - range.y0) * 256)));
   const right = Math.max(left + 1, Math.min(sheetW, Math.ceil((east * range.n - range.x0) * 256)));
   const bottom = Math.max(top + 1, Math.min(sheetH, Math.ceil((south * range.n - range.y0) * 256)));
-  const sheetBuf = await sharp({
-    create: { width: sheetW, height: sheetH, channels: 3, background: { r: 7, g: 27, b: 36 } },
-  }).composite(composites).png().toBuffer();
-  const extracted = await sharp(sheetBuf).extract({ left, top, width: right - left, height: bottom - top }).toBuffer();
-  let quality = 70;
-  let jpeg = await sharp(extracted).resize(outW, outH, { fit: 'fill' }).jpeg({ quality, mozjpeg: true }).toBuffer();
-  while (jpeg.length > cap && quality > 40) {
-    quality -= 6;
-    jpeg = await sharp(extracted).resize(outW, outH, { fit: 'fill' }).jpeg({ quality, mozjpeg: true }).toBuffer();
+  const sheet = await sharp({ create: { width: sheetW, height: sheetH, channels: 3, background: { r: 7, g: 27, b: 36 } } })
+    .composite(composites).png().toBuffer();
+  const rgb = await sharp(sheet).extract({ left, top, width: right - left, height: bottom - top })
+    .resize(outW, outH, { fit: 'fill', kernel: 'lanczos3' }).removeAlpha().raw().toBuffer();
+  const feather = FEATHER[key];
+  const alpha = featherMask(outW, outH, feather);
+  const rgba = Buffer.alloc(outW * outH * 4);
+  for (let i = 0; i < outW * outH; i++) {
+    rgba[i * 4] = rgb[i * 3];
+    rgba[i * 4 + 1] = rgb[i * 3 + 1];
+    rgba[i * 4 + 2] = rgb[i * 3 + 2];
+    rgba[i * 4 + 3] = alpha[i];
   }
-  const file = `public/aerial/kween-wide-${name}.jpg`;
-  await fs.writeFile(file, jpeg);
+  const encode = (quality) => sharp(rgba, { raw: { width: outW, height: outH, channels: 4 } })
+    .webp({ quality, alphaQuality: 100, effort: 6, smartSubsample: true }).toBuffer();
+  let quality = q0;
+  let webp = await encode(quality);
+  while (webp.length > cap && quality > minQuality) {
+    quality -= 4;
+    webp = await encode(quality);
+  }
+  if (webp.length > cap) throw new Error(`${key} ${bp}: ${webp.length} bytes over the ${cap} cap at quality ${quality}`);
+  // Reference only: the opaque JPEG this replaces, at the same quality, for the size comparison.
+  const jpegBytes = (await sharp(rgb, { raw: { width: outW, height: outH, channels: 3 } }).jpeg({ quality, mozjpeg: true }).toBuffer()).length;
+  const name = key === 'district' ? `kween-${bp}` : `kween-${key}-${bp}`;
+  await fs.writeFile(`public/aerial/${name}.webp`, webp);
   const [wLon, nLat] = lngLat([west, north]);
   const [eLon, sLat] = lngLat([east, south]);
   const sourceMpp = widthM / outW;
-  console.log('wide', name, { bytes: jpeg.length, quality, km: [widthKm, heightKm], sourceMpp: +sourceMpp.toFixed(1), tiles: tiles.length });
-  return { file: `/aerial/kween-wide-${name}.jpg`, bytes: jpeg.length, quality, bounds: [wLon, sLat, eLon, nLat], frameKm: [widthKm, heightKm], sourceMpp };
+  const plate = {
+    key,
+    file: `/aerial/${name}.webp`,
+    bytes: webp.length,
+    jpegBytesSameQuality: jpegBytes,
+    quality,
+    px: [outW, outH],
+    bounds: [wLon, sLat, eLon, nLat],
+    frameKm: [widthM / 1000, heightM / 1000],
+    sourceMpp,
+    sourceZoom: z,
+    feather,
+  };
+  console.log(key, bp, { bytes: webp.length, jpeg: jpegBytes, quality, px: [outW, outH], km: plate.frameKm.map((v) => +v.toFixed(1)), sourceMpp: +sourceMpp.toFixed(1), tiles: composites.length });
+  return plate;
+}
+
+/** The opening frame, with a margin so the feather sits outside the first view. */
+function districtFrame(width, height) {
+  const mpp = KWEEN_OPEN_FRAME_M / Math.min(width, height);
+  const outW = Math.round(width * margin);
+  const outH = Math.round(height * margin);
+  return { widthM: width * mpp * margin, heightM: height * mpp * margin, outW, outH };
 }
 
 await fs.mkdir('public/aerial', { recursive: true });
-const desktop = await render('desktop', 1440, 900);
-const mobile = await render('mobile', 390, 844);
-const wideDesktop = await renderWide('1440', 240, 150, 1280, 800, 200_000);
-const wideMobile = await renderWide('390', 160, 280, 560, 980, 100_000);
+const plates = {
+  1440: [
+    await renderPlate({ key: 'district', bp: 1440, z: CLOSE_Z, ...districtFrame(1440, 900), cap: 226_000, quality: 84, minQuality: 52 }),
+    await renderPlate({ key: 'wide', bp: 1440, z: WIDE_Z, widthM: 240_000, heightM: 150_000, outW: 1280, outH: 800, cap: 200_000, quality: 70, minQuality: 40 }),
+    await renderPlate({ key: 'ultra', bp: 1440, z: ULTRA_Z.desktop, widthM: 1_500_000, heightM: 937_500, outW: 1560, outH: 975, cap: 150_000, quality: 66, minQuality: 30 }),
+  ],
+  390: [
+    await renderPlate({ key: 'district', bp: 390, z: CLOSE_Z, ...districtFrame(390, 844), cap: 69_000, quality: 84, minQuality: 52 }),
+    await renderPlate({ key: 'wide', bp: 390, z: WIDE_Z, widthM: 160_000, heightM: 280_000, outW: 560, outH: 980, cap: 100_000, quality: 70, minQuality: 40 }),
+    await renderPlate({ key: 'ultra', bp: 390, z: ULTRA_Z.mobile, widthM: 1_500_000, heightM: 2_600_000, outW: 635, outH: 1100, cap: 70_000, quality: 66, minQuality: 30 }),
+  ],
+};
 const metadata = {
   mosaic: 's2cloudless-2024_3857',
   tiles: `https://tiles.maps.eox.at/wmts/1.0.0/${LAYER}/default/g/{z}/{y}/{x}.jpg`,
@@ -212,10 +209,8 @@ const metadata = {
   credit: 'Sentinel-2 cloudless by EOX (contains modified Copernicus Sentinel data 2024)',
   nativeMpp: 10,
   center: KWEEN,
-  desktop,
-  mobile,
-  wideDesktop,
-  wideMobile,
+  format: 'WebP with a baked feather alpha; plates listed sharpest first',
+  plates,
 };
 await fs.writeFile('public/aerial/kween.json', JSON.stringify(metadata, null, 2) + '\n');
-console.log({ desktop: desktop.bytes, mobile: mobile.bytes, wideDesktop: wideDesktop.bytes, wideMobile: wideMobile.bytes, tilesFromCache: cached, tilesFetched: fetched });
+console.log({ tilesFromCache: cached, tilesFetched: fetched });

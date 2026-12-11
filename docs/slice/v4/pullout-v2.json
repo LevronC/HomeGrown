@@ -1,0 +1,303 @@
+{
+  "390": {
+    "pullOut": {
+      "globeMpp": 19561.95428941199,
+      "plates": [
+        {
+          "sourceMpp": 46.134453781512605,
+          "handoverMpp": 285.7142857142857,
+          "minZoom": 8.097333523370267,
+          "bands": [
+            {
+              "level": 0,
+              "minzoom": 9.727990215390133
+            },
+            {
+              "level": 1,
+              "minzoom": 8.727990215390133,
+              "maxzoom": 9.727990215390133
+            },
+            {
+              "level": 2,
+              "minzoom": 8.097333523370267,
+              "maxzoom": 8.727990215390133
+            }
+          ]
+        },
+        {
+          "sourceMpp": 285.7142857142857,
+          "handoverMpp": 2362.2047244094488,
+          "minZoom": 5.049844597588948,
+          "bands": [
+            {
+              "level": 0,
+              "minzoom": 7.097333523370268
+            },
+            {
+              "level": 1,
+              "minzoom": 6.097333523370268,
+              "maxzoom": 7.097333523370268
+            },
+            {
+              "level": 2,
+              "minzoom": 5.097333523370268,
+              "maxzoom": 6.097333523370268
+            },
+            {
+              "level": 3,
+              "minzoom": 5.049844597588948,
+              "maxzoom": 5.097333523370268
+            }
+          ]
+        },
+        {
+          "sourceMpp": 2362.2047244094488,
+          "handoverMpp": 19561.95428941199,
+          "minZoom": 2,
+          "bands": [
+            {
+              "level": 0,
+              "minzoom": 4.049844597588948
+            },
+            {
+              "level": 1,
+              "minzoom": 3.0498445975889488,
+              "maxzoom": 4.049844597588948
+            },
+            {
+              "level": 2,
+              "minzoom": 2.0498445975889488,
+              "maxzoom": 3.0498445975889488
+            },
+            {
+              "level": 3,
+              "minzoom": 2,
+              "maxzoom": 2.0498445975889488
+            }
+          ]
+        }
+      ]
+    },
+    "handovers": {
+      "district to wide": {
+        "zoom": 8.097333523370267,
+        "scrollPx": [
+          478,
+          479
+        ],
+        "layers": [
+          [
+            "ultra-0",
+            "wide-0",
+            "district-2"
+          ],
+          [
+            "ultra-0",
+            "wide-0"
+          ]
+        ],
+        "handoverStep": {
+          "mean": 10.01,
+          "max": 136
+        },
+        "controlStep": {
+          "mean": 9.91,
+          "max": 131
+        }
+      },
+      "wide to ultra": {
+        "zoom": 5.049844597588948,
+        "scrollPx": [
+          528,
+          529
+        ],
+        "layers": [
+          [
+            "ultra-0",
+            "wide-3"
+          ],
+          [
+            "ultra-0"
+          ]
+        ],
+        "handoverStep": {
+          "mean": 11.73,
+          "max": 206
+        },
+        "controlStep": {
+          "mean": 11.6,
+          "max": 211
+        }
+      },
+      "ultra to globe": {
+        "zoom": 2,
+        "scrollPx": [
+          582,
+          583
+        ],
+        "layers": [
+          [
+            "ultra-3"
+          ],
+          []
+        ],
+        "handoverStep": {
+          "mean": 13.23,
+          "max": 187
+        },
+        "controlStep": {
+          "mean": 11.68,
+          "max": 190
+        }
+      }
+    }
+  },
+  "1440": {
+    "pullOut": {
+      "globeMpp": 4890.488572352998,
+      "plates": [
+        {
+          "sourceMpp": 19.9977233921457,
+          "handoverMpp": 187.5,
+          "minZoom": 8.705016100591507,
+          "bands": [
+            {
+              "level": 0,
+              "minzoom": 10.933999022977929
+            },
+            {
+              "level": 1,
+              "minzoom": 9.933999022977929,
+              "maxzoom": 10.933999022977929
+            },
+            {
+              "level": 2,
+              "minzoom": 8.933999022977929,
+              "maxzoom": 9.933999022977929
+            },
+            {
+              "level": 3,
+              "minzoom": 8.705016100591507,
+              "maxzoom": 8.933999022977929
+            }
+          ]
+        },
+        {
+          "sourceMpp": 187.5,
+          "handoverMpp": 961.5384615384615,
+          "minZoom": 6.3465621296790315,
+          "bands": [
+            {
+              "level": 0,
+              "minzoom": 7.705016100591507
+            },
+            {
+              "level": 1,
+              "minzoom": 6.705016100591507,
+              "maxzoom": 7.705016100591507
+            },
+            {
+              "level": 2,
+              "minzoom": 6.3465621296790315,
+              "maxzoom": 6.705016100591507
+            }
+          ]
+        },
+        {
+          "sourceMpp": 961.5384615384615,
+          "handoverMpp": 4890.488572352998,
+          "minZoom": 4,
+          "bands": [
+            {
+              "level": 0,
+              "minzoom": 5.3465621296790315
+            },
+            {
+              "level": 1,
+              "minzoom": 4.3465621296790315,
+              "maxzoom": 5.3465621296790315
+            },
+            {
+              "level": 2,
+              "minzoom": 4,
+              "maxzoom": 4.3465621296790315
+            }
+          ]
+        }
+      ]
+    },
+    "handovers": {
+      "district to wide": {
+        "zoom": 8.705016100591507,
+        "scrollPx": [
+          521,
+          522
+        ],
+        "layers": [
+          [
+            "ultra-0",
+            "wide-0",
+            "district-3"
+          ],
+          [
+            "ultra-0",
+            "wide-0"
+          ]
+        ],
+        "handoverStep": {
+          "mean": 14.63,
+          "max": 183
+        },
+        "controlStep": {
+          "mean": 14.46,
+          "max": 188
+        }
+      },
+      "wide to ultra": {
+        "zoom": 6.3465621296790315,
+        "scrollPx": [
+          560,
+          561
+        ],
+        "layers": [
+          [
+            "ultra-0",
+            "wide-2"
+          ],
+          [
+            "ultra-0"
+          ]
+        ],
+        "handoverStep": {
+          "mean": 14.5,
+          "max": 215
+        },
+        "controlStep": {
+          "mean": 14.19,
+          "max": 221
+        }
+      },
+      "ultra to globe": {
+        "zoom": 4,
+        "scrollPx": [
+          602,
+          603
+        ],
+        "layers": [
+          [
+            "ultra-2"
+          ],
+          []
+        ],
+        "handoverStep": {
+          "mean": 10.89,
+          "max": 188
+        },
+        "controlStep": {
+          "mean": 9.28,
+          "max": 191
+        }
+      }
+    }
+  }
+}

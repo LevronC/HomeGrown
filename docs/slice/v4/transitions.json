@@ -1,1197 +1,1992 @@
 {
+  "build": "test-flag",
   "failures": [],
   "runs": {
     "390": [
       {
         "t": 0,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0,
-        "released": false
+        "black": 0.000012152144853566655,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0001093693036820999
+        }
       },
       {
         "t": 0.005555555555555556,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.011111111111111112,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0001336735933892332
+        }
       },
       {
         "t": 0.016666666666666666,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0,
-        "released": false
+        "black": 0.000012152144853566655,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.022222222222222223,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.027777777777777776,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.03333333333333333,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.03888888888888889,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.044444444444444446,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.05,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.05555555555555555,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.06111111111111111,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.06666666666666667,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.07222222222222222,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.07777777777777778,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0001093693036820999
+        }
       },
       {
         "t": 0.08333333333333333,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0001093693036820999
+        }
       },
       {
         "t": 0.08888888888888889,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00024304289707133308
+        }
       },
       {
         "t": 0.09444444444444444,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0,
-        "released": false
-      },
-      {
-        "t": 0.1,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.0037793170494592296,
-        "released": false
-      },
-      {
-        "t": 0.10555555555555556,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00006076072426783327,
-        "black": 0.3662291894519383,
-        "released": false
-      },
-      {
-        "t": 0.1111111111111111,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00002430428970713331,
-        "black": 0.7774699234414875,
-        "released": false
-      },
-      {
-        "t": 0.11666666666666667,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.8767164904605663,
-        "released": false
-      },
-      {
-        "t": 0.12222222222222222,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.000012152144853566655,
-        "black": 0.8921983230040103,
-        "released": false
-      },
-      {
-        "t": 0.12777777777777777,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.000012152144853566655,
-        "black": 0.893352776765099,
-        "released": false
-      },
-      {
-        "t": 0.13333333333333333,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00002430428970713331,
-        "black": 0.8961234657917122,
-        "released": false
-      },
-      {
-        "t": 0.1388888888888889,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00002430428970713331,
-        "black": 0.8995868270749787,
-        "released": false
-      },
-      {
-        "t": 0.14444444444444443,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00007291286912139993,
-        "black": 0.9025884068538097,
-        "released": false
-      },
-      {
-        "t": 0.15,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00006076072426783327,
-        "black": 0.9046785757686232,
-        "released": false
-      },
-      {
-        "t": 0.15555555555555556,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00003645643456069996,
-        "black": 0.9055899866326407,
-        "released": false
-      },
-      {
-        "t": 0.16111111111111112,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00002430428970713331,
-        "black": 0.9055170737635193,
-        "released": false
-      },
-      {
-        "t": 0.16666666666666666,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00004860857941426662,
-        "black": 0.9040831206707984,
-        "released": false
-      },
-      {
-        "t": 0.17222222222222222,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00003645643456069996,
-        "black": 0.9016648438449386,
-        "released": false
-      },
-      {
-        "t": 0.17777777777777778,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00006076072426783327,
-        "black": 0.8980192003888686,
-        "released": false
-      },
-      {
-        "t": 0.18333333333333332,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00004860857941426662,
-        "black": 0.8921618665694495,
-        "released": false
-      },
-      {
-        "t": 0.18888888888888888,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00007291286912139993,
-        "black": 0.8840199295175598,
-        "released": false
-      },
-      {
-        "t": 0.19444444444444445,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.8721472839956252,
-        "released": false
-      },
-      {
-        "t": 0.2,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00006076072426783327,
-        "black": 0.8569206464941063,
-        "released": false
-      },
-      {
-        "t": 0.20555555555555555,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00009721715882853324,
-        "black": 0.8358366751731681,
-        "released": false
-      },
-      {
-        "t": 0.2111111111111111,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00006076072426783327,
-        "black": 0.809478672985782,
-        "released": false
-      },
-      {
-        "t": 0.21666666666666667,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00007291286912139993,
-        "black": 0.774200996475878,
-        "released": false
-      },
-      {
-        "t": 0.2222222222222222,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00009721715882853324,
-        "black": 0.7310730343905699,
-        "released": false
-      },
-      {
-        "t": 0.22777777777777777,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.0001093693036820999,
-        "black": 0.6755134281200632,
-        "released": false
-      },
-      {
-        "t": 0.23333333333333334,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00006076072426783327,
-        "black": 0.612589622068295,
-        "released": false
-      },
-      {
-        "t": 0.2388888888888889,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00014582573824279985,
-        "black": 0.5513671162960262,
-        "released": false
-      },
-      {
-        "t": 0.24444444444444444,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.0001093693036820999,
-        "black": 0.4924170616113744,
-        "released": false
-      },
-      {
-        "t": 0.25,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00004860857941426662,
-        "black": 0.4313282294324948,
-        "released": false
-      },
-      {
-        "t": 0.25555555555555554,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.000012152144853566655,
-        "black": 0.3726698262243286,
-        "released": false
-      },
-      {
-        "t": 0.2611111111111111,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00004860857941426662,
-        "black": 0.31605298335156157,
-        "released": false
-      },
-      {
-        "t": 0.26666666666666666,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00006076072426783327,
-        "black": 0.26134402722080446,
-        "released": false
-      },
-      {
-        "t": 0.2722222222222222,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00002430428970713331,
-        "black": 0.21286912139992709,
-        "released": false
-      },
-      {
-        "t": 0.2777777777777778,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00006076072426783327,
-        "black": 0.16936444282415847,
-        "released": false
-      },
-      {
-        "t": 0.2833333333333333,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00003645643456069996,
-        "black": 0.1343298092113258,
-        "released": false
-      },
-      {
-        "t": 0.28888888888888886,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00008506501397496658,
-        "black": 0.10611252886134402,
-        "released": false
-      },
-      {
-        "t": 0.29444444444444445,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00009721715882853324,
-        "black": 0.08620731559120184,
-        "released": false
-      },
-      {
-        "t": 0.3,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.0001093693036820999,
-        "black": 0.07236602260298942,
-        "released": false
-      },
-      {
-        "t": 0.3055555555555556,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.0001336735933892332,
-        "black": 0.06390812978490704,
-        "released": false
-      },
-      {
-        "t": 0.3111111111111111,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.0001093693036820999,
-        "black": 0.05728521083971321,
-        "released": false
-      },
-      {
-        "t": 0.31666666666666665,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00008506501397496658,
-        "black": 0.048559970834852355,
-        "released": false
-      },
-      {
-        "t": 0.32222222222222224,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00014582573824279985,
-        "black": 0.033454854781869,
-        "released": false
-      },
-      {
-        "t": 0.3277777777777778,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00017013002794993317,
-        "black": 0.01729250212662535,
-        "released": false
-      },
-      {
-        "t": 0.3333333333333333,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.00017013002794993317,
-        "black": 0.0049337708105480615,
-        "released": false
-      },
-      {
-        "t": 0.3388888888888889,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.0001822821728034998,
-        "black": 0.003840077773727063,
-        "released": false
-      },
-      {
-        "t": 0.34444444444444444,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.0001336735933892332,
-        "black": 0.004970227245108762,
-        "released": false
-      },
-      {
-        "t": 0.35,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0.000012152144853566655,
-        "black": 0.00635557175841536,
-        "released": false
-      },
-      {
-        "t": 0.35555555555555557,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.007983959168793292,
-        "released": false
-      },
-      {
-        "t": 0.3611111111111111,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.011204277554988455,
-        "released": false
-      },
-      {
-        "t": 0.36666666666666664,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.013865597277919552,
-        "released": false
-      },
-      {
-        "t": 0.37222222222222223,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.015700571150808116,
-        "released": false
-      },
-      {
-        "t": 0.37777777777777777,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.013014947138169888,
-        "released": false
-      },
-      {
-        "t": 0.38333333333333336,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.005687203791469194,
-        "released": false
-      },
-      {
-        "t": 0.3888888888888889,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.0017256045692064649,
-        "released": false
-      },
-      {
-        "t": 0.39444444444444443,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.002041560335399198,
-        "released": false
-      },
-      {
-        "t": 0.4,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.0033175355450236967,
-        "released": false
-      },
-      {
-        "t": 0.40555555555555556,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.0032567748207558635,
-        "released": false
-      },
-      {
-        "t": 0.4111111111111111,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.0031960140964880303,
-        "released": false
-      },
-      {
-        "t": 0.4166666666666667,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.0031960140964880303,
-        "released": false
-      },
-      {
-        "t": 0.4222222222222222,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.0032081662413415966,
-        "released": false
-      },
-      {
-        "t": 0.42777777777777776,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.0030623405030987968,
-        "released": false
-      },
-      {
-        "t": 0.43333333333333335,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.00308664479280593,
-        "released": false
-      },
-      {
-        "t": 0.4388888888888889,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.002782841171466764,
-        "released": false
-      },
-      {
-        "t": 0.4444444444444444,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.0024425811155668977,
-        "released": false
-      },
-      {
-        "t": 0.45,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.0006076072426783327,
-        "released": false
-      },
-      {
-        "t": 0.45555555555555555,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.0004253250698748329,
-        "released": false
-      },
-      {
-        "t": 0.46111111111111114,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.00038886863531413296,
-        "released": false
-      },
-      {
-        "t": 0.4666666666666667,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.00007291286912139993,
-        "released": false
-      },
-      {
-        "t": 0.4722222222222222,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.000012152144853566655,
-        "released": false
-      },
-      {
-        "t": 0.4777777777777778,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.00008506501397496658,
-        "released": false
-      },
-      {
-        "t": 0.48333333333333334,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.0001336735933892332,
-        "released": false
-      },
-      {
-        "t": 0.4888888888888889,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.000012152144853566655,
-        "released": false
-      },
-      {
-        "t": 0.49444444444444446,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0,
-        "released": false
-      },
-      {
-        "t": 0.5,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.00002430428970713331,
-        "released": false
-      },
-      {
-        "t": 0.5055555555555555,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.00003645643456069996,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0003038036213391664
+        }
+      },
+      {
+        "t": 0.1,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00046178150443553287
+        }
+      },
+      {
+        "t": 0.10555555555555556,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00006076072426783327,
+        "black": 0.3660833637136955,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00004860857941426662,
+          "black": 0.0001093693036820999
+        }
+      },
+      {
+        "t": 0.1111111111111111,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00002430428970713331,
+        "black": 0.7774699234414875,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
+      },
+      {
+        "t": 0.11666666666666667,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.8767164904605663,
+        "released": false,
+        "screenshot": {
+          "paper": 0.000012152144853566655,
+          "black": 0.0001093693036820999
+        }
+      },
+      {
+        "t": 0.12222222222222222,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000012152144853566655,
+        "black": 0.8921983230040103,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00002430428970713331,
+          "black": 0.00009721715882853324
+        }
+      },
+      {
+        "t": 0.12777777777777777,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000012152144853566655,
+        "black": 0.893352776765099,
+        "released": false,
+        "screenshot": {
+          "paper": 0.000012152144853566655,
+          "black": 0.00009721715882853324
+        }
+      },
+      {
+        "t": 0.13333333333333333,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00002430428970713331,
+        "black": 0.8961234657917122,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00003645643456069996,
+          "black": 0.00009721715882853324
+        }
+      },
+      {
+        "t": 0.1388888888888889,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00002430428970713331,
+        "black": 0.8995868270749787,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00004860857941426662,
+          "black": 0.00009721715882853324
+        }
+      },
+      {
+        "t": 0.14444444444444443,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00007291286912139993,
+        "black": 0.9025884068538097,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00004860857941426662,
+          "black": 0.00009721715882853324
+        }
+      },
+      {
+        "t": 0.15,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00006076072426783327,
+        "black": 0.9046785757686232,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00003645643456069996,
+          "black": 0.00009721715882853324
+        }
+      },
+      {
+        "t": 0.15555555555555556,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00003645643456069996,
+        "black": 0.9055899866326407,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00006076072426783327,
+          "black": 0.00009721715882853324
+        }
+      },
+      {
+        "t": 0.16111111111111112,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00002430428970713331,
+        "black": 0.9055170737635193,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00007291286912139993,
+          "black": 0.00009721715882853324
+        }
+      },
+      {
+        "t": 0.16666666666666666,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00004860857941426662,
+        "black": 0.9040831206707984,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00006076072426783327,
+          "black": 0.00009721715882853324
+        }
+      },
+      {
+        "t": 0.17222222222222222,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00003645643456069996,
+        "black": 0.9016648438449386,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00004860857941426662,
+          "black": 0.00009721715882853324
+        }
+      },
+      {
+        "t": 0.17777777777777778,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00006076072426783327,
+        "black": 0.8980192003888686,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00004860857941426662,
+          "black": 0.00009721715882853324
+        }
+      },
+      {
+        "t": 0.18333333333333332,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00004860857941426662,
+        "black": 0.8921618665694495,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00004860857941426662,
+          "black": 0.00009721715882853324
+        }
+      },
+      {
+        "t": 0.18888888888888888,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00007291286912139993,
+        "black": 0.8840199295175598,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00006076072426783327,
+          "black": 0.00009721715882853324
+        }
+      },
+      {
+        "t": 0.19444444444444445,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.8721472839956252,
+        "released": false,
+        "screenshot": {
+          "paper": 0.0001822821728034998,
+          "black": 0.00009721715882853324
+        }
+      },
+      {
+        "t": 0.2,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00006076072426783327,
+        "black": 0.8569206464941063,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00004860857941426662,
+          "black": 0.00009721715882853324
+        }
+      },
+      {
+        "t": 0.20555555555555555,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00009721715882853324,
+        "black": 0.8358366751731681,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00002430428970713331,
+          "black": 0.00009721715882853324
+        }
+      },
+      {
+        "t": 0.2111111111111111,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00006076072426783327,
+        "black": 0.809478672985782,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00008506501397496658,
+          "black": 0.00009721715882853324
+        }
+      },
+      {
+        "t": 0.21666666666666667,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00007291286912139993,
+        "black": 0.774200996475878,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00006076072426783327,
+          "black": 0.00009721715882853324
+        }
+      },
+      {
+        "t": 0.2222222222222222,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00009721715882853324,
+        "black": 0.7310730343905699,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00008506501397496658,
+          "black": 0.00009721715882853324
+        }
+      },
+      {
+        "t": 0.22777777777777777,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0001093693036820999,
+        "black": 0.6755134281200632,
+        "released": false,
+        "screenshot": {
+          "paper": 0.0001093693036820999,
+          "black": 0.0001093693036820999
+        }
+      },
+      {
+        "t": 0.23333333333333334,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00006076072426783327,
+        "black": 0.612589622068295,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00012152144853566654,
+          "black": 0.0001093693036820999
+        }
+      },
+      {
+        "t": 0.2388888888888889,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00014582573824279985,
+        "black": 0.5513671162960262,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00009721715882853324,
+          "black": 0.0001579778830963665
+        }
+      },
+      {
+        "t": 0.24444444444444444,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0001093693036820999,
+        "black": 0.4924170616113744,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00009721715882853324,
+          "black": 0.000315955766192733
+        }
+      },
+      {
+        "t": 0.25,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00004860857941426662,
+        "black": 0.4313282294324948,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00012152144853566654,
+          "black": 0.00032810791104629966
+        }
+      },
+      {
+        "t": 0.25555555555555554,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000012152144853566655,
+        "black": 0.3726698262243286,
+        "released": false,
+        "screenshot": {
+          "paper": 0.000012152144853566655,
+          "black": 0.0004374772147283996
+        }
+      },
+      {
+        "t": 0.2611111111111111,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00004860857941426662,
+        "black": 0.31605298335156157,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00004860857941426662,
+          "black": 0.0006562158220925993
+        }
+      },
+      {
+        "t": 0.26666666666666666,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00006076072426783327,
+        "black": 0.26134402722080446,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00003645643456069996,
+          "black": 0.0011301494713816989
+        }
+      },
+      {
+        "t": 0.2722222222222222,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00002430428970713331,
+        "black": 0.21286912139992709,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00002430428970713331,
+          "black": 0.001373192368453032
+        }
+      },
+      {
+        "t": 0.2777777777777778,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00006076072426783327,
+        "black": 0.16936444282415847,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00003645643456069996,
+          "black": 0.0015554745412565318
+        }
+      },
+      {
+        "t": 0.2833333333333333,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00003645643456069996,
+        "black": 0.1343298092113258,
+        "released": false,
+        "screenshot": {
+          "paper": 0.0001093693036820999,
+          "black": 0.0017377567140600316
+        }
+      },
+      {
+        "t": 0.28888888888888886,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00008506501397496658,
+        "black": 0.10611252886134402,
+        "released": false,
+        "screenshot": {
+          "paper": 0.0001093693036820999,
+          "black": 0.0022602989427633977
+        }
+      },
+      {
+        "t": 0.29444444444444445,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00009721715882853324,
+        "black": 0.08620731559120184,
+        "released": false,
+        "screenshot": {
+          "paper": 0.0001093693036820999,
+          "black": 0.002284603232470531
+        }
+      },
+      {
+        "t": 0.3,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0001093693036820999,
+        "black": 0.07236602260298942,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00012152144853566654,
+          "black": 0.002491189694981164
+        }
+      },
+      {
+        "t": 0.3055555555555556,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0001336735933892332,
+        "black": 0.06390812978490704,
+        "released": false,
+        "screenshot": {
+          "paper": 0.0001336735933892332,
+          "black": 0.0024425811155668977
+        }
+      },
+      {
+        "t": 0.3111111111111111,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0001093693036820999,
+        "black": 0.05728521083971321,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00014582573824279985,
+          "black": 0.0025884068538096975
+        }
+      },
+      {
+        "t": 0.31666666666666665,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00008506501397496658,
+        "black": 0.048559970834852355,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00019443431765706648,
+          "black": 0.0027220804471989306
+        }
+      },
+      {
+        "t": 0.32222222222222224,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00014582573824279985,
+        "black": 0.033454854781869,
+        "released": false,
+        "screenshot": {
+          "paper": 0.0001336735933892332,
+          "black": 0.0028679061854417305
+        }
+      },
+      {
+        "t": 0.3277777777777778,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00017013002794993317,
+        "black": 0.01729250212662535,
+        "released": false,
+        "screenshot": {
+          "paper": 0.0001822821728034998,
+          "black": 0.0030015797788309636
+        }
+      },
+      {
+        "t": 0.3333333333333333,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.00017013002794993317,
+        "black": 0.0049337708105480615,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00014582573824279985,
+          "black": 0.003584882731802163
+        }
+      },
+      {
+        "t": 0.3388888888888889,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0001822821728034998,
+        "black": 0.003840077773727063,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00014582573824279985,
+          "black": 0.004204642119334062
+        }
+      },
+      {
+        "t": 0.34444444444444444,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.0001336735933892332,
+        "black": 0.004970227245108762,
+        "released": false,
+        "screenshot": {
+          "paper": 0.0001336735933892332,
+          "black": 0.005274030866447928
+        }
+      },
+      {
+        "t": 0.35,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0.000012152144853566655,
+        "black": 0.00635557175841536,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00002430428970713331,
+          "black": 0.006416332482683193
+        }
+      },
+      {
+        "t": 0.35555555555555557,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.007983959168793292,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00803256774820756
+        }
+      },
+      {
+        "t": 0.3611111111111111,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.011204277554988455,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.01144732045205979
+        }
+      },
+      {
+        "t": 0.36666666666666664,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.013865597277919552,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.014375987361769352
+        }
+      },
+      {
+        "t": 0.37222222222222223,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.015700571150808116,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.016368939117754285
+        }
+      },
+      {
+        "t": 0.37777777777777777,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.013014947138169888,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.012942034269048486
+        }
+      },
+      {
+        "t": 0.38333333333333336,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.005687203791469194,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.007546481954064892
+        }
+      },
+      {
+        "t": 0.3888888888888889,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0017256045692064649,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.004180337829626929
+        }
+      },
+      {
+        "t": 0.39444444444444443,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.002041560335399198,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.005747964515737027
+        }
+      },
+      {
+        "t": 0.4,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0033175355450236967,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.009758172317414023
+        }
+      },
+      {
+        "t": 0.40555555555555556,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0032567748207558635,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.010912626078502855
+        }
+      },
+      {
+        "t": 0.4111111111111111,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0031960140964880303,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.011386559727791956
+        }
+      },
+      {
+        "t": 0.4166666666666667,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0031960140964880303,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.01013488880787459
+        }
+      },
+      {
+        "t": 0.4222222222222222,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0032081662413415966,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.009527281565196256
+        }
+      },
+      {
+        "t": 0.42777777777777776,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0030623405030987968,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.008798152873982258
+        }
+      },
+      {
+        "t": 0.43333333333333335,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.00308664479280593,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.008567262121764492
+        }
+      },
+      {
+        "t": 0.4388888888888889,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.002782841171466764,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.007607242678332726
+        }
+      },
+      {
+        "t": 0.4444444444444444,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0024425811155668977,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.006088224571636894
+        }
+      },
+      {
+        "t": 0.45,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0006076072426783327,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0017499088589135983
+        }
+      },
+      {
+        "t": 0.45555555555555555,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0004253250698748329,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0013124316441851986
+        }
+      },
+      {
+        "t": 0.46111111111111114,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.00038886863531413296,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0014339530927208652
+        }
+      },
+      {
+        "t": 0.4666666666666667,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.00007291286912139993,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0005103900838497995
+        }
+      },
+      {
+        "t": 0.4722222222222222,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.000012152144853566655,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0001093693036820999
+        }
+      },
+      {
+        "t": 0.4777777777777778,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.00008506501397496658,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00027949933163203303
+        }
+      },
+      {
+        "t": 0.48333333333333334,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0001336735933892332,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00025519504192489975
+        }
+      },
+      {
+        "t": 0.4888888888888889,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.000012152144853566655,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0001579778830963665
+        }
+      },
+      {
+        "t": 0.49444444444444446,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0001579778830963665
+        }
+      },
+      {
+        "t": 0.5,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.00002430428970713331,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0001822821728034998
+        }
+      },
+      {
+        "t": 0.5055555555555555,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.00003645643456069996,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00041317292502126624
+        }
       },
       {
         "t": 0.5111111111111111,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.00009721715882853324,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.000315955766192733
+        }
       },
       {
         "t": 0.5166666666666667,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.0001093693036820999,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0004253250698748329
+        }
       },
       {
         "t": 0.5222222222222223,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.00012152144853566654,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0003645643456069996
+        }
       },
       {
         "t": 0.5277777777777778,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000012152144853566655,
         "black": 0.0001336735933892332,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0003038036213391664
+        }
       },
       {
         "t": 0.5333333333333333,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.0001336735933892332,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00034026005589986633
+        }
       },
       {
         "t": 0.5388888888888889,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.0001336735933892332,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0004374772147283996
+        }
       },
       {
         "t": 0.5444444444444444,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.00023089075221776644,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0005103900838497995
+        }
       },
       {
         "t": 0.55,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.00014582573824279985,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0005468465184104995
+        }
       },
       {
         "t": 0.5555555555555556,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.0001579778830963665,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0005833029529711994
+        }
       },
       {
         "t": 0.5611111111111111,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.00020658646251063312,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0005589986632640661
+        }
       },
       {
         "t": 0.5666666666666667,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.00024304289707133308,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0006197593875318994
+        }
       },
       {
         "t": 0.5722222222222222,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.00004860857941426662,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0003767164904605663
+        }
       },
       {
         "t": 0.5777777777777777,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.5833333333333334,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.5888888888888889,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.5944444444444444,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.6,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.6055555555555555,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.6111111111111112,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.6166666666666667,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.6222222222222222,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.6277777777777778,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.6333333333333333,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.6388888888888888,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.6444444444444445,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.65,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.6555555555555556,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.6611111111111111,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
-        "paper": 0,
+        "paper": 0.000012152144853566655,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.6666666666666666,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.6722222222222223,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.6777777777777778,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000012152144853566655,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.6833333333333333,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.6888888888888889,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.6944444444444444,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
+      },
+      {
+        "t": 0.7,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
+      },
+      {
+        "t": 0.7055555555555556,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
+      },
+      {
+        "t": 0.7111111111111111,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
+      },
+      {
+        "t": 0.7166666666666667,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000012152144853566655,
         "black": 0,
-        "released": false
-      },
-      {
-        "t": 0.7,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0,
-        "released": false
-      },
-      {
-        "t": 0.7055555555555556,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0,
-        "released": false
-      },
-      {
-        "t": 0.7111111111111111,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0,
-        "released": false
-      },
-      {
-        "t": 0.7166666666666667,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.7222222222222222,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 2,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.7277777777777777,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009721715882853324
+        }
       },
       {
         "t": 0.7333333333333333,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -1202,10 +1997,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.00007291286912139993,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.7388888888888889,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -1216,10 +2017,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.00002430428970713331,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.7444444444444445,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -1230,10 +2037,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.00014582573824279985,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.75,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -1244,10 +2057,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.00014582573824279985,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.7555555555555555,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -1258,10 +2077,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.00019443431765706648,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.7611111111111111,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -1272,10 +2097,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.00032810791104629966,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.7666666666666667,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -1286,10 +2117,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.00014582573824279985,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.7722222222222223,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -1300,10 +2137,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.0002673471867784664,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.7777777777777778,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -1314,10 +2157,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.00032810791104629966,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.7833333333333333,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -1328,10 +2177,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.00032810791104629966,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.7888888888888889,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -1342,10 +2197,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.00023089075221776644,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.7944444444444444,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -1356,10 +2217,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.00041317292502126624,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.8,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -1370,10 +2237,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.0004374772147283996,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.8055555555555556,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -1384,10 +2257,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.0005225422287033661,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.8111111111111111,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -1398,10 +2277,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.0005833029529711994,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.8166666666666667,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -1412,10 +2297,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.0007534329809211326,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.8222222222222222,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -1426,10 +2317,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.0007169765463604326,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.8277777777777777,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -1440,10 +2337,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.001190910195649532,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.8333333333333334,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -1454,10 +2357,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.0012030623405030988,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.8388888888888889,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -1468,10 +2377,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.0017499088589135983,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.8444444444444444,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -1482,10 +2397,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.0015554745412565318,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.85,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -1496,10 +2417,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.002296755377324098,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.8555555555555555,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -1510,10 +2437,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.0019078867420099647,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.8611111111111112,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1527,10 +2460,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.002248146797909831,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.8666666666666667,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1544,10 +2483,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.002564102564102564,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.8722222222222222,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1561,10 +2506,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.0030015797788309636,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.8777777777777778,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1578,10 +2529,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.00323247053104873,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.8833333333333333,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1595,10 +2552,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.0031352533722201967,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.8888888888888888,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1612,10 +2575,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.002746384736906064,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.8944444444444445,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1629,10 +2598,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.001020780167699599,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.9,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1646,10 +2621,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.0001822821728034998,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.9055555555555556,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1663,10 +2644,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.0001093693036820999,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.9111111111111111,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1680,10 +2667,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.0002187386073641998,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.9166666666666666,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1697,10 +2690,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.00014582573824279985,
+          "black": 0.00009721715882853324
         }
       },
       {
         "t": 0.9222222222222223,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1714,10 +2713,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.0001336735933892332,
+          "black": 0.0001336735933892332
         }
       },
       {
         "t": 0.9277777777777778,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1731,10 +2736,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.0002673471867784664,
+          "black": 0.0001336735933892332
         }
       },
       {
         "t": 0.9333333333333333,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1748,10 +2759,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.0048851622311337954,
+          "black": 0.0001336735933892332
         }
       },
       {
         "t": 0.9388888888888889,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1765,10 +2782,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.010402235994653057,
+          "black": 0.0001336735933892332
         }
       },
       {
         "t": 0.9444444444444444,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1782,10 +2805,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.015092963908129784,
+          "black": 0.009855389476242557
         }
       },
       {
         "t": 0.95,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1799,10 +2828,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.016502612711143515,
+          "black": 0.009831085186535424
         }
       },
       {
         "t": 0.9555555555555556,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1816,10 +2851,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.017414023575161017,
+          "black": 0.009831085186535424
         }
       },
       {
         "t": 0.9611111111111111,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1833,10 +2874,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.020099647587799245,
+          "black": 0.009831085186535424
         }
       },
       {
         "t": 0.9666666666666667,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1850,10 +2897,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.046518410499453156,
+          "black": 0.009831085186535424
         }
       },
       {
         "t": 0.9722222222222222,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1867,10 +2920,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.1884068538096974,
+          "black": 0.010049823793899623
         }
       },
       {
         "t": 0.9777777777777777,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1884,10 +2943,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.20004860857941426,
+          "black": 0.00998906306963179
         }
       },
       {
         "t": 0.9833333333333333,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1901,10 +2966,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.1997812613926358,
+          "black": 0.009964758779924657
         }
       },
       {
         "t": 0.9888888888888889,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1918,10 +2989,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.19973265281322153,
+          "black": 0.009976910924778223
         }
       },
       {
         "t": 0.9944444444444445,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1935,10 +3012,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.19973265281322153,
+          "black": 0.009976910924778223
         }
       },
       {
         "t": 1,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -1952,1214 +3035,2018 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.19973265281322153,
+          "black": 0.009976910924778223
         }
       }
     ],
     "1440": [
       {
         "t": 0,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.0000030864197530864196,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00007716049382716049
+        }
       },
       {
         "t": 0.005555555555555556,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.000006172839506172839,
-        "released": false
-      },
-      {
-        "t": 0.011111111111111112,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.0000030864197530864196,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00013271604938271605
+        }
+      },
+      {
+        "t": 0.011111111111111112,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0000030864197530864196,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009876543209876543
+        }
       },
       {
         "t": 0.016666666666666666,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.000006172839506172839,
-        "released": false
+        "black": 0.000018518518518518518,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00013271604938271605
+        }
       },
       {
         "t": 0.022222222222222223,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0,
-        "released": false
-      },
-      {
-        "t": 0.027777777777777776,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.000009259259259259259,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009876543209876543
+        }
+      },
+      {
+        "t": 0.027777777777777776,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.000009259259259259259,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0001234567901234568
+        }
       },
       {
         "t": 0.03333333333333333,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.0000030864197530864196,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00012037037037037037
+        }
       },
       {
         "t": 0.03888888888888889,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0,
-        "released": false
-      },
-      {
-        "t": 0.044444444444444446,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.0000030864197530864196,
-        "released": false
-      },
-      {
-        "t": 0.05,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0.0000030864197530864196,
-        "released": false
-      },
-      {
-        "t": 0.05555555555555555,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.000006172839506172839,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009567901234567901
+        }
       },
       {
-        "t": 0.06111111111111111,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0,
-        "released": false
-      },
-      {
-        "t": 0.06666666666666667,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0,
-        "released": false
-      },
-      {
-        "t": 0.07222222222222222,
-        "contexts": 1,
-        "peak": 1,
-        "mapVisible": true,
-        "paper": 0,
-        "black": 0,
-        "released": false
-      },
-      {
-        "t": 0.07777777777777778,
+        "t": 0.044444444444444446,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.0000030864197530864196,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00007716049382716049
+        }
+      },
+      {
+        "t": 0.05,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0000030864197530864196,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00008333333333333333
+        }
+      },
+      {
+        "t": 0.05555555555555555,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.000006172839506172839,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00006481481481481482
+        }
+      },
+      {
+        "t": 0.06111111111111111,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.0000030864197530864196,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00008641975308641975
+        }
+      },
+      {
+        "t": 0.06666666666666667,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.000009259259259259259,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00007098765432098765
+        }
+      },
+      {
+        "t": 0.07222222222222222,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.000009259259259259259,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00011728395061728395
+        }
+      },
+      {
+        "t": 0.07777777777777778,
+        "preserve": true,
+        "stadiumShown": false,
+        "contexts": 1,
+        "peak": 1,
+        "mapVisible": true,
+        "paper": 0,
+        "black": 0.000006172839506172839,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009876543209876543
+        }
       },
       {
         "t": 0.08333333333333333,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00009567901234567901
+        }
       },
       {
         "t": 0.08888888888888889,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00005246913580246914
+        }
       },
       {
         "t": 0.09444444444444444,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00042901234567901237
+        }
       },
       {
         "t": 0.1,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.0009382716049382716,
-        "released": false
+        "black": 0.000009259259259259259,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0008641975308641976
+        }
       },
       {
         "t": 0.10555555555555556,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000024691358024691357,
-        "black": 0.36492901234567904,
-        "released": false
+        "black": 0.36491666666666667,
+        "released": false,
+        "screenshot": {
+          "paper": 0.000024691358024691357,
+          "black": 0.0023888888888888887
+        }
       },
       {
         "t": 0.1111111111111111,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000024691358024691357,
         "black": 0.7826697530864197,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.000024691358024691357,
+          "black": 0.00011111111111111112
+        }
       },
       {
         "t": 0.11666666666666667,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000012345679012345678,
         "black": 0.8773641975308641,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.000012345679012345678,
+          "black": 0.00009259259259259259
+        }
       },
       {
         "t": 0.12222222222222222,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000009259259259259259,
         "black": 0.8916851851851851,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.000009259259259259259,
+          "black": 0.00006790123456790123
+        }
       },
       {
         "t": 0.12777777777777777,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000006172839506172839,
         "black": 0.8938981481481482,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.000006172839506172839,
+          "black": 0.00008641975308641975
+        }
       },
       {
         "t": 0.13333333333333333,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000021604938271604937,
         "black": 0.8993518518518518,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.000021604938271604937,
+          "black": 0.00005864197530864198
+        }
       },
       {
         "t": 0.1388888888888889,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000021604938271604937,
         "black": 0.9065895061728395,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.000021604938271604937,
+          "black": 0.00005246913580246914
+        }
       },
       {
         "t": 0.14444444444444443,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000024691358024691357,
         "black": 0.9130401234567901,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.000024691358024691357,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.15,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000018518518518518518,
         "black": 0.9176944444444445,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.000018518518518518518,
+          "black": 0.00005246913580246914
+        }
       },
       {
         "t": 0.15555555555555556,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.0000154320987654321,
         "black": 0.91975,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.0000154320987654321,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.16111111111111112,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.0000154320987654321,
         "black": 0.9200925925925926,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.0000154320987654321,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.16666666666666666,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.00002777777777777778,
         "black": 0.9191141975308642,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.00002777777777777778,
+          "black": 0.00005246913580246914
+        }
       },
       {
         "t": 0.17222222222222222,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000018518518518518518,
         "black": 0.9175586419753087,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.000018518518518518518,
+          "black": 0.00005555555555555556
+        }
       },
       {
         "t": 0.17777777777777778,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000021604938271604937,
         "black": 0.9150524691358025,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.000021604938271604937,
+          "black": 0.00005246913580246914
+        }
       },
       {
         "t": 0.18333333333333332,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000024691358024691357,
         "black": 0.9111234567901234,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.000024691358024691357,
+          "black": 0.00005246913580246914
+        }
       },
       {
         "t": 0.18888888888888888,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000018518518518518518,
         "black": 0.9056296296296297,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.000018518518518518518,
+          "black": 0.00005246913580246914
+        }
       },
       {
         "t": 0.19444444444444445,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000024691358024691357,
         "black": 0.8979104938271605,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.000024691358024691357,
+          "black": 0.00005246913580246914
+        }
       },
       {
         "t": 0.2,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000043209876543209875,
         "black": 0.888141975308642,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.000043209876543209875,
+          "black": 0.00005555555555555556
+        }
       },
       {
         "t": 0.20555555555555555,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000024691358024691357,
         "black": 0.8750864197530864,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.000024691358024691357,
+          "black": 0.00005864197530864198
+        }
       },
       {
         "t": 0.2111111111111111,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.0000308641975308642,
         "black": 0.8589783950617284,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.0000308641975308642,
+          "black": 0.00005555555555555556
+        }
       },
       {
         "t": 0.21666666666666667,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000046296296296296294,
         "black": 0.8383950617283951,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.000046296296296296294,
+          "black": 0.00006481481481481482
+        }
       },
       {
         "t": 0.2222222222222222,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000043209876543209875,
         "black": 0.8139166666666666,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.000043209876543209875,
+          "black": 0.00006790123456790123
+        }
       },
       {
         "t": 0.22777777777777777,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.00005555555555555556,
         "black": 0.7835648148148148,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.00005555555555555556,
+          "black": 0.00005555555555555556
+        }
       },
       {
         "t": 0.23333333333333334,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.00004938271604938271,
         "black": 0.7486882716049382,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.00004938271604938271,
+          "black": 0.00009567901234567901
+        }
       },
       {
         "t": 0.2388888888888889,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000040123456790123456,
         "black": 0.7071728395061728,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.000040123456790123456,
+          "black": 0.00012962962962962963
+        }
       },
       {
         "t": 0.24444444444444444,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.00004938271604938271,
         "black": 0.6614938271604939,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.00004938271604938271,
+          "black": 0.00022839506172839507
+        }
       },
       {
         "t": 0.25,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.00005555555555555556,
         "black": 0.6096141975308642,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.00005555555555555556,
+          "black": 0.0004351851851851852
+        }
       },
       {
         "t": 0.25555555555555554,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.00005864197530864198,
         "black": 0.5558981481481482,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.00005864197530864198,
+          "black": 0.0005740740740740741
+        }
       },
       {
         "t": 0.2611111111111111,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.00007098765432098765,
         "black": 0.4992006172839506,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.00007098765432098765,
+          "black": 0.0007932098765432099
+        }
       },
       {
         "t": 0.26666666666666666,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.00007716049382716049,
         "black": 0.45331172839506173,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.00007716049382716049,
+          "black": 0.000941358024691358
+        }
       },
       {
         "t": 0.2722222222222222,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.00005555555555555556,
         "black": 0.4141851851851852,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.00005555555555555556,
+          "black": 0.0011111111111111111
+        }
       },
       {
         "t": 0.2777777777777778,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000043209876543209875,
         "black": 0.3803487654320988,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.000043209876543209875,
+          "black": 0.0013117283950617284
+        }
       },
       {
         "t": 0.2833333333333333,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000046296296296296294,
-        "black": 0.3531141975308642,
-        "released": false
+        "black": 0.3531111111111111,
+        "released": false,
+        "screenshot": {
+          "paper": 0.000046296296296296294,
+          "black": 0.0015277777777777779
+        }
       },
       {
         "t": 0.28888888888888886,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.00003395061728395062,
-        "black": 0.3328055555555556,
-        "released": false
+        "black": 0.33280864197530863,
+        "released": false,
+        "screenshot": {
+          "paper": 0.00003395061728395062,
+          "black": 0.0015895061728395062
+        }
       },
       {
         "t": 0.29444444444444445,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000024691358024691357,
         "black": 0.31767283950617287,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.000024691358024691357,
+          "black": 0.0016635802469135803
+        }
       },
       {
         "t": 0.3,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.0000154320987654321,
         "black": 0.30789814814814814,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.0000154320987654321,
+          "black": 0.0017376543209876544
+        }
       },
       {
         "t": 0.3055555555555556,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.0000154320987654321,
-        "black": 0.30156481481481484,
-        "released": false
+        "black": 0.3015679012345679,
+        "released": false,
+        "screenshot": {
+          "paper": 0.0000154320987654321,
+          "black": 0.001771604938271605
+        }
       },
       {
         "t": 0.3111111111111111,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000018518518518518518,
         "black": 0.2967901234567901,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.000018518518518518518,
+          "black": 0.0017746913580246914
+        }
       },
       {
         "t": 0.31666666666666665,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000018518518518518518,
         "black": 0.28965123456790126,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.000018518518518518518,
+          "black": 0.0018302469135802468
+        }
       },
       {
         "t": 0.32222222222222224,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000018518518518518518,
         "black": 0.2768456790123457,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.000018518518518518518,
+          "black": 0.001888888888888889
+        }
       },
       {
         "t": 0.3277777777777778,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.0000030864197530864196,
         "black": 0.25403086419753085,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.0000030864197530864196,
+          "black": 0.002061728395061728
+        }
       },
       {
         "t": 0.3333333333333333,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.0000030864197530864196,
         "black": 0.22051234567901234,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.0000030864197530864196,
+          "black": 0.0021666666666666666
+        }
       },
       {
         "t": 0.3388888888888889,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.17314506172839506,
-        "released": false
+        "black": 0.1731388888888889,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0025462962962962965
+        }
       },
       {
         "t": 0.34444444444444444,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.000006172839506172839,
-        "black": 0.11487654320987654,
-        "released": false
+        "black": 0.11487962962962962,
+        "released": false,
+        "screenshot": {
+          "paper": 0.000006172839506172839,
+          "black": 0.0035
+        }
       },
       {
         "t": 0.35,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.05068827160493827,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0042253086419753085
+        }
       },
       {
         "t": 0.35555555555555557,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.014271604938271605,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.005361111111111111
+        }
       },
       {
         "t": 0.3611111111111111,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.004416666666666667,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.005216049382716049
+        }
       },
       {
         "t": 0.36666666666666664,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.0035123456790123455,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.004947530864197531
+        }
       },
       {
         "t": 0.37222222222222223,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.0015092592592592592,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0038425925925925928
+        }
       },
       {
         "t": 0.37777777777777777,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.001962962962962963,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00512962962962963
+        }
       },
       {
         "t": 0.38333333333333336,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.0023765432098765433,
-        "released": false
+        "black": 0.0023703703703703703,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.006487654320987655
+        }
       },
       {
         "t": 0.3888888888888889,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.00241358024691358,
-        "released": false
+        "black": 0.002410493827160494,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.006274691358024691
+        }
       },
       {
         "t": 0.39444444444444443,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.001845679012345679,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.004580246913580247
+        }
       },
       {
         "t": 0.4,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.0014444444444444444,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00329320987654321
+        }
       },
       {
         "t": 0.40555555555555556,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.0009691358024691358,
-        "released": false
+        "black": 0.0009722222222222222,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0020925925925925925
+        }
       },
       {
         "t": 0.4111111111111111,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.0009320987654320988,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0017253086419753087
+        }
       },
       {
         "t": 0.4166666666666667,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.0008919753086419753,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0015833333333333333
+        }
       },
       {
         "t": 0.4222222222222222,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.0008333333333333334,
-        "released": false
+        "black": 0.0008302469135802469,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0016419753086419752
+        }
       },
       {
         "t": 0.42777777777777776,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.0008518518518518519,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0017037037037037038
+        }
       },
       {
         "t": 0.43333333333333335,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.0008919753086419753,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0016666666666666668
+        }
       },
       {
         "t": 0.4388888888888889,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.0009351851851851852,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0018549382716049382
+        }
       },
       {
         "t": 0.4444444444444444,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.0008703703703703704,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0017314814814814814
+        }
       },
       {
         "t": 0.45,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.0009135802469135803,
-        "released": false
+        "black": 0.0009104938271604938,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0014537037037037038
+        }
       },
       {
         "t": 0.45555555555555555,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.0013024691358024692,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0017993827160493827
+        }
       },
       {
         "t": 0.46111111111111114,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.0020185185185185184,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.002617283950617284
+        }
       },
       {
         "t": 0.4666666666666667,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.002287037037037037,
-        "released": false
+        "black": 0.0022901234567901233,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0028796296296296296
+        }
       },
       {
         "t": 0.4722222222222222,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.002419753086419753,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.002854938271604938
+        }
       },
       {
         "t": 0.4777777777777778,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.0029660493827160495,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00354320987654321
+        }
       },
       {
         "t": 0.48333333333333334,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.003478395061728395,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.004135802469135802
+        }
       },
       {
         "t": 0.4888888888888889,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
-        "black": 0.001493827160493827,
-        "released": false
+        "black": 0.0014907407407407408,
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0019753086419753087
+        }
       },
       {
         "t": 0.49444444444444446,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.0001234567901234568,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00019135802469135801
+        }
       },
       {
         "t": 0.5,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.00004938271604938271,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00010493827160493828
+        }
       },
       {
         "t": 0.5055555555555555,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.00008333333333333333,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.0002685185185185185
+        }
       },
       {
         "t": 0.5111111111111111,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0.000046296296296296294,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00011728395061728395
+        }
       },
       {
         "t": 0.5166666666666667,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.5222222222222223,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.5277777777777778,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.5333333333333333,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.5388888888888889,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.5444444444444444,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.55,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.5555555555555556,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.5611111111111111,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.5666666666666667,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.5722222222222222,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.5777777777777777,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.5833333333333334,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.5888888888888889,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.5944444444444444,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.6,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.6055555555555555,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.0000030864197530864196,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.0000030864197530864196,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.6111111111111112,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0.0000030864197530864196,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.0000030864197530864196,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.6166666666666667,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.6222222222222222,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.6277777777777778,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.6333333333333333,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.6388888888888888,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.6444444444444445,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.65,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.6555555555555556,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.6611111111111111,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.6666666666666666,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.6722222222222223,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.6777777777777778,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.6833333333333333,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.6888888888888889,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.6944444444444444,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.7,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.7055555555555556,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.7111111111111111,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.7166666666666667,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 1,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.7222222222222222,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 2,
         "mapVisible": true,
         "paper": 0,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.7277777777777777,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 1,
         "peak": 2,
         "mapVisible": true,
         "paper": 0.0000030864197530864196,
         "black": 0,
-        "released": false
+        "released": false,
+        "screenshot": {
+          "paper": 0.0000030864197530864196,
+          "black": 0.00004938271604938271
+        }
       },
       {
         "t": 0.7333333333333333,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
-        "paper": 0.000006172839506172839,
+        "paper": 0.0000154320987654321,
         "black": 0,
         "released": false,
         "probe": {
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.0000154320987654321,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.7388888888888889,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -3170,10 +5057,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.000006172839506172839,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.7444444444444445,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -3184,24 +5077,36 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.000046296296296296294,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.75,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
-        "paper": 0.00006481481481481482,
+        "paper": 0.0000617283950617284,
         "black": 0,
         "released": false,
         "probe": {
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.000046296296296296294,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.7555555555555555,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -3212,10 +5117,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.00006481481481481482,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.7611111111111111,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -3226,10 +5137,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.00006790123456790123,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.7666666666666667,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -3240,10 +5157,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.00011111111111111112,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.7722222222222223,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -3254,10 +5177,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.0001080246913580247,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.7777777777777778,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -3268,10 +5197,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.00009876543209876543,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.7833333333333333,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -3282,10 +5217,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.00011419753086419754,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.7888888888888889,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -3296,10 +5237,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.00010493827160493828,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.7944444444444444,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -3310,10 +5257,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.00011419753086419754,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.8,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -3324,10 +5277,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.0001388888888888889,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.8055555555555556,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -3338,10 +5297,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.00016049382716049382,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.8111111111111111,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -3352,10 +5317,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.000345679012345679,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.8166666666666667,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -3366,10 +5337,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.0003765432098765432,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.8222222222222222,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -3380,10 +5357,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.0006481481481481481,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.8277777777777777,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -3394,10 +5377,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.0007623456790123457,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.8333333333333334,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -3408,10 +5397,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.0007993827160493827,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.8388888888888889,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -3422,10 +5417,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.0007561728395061729,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.8444444444444444,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -3436,10 +5437,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.0009691358024691358,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.85,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -3450,10 +5457,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.0012469135802469136,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.8555555555555555,
+        "preserve": true,
+        "stadiumShown": false,
         "contexts": 2,
         "peak": 2,
         "mapVisible": true,
@@ -3464,10 +5477,16 @@
           "globeVisible": true,
           "stadiumVisible": false,
           "translucent": []
+        },
+        "screenshot": {
+          "paper": 0.0013117283950617284,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.8611111111111112,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3481,10 +5500,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.0013024691358024692,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.8666666666666667,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3498,10 +5523,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.001243827160493827,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.8722222222222222,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3515,10 +5546,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.0013024691358024692,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.8777777777777778,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3532,10 +5569,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.0013919753086419754,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.8833333333333333,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3549,10 +5592,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.0009506172839506173,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.8888888888888888,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3566,10 +5615,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.0007407407407407407,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.8944444444444445,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3583,10 +5638,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.0013024691358024692,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.9,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3600,10 +5661,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.0012993827160493827,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.9055555555555556,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3617,10 +5684,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.0012314814814814814,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.9111111111111111,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3634,10 +5707,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.0012253086419753087,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.9166666666666666,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3651,10 +5730,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.0010123456790123457,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.9222222222222223,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3668,10 +5753,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.0009598765432098765,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.9277777777777778,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3685,10 +5776,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.0017160493827160495,
+          "black": 0.00004938271604938271
         }
       },
       {
         "t": 0.9333333333333333,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3702,10 +5799,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.0011913580246913581,
+          "black": 0.0026296296296296298
         }
       },
       {
         "t": 0.9388888888888889,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3719,10 +5822,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.001388888888888889,
+          "black": 0.0027345679012345677
         }
       },
       {
         "t": 0.9444444444444444,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3736,10 +5845,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.0013487654320987654,
+          "black": 0.0027345679012345677
         }
       },
       {
         "t": 0.95,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3753,10 +5868,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.0013549382716049382,
+          "black": 0.0027345679012345677
         }
       },
       {
         "t": 0.9555555555555556,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3770,10 +5891,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.0015154320987654322,
+          "black": 0.0027345679012345677
         }
       },
       {
         "t": 0.9611111111111111,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3787,10 +5914,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.0027438271604938273,
+          "black": 0.0027345679012345677
         }
       },
       {
         "t": 0.9666666666666667,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3804,10 +5937,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.02026851851851852,
+          "black": 0.0027345679012345677
         }
       },
       {
         "t": 0.9722222222222222,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3821,10 +5960,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.18242901234567901,
+          "black": 0.002904320987654321
         }
       },
       {
         "t": 0.9777777777777777,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3838,10 +5983,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.20484567901234568,
+          "black": 0.0029444444444444444
         }
       },
       {
         "t": 0.9833333333333333,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3855,10 +6006,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.20439814814814813,
+          "black": 0.002935185185185185
         }
       },
       {
         "t": 0.9888888888888889,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3872,10 +6029,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.2042962962962963,
+          "black": 0.0029382716049382715
         }
       },
       {
         "t": 0.9944444444444445,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3889,10 +6052,16 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.2042932098765432,
+          "black": 0.0029382716049382715
         }
       },
       {
         "t": 1,
+        "preserve": true,
+        "stadiumShown": true,
         "contexts": 1,
         "peak": 2,
         "mapVisible": false,
@@ -3906,6 +6075,10 @@
             "Mesh:MeshBasicMaterial",
             "Mesh:MeshBasicMaterial"
           ]
+        },
+        "screenshot": {
+          "paper": 0.2042932098765432,
+          "black": 0.0029382716049382715
         }
       }
     ]

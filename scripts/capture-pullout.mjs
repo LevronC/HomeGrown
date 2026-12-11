@@ -1,6 +1,7 @@
 /**
- * Contact sheet of the Kween pull-out (district plate, wide plate, globe tiles) at 1440 and 390.
- * Uniform frames over the pull-out, then one scroll pixel either side of each handover with 1:1 centre crops.
+ * Contact sheet of the Kween pull-out (district, wide and ultra plates, then globe tiles) at 1440 and 390.
+ * Uniform frames over the pull-out plus frames where plate edges are on screen, then one scroll pixel either
+ * side of each handover with 1:1 centre crops. Labels: D/W/U plate and copy level (D2 = district at 1/4 size), G = globe only.
  * Usage: BASE_URL=http://127.0.0.1:3111 node scripts/capture-pullout.mjs (against a running production server)
  */
 import { chromium } from 'playwright';
@@ -10,7 +11,9 @@ import { cameraAt } from '../src/lib/descent/path.ts';
 
 const base = process.env.BASE_URL ?? 'http://127.0.0.1:3111';
 const out = 'docs/slice/v4';
+const tag = 'pullout-v2';
 const PULL_OUT_END = 0.16;
+const short = (visible) => visible.map((v) => v[0].toUpperCase() + v.split('-')[1]).join('+') || 'G';
 const label = (text, w) =>
   Buffer.from(`<svg width="${w}" height="22"><rect width="100%" height="100%" fill="#071b24"/><text x="6" y="15" font-family="Menlo, monospace" font-size="12" fill="#ece8e0">${text}</text></svg>`);
 
@@ -32,12 +35,17 @@ try {
   for (const [width, height] of [[1440, 900], [390, 844]]) {
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: 'no-preference' });
     await page.goto(base, { waitUntil: 'networkidle' });
-    await page.waitForFunction(() => window.__descentMap?.loaded());
+    await page.waitForFunction(() => window.__descentMap?.loaded() && window.__platesReady, null, { timeout: 30_000 });
     const { range, pullOut } = await page.evaluate(() => ({
       range: document.getElementById('pre-match').offsetHeight - innerHeight,
       pullOut: window.__pullOut,
     }));
     if (!pullOut) throw new Error(`${width}: no pull-out handovers published`);
+    // Stacking: coarser plates entirely beneath sharper ones (bottom to top: ultra, wide, district).
+    const order = await page.evaluate(() => window.__descentMap.getStyle().layers.filter((l) => l.id.startsWith('plate-')).map((l) => l.id.split('-')[1]));
+    const rank = { ultra: 0, wide: 1, district: 2 };
+    if (order.some((k, i) => i > 0 && rank[k] < rank[order[i - 1]])) throw new Error(`${width}: plate layers out of order: ${order.join(', ')}`);
+    console.log(width, 'plate stacking', order.join(' < '));
     const shot = async (t) => {
       const y = Math.round(range * t);
       const expected = cameraAt(y / range, width, height).zoom;
@@ -51,7 +59,8 @@ try {
       const state = await page.evaluate(() => {
         const m = window.__descentMap;
         const z = m.getZoom();
-        return { zoom: z, visible: ['kween', 'kween-wide'].filter((id) => !m.getLayer(id)?.isHidden(z)) };
+        const visible = m.getStyle().layers.filter((l) => l.id.startsWith('plate-') && !m.getLayer(l.id).isHidden(z)).map((l) => l.id.replace('plate-', ''));
+        return { zoom: z, visible };
       });
       const png = await page.locator('[data-map] canvas').screenshot();
       return { t: y / range, y, ...state, png };
@@ -59,10 +68,11 @@ try {
 
     const frames = [];
     // Ten uniform steps, plus the fast stretch where the wide plate's edges are on screen.
-    const ts = [...Array.from({ length: 10 }, (_, i) => (i / 9) * PULL_OUT_END), crossing(7.5, width, height), crossing(6, width, height)];
+    const ts = [...Array.from({ length: 10 }, (_, i) => (i / 9) * PULL_OUT_END), ...[10, 8.5, 7, 5.5, 4, 3].map((z) => crossing(z, width, height))];
     for (const t of ts.sort((a, b) => a - b)) frames.push(await shot(t));
     const pairs = [];
-    for (const [name, zoom] of [['district to wide', pullOut.districtMinZoom], ['wide to globe', pullOut.wideMinZoom]]) {
+    const names = ['district to wide', 'wide to ultra', 'ultra to globe'];
+    for (const [name, zoom] of pullOut.plates.map((p, i) => [names[i], p.minZoom])) {
       const tc = crossing(zoom, width, height);
       const yc = Math.ceil(range * tc);
       pairs.push({ name, zoom, control: await shot((yc - 2) / range), before: await shot((yc - 1) / range), after: await shot(yc / range) });
@@ -75,7 +85,7 @@ try {
     const tiles = [];
     for (const [i, f] of frames.entries()) {
       const img = await sharp(f.png).resize(cellW, cellH).png().toBuffer();
-      const text = `t=${f.t.toFixed(3)} z=${f.zoom.toFixed(2)} ${f.visible.map((v) => (v === 'kween' ? 'D' : 'W')).join('+') || 'G'}`;
+      const text = `t=${f.t.toFixed(3)} z=${f.zoom.toFixed(2)} ${short(f.visible)}`;
       tiles.push({ input: img, left: 4 + (i % cols) * (cellW + 4), top: 4 + Math.floor(i / cols) * (cellH + 26) });
       tiles.push({ input: label(text, cellW), left: 4 + (i % cols) * (cellW + 4), top: 4 + Math.floor(i / cols) * (cellH + 26) + cellH });
     }
@@ -88,7 +98,7 @@ try {
       for (const [k, f] of [pair.before, pair.after].entries()) {
         const left = Math.max(0, Math.round(width / 2 - cropW / 2));
         const crop = await sharp(f.png).extract({ left, top: Math.round(height / 2 - cropH / 2), width: Math.min(cropW, width), height: cropH }).png().toBuffer();
-        const text = `${pair.name} ${k ? 'after' : 'before'}: y=${f.y}px z=${f.zoom.toFixed(3)} ${f.visible.map((v) => (v === 'kween' ? 'D' : 'W')).join('+') || 'G'}`;
+        const text = `${pair.name} ${k ? 'after' : 'before'}: y=${f.y}px z=${f.zoom.toFixed(3)} ${short(f.visible)}`;
         tiles.push({ input: crop, left: 4 + k * (cropW + 4), top });
         tiles.push({ input: label(text, cropW), left: 4 + k * (cropW + 4), top: top + cropH });
       }
@@ -97,7 +107,7 @@ try {
     await sharp({ create: { width: sheetW, height: top, channels: 3, background: '#ffffff' } })
       .composite(tiles)
       .jpeg({ quality: 82 })
-      .toFile(`${out}/pullout-${width}-contact.jpg`);
+      .toFile(`${out}/${tag}-${width}-contact.jpg`);
 
     // Pixel difference across each handover step, centre crop only (the plates sit at the centre).
     const diffs = {};
@@ -133,4 +143,4 @@ try {
 } finally {
   await browser.close();
 }
-await fs.writeFile(`${out}/pullout.json`, JSON.stringify(report, null, 2) + '\n');
+await fs.writeFile(`${out}/${tag}.json`, JSON.stringify(report, null, 2) + '\n');

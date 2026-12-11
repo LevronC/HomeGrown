@@ -1,31 +1,38 @@
-# Kween pull-out: district plate, wide plate, globe tiles
+# Kween pull-out: district, wide and ultra plates, then globe tiles
 
-Contact sheets: `pullout-1440-contact.jpg`, `pullout-390-contact.jpg`. Numbers: `pullout.json`.
-Captured against the production build (`node scripts/capture-pullout.mjs`). In each sheet: 12 frames over the pull-out (t 0 to 0.16), two of them aimed at z 7.5 and z 6 where the wide plate's edges are on screen. Below the frames, each handover is shown one scroll pixel before and after, with 1:1 centre crops. Layer key: D district, W wide, G globe tiles only.
+**Verdict (v2, last iteration): not clean.** The sharpness problems are fixed: there's no soft moment, no hard-edged rectangle and no sparkle, and the district→wide and wide→ultra handovers can't be seen. One defect remains, and it's about **colour**, not sharpness: the EOX ultra plate doesn't match the NASA Blue Marble globe tiles. Between z 5.5 and z 2 it shows as a softly feathered patch of a different tone, and on the ultra→globe step Lake Victoria pops from EOX's striped grey to Blue Marble's black.
 
-## Handover zooms (computed, not eyeballed)
+Contact sheets: `pullout-v2-1440-contact.jpg`, `pullout-v2-390-contact.jpg`. Numbers: `pullout-v2.json`. The v1 sheets (`pullout-1440-contact.jpg`, `pullout-390-contact.jpg`) are kept for comparison.
+Captured against the normal production build with `node scripts/capture-pullout.mjs`. Each sheet has 16 frames: ten uniform over t 0 to 0.16, plus six aimed at zooms where a plate edge is on screen. Below them, each handover is shown one scroll pixel before and after, with 1:1 centre crops. Labels give the plate and copy level: D2 is the district plate at 1/4 size; G is globe tiles only. The script fails if the plate layers are stacked out of order.
 
-| | District to wide | Wide to globe |
+## What v2 changed
+
+| | Desktop 1440 | Mobile 390 |
 |---|---|---|
-| 1440 | z 8.705 (screen = 187.5 m/px) | z 4.000 (z5 tiles, 4890 m/px) |
-| 390 | z 8.097 (screen = 285.7 m/px) | z 2.000 (z3 tiles, 19 562 m/px) |
+| District plate | 35 x 22 km, 20.0 m/px, 223 KB | 22 x 47.5 km, 46.1 m/px, 65 KB |
+| Wide plate | 240 x 150 km, 187.5 m/px, 192 KB | 160 x 280 km, 285.7 m/px, 96 KB |
+| Ultra plate (new) | 1500 x 937.5 km, 961.5 m/px, 139 KB (cap 150) | 1500 x 2600 km, 2362 m/px, 68 KB (cap 70) |
+| First globe tiles at Kween | z5, 4890 m/px | z3, 19 562 m/px |
+| Handover zooms | 8.705, 6.347, 4.000 | 8.097, 5.050, 2.000 |
+| Copies per plate (district/wide/ultra) | 4 / 3 / 3 | 3 / 4 / 4 |
 
-Mean absolute pixel change across the handover step, compared with the one-pixel scroll step just before it (centre half of the frame):
+- **Feather.** It's baked into the image as WebP with lossless alpha: a smoothstep fade over 10% of each dimension for the wide and ultra plates, and 8% for the district plate, so its fade stays outside the opening frame (whose margin is 9%). JPEG can't carry alpha. At equal bytes the WebP scored +0.4 to +1.4 dB PSNR better than JPEG on five plates and 0.9 dB worse on the desktop district plate (37.0 vs 38.0 dB), with the feather included at no extra cost. The district WebPs are smaller than the JPEGs they replace.
+- **Copies.** Each plate gets 1/2 and 1/4 size copies, plus 1/8 where the gap to the next layer needs it, made in the browser by repeated canvas halving with no extra download. Copy k is shown while the screen m/px is in [s·2^k, s·2^(k+1)), so no copy is drawn shrunk more than 2×. That stops the aliasing, because MapLibre image and canvas sources aren't mipmapped.
+- **Loading.** The hero district plate is fetched first, and the map reads it from a blob URL, so there's no second request. Then the wide plate, then the ultra plate, one after the other.
 
-| | District to wide | Control | Wide to globe | Control |
-|---|---|---|---|---|
-| 1440 | 14.15 | 14.23 | 9.09 | 9.05 |
-| 390 | 9.94 | 10.21 | 11.49 | 11.51 |
+## Handover steps
 
-By that measure, neither handover changes the frame more than ordinary scrolling does.
+Mean absolute pixel change across the handover step, compared with the one-pixel scroll step just before it (control), over the centre half of the frame:
 
-## Does a soft moment remain? Yes, a smaller one, and the sheets show two visible defects
+| | District→wide | control | Wide→ultra | control | Ultra→globe | control |
+|---|---|---|---|---|---|---|
+| 1440 | 14.63 | 14.46 | 14.50 | 14.19 | **10.89** | 9.28 |
+| 390 | 10.01 | 9.91 | 11.73 | 11.60 | **13.23** | 11.68 |
 
-1. **A sharp rectangle inside a blurry surround (main remaining soft moment).** Between about z 8.9 and z 5 (desktop t 0.089 to 0.10, mobile t 0.089 to 0.095, roughly 1 to 1.5 % of section 0 scroll), the wide plate no longer fills the frame. Around it are the only globe tiles the manifest has near Kween: z5 on desktop, z3 on mobile. Those are upscaled 10 to 30 times. The centre is now sharp where before the whole frame was soft, but the plate's hard edge makes the change in sharpness easy to see. See frames t=0.093 (1440) and t=0.094 (390).
-2. **Aliasing just before each handover.** MapLibre image sources are not mipmapped: in `maplibre-gl` 5.24, `ImageSource.prepare` creates its texture without `useMipmap`, and the min filter is LINEAR. Close to its handover a plate is shrunk 9 times (district) or 26 times (wide), so it sparkles, and the sparkle disappears on the handover step. The diff numbers miss it because the plate is small on screen by then. This also happened before this change, when the district plate stayed visible all the way out.
+The first two match ordinary scrolling. Ultra→globe is about 15% above its control, which is the colour pop described above.
 
-## Not done (time-box: one iteration)
+## What remains
 
-Ways to fix it, none of them tried:
-- Defect 1: add USGS path tiles at z6 to z8 around Kween to the manifest, or a third plate about 1500 km across, so the surround is never coarser than the plate edge. Feathering the wide plate's edge (WebP with alpha) would hide the seam without adding detail.
-- Defect 2: pre-filtered levels for each plate, made in the browser from the already-downloaded JPEG by repeated halving (no extra bytes). Each level gets its own image layer with a computed zoom band, so no plate is ever shrunk more than 2 times.
+1. **Colour mismatch, ultra plate vs Blue Marble** (z 5.5 to z 2, about 1% of section 0 scroll). The sheets show a tonal patch with a soft edge (desktop t=0.098 and 0.103, mobile t=0.099 and 0.102), and Lake Victoria changing on the handover step. Possible fixes, none tried: colour-match the ultra plate to Blue Marble at build time, hand over to the globe earlier so the patch is smaller, or crossfade the ultra plate's opacity across its last band. The last one goes beyond "a single scroll step".
+2. **The surround is still softer than the centre** while a plate is smaller than the frame (up to about 6×, between consecutive plates). It's feathered, so there's a gradient but no edge. Fixing it would need more plates or more pixels.
+3. The district crop shows Mount Elgon's forest at high contrast against the coarser wide plate. That's the source data, not a seam.
