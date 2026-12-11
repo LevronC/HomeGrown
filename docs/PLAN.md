@@ -88,6 +88,16 @@ The check now takes a page screenshot (the composited output) at every step and 
 
 USGS path tiles stay the descent imagery. Tiles whose near-black pixels were checked against the source had no alpha; that darkness is water in the opaque imagery, not a no-data hole. The repair script is idempotent and a second run fetches nothing.
 
+## Conventions (Phase 4 onwards)
+
+- **In-scene labels use the single label layer. No drei `<Html>` per label.** Any text or pill pinned to a point in the stadium scene (formation, passing move, and every Phase 4+ overlay) is built from `src/components/overlays/sceneLabels.tsx`:
+  - a `<LabelAnchor id position>` inside `<Canvas>` marks the point;
+  - a `<SceneLabel id distanceFactor>` holds the markup, rendered as ordinary DOM in the label layer that `StadiumCanvas` draws over the canvas (`[data-scene-labels]`);
+  - the one `<LabelProjector>` inside the Canvas positions every label each frame.
+
+  Share one visibility hook between the scene part and the DOM part so anchor and label appear together (see `InSceneFormation.tsx`). **Why:** drei `<Html>` creates a ReactDOM root per label and unmounts it synchronously inside the R3F commit. Under React 19 this logged "Attempted to synchronously unmount a root while React was already rendering", crashed with `removeChild ... not a child of this node`, and dropped labels (fixed in `8cd2763`). The projection, scale and z-index match drei's `<Html center distanceFactor>` and are unit-tested in `tests/scene-labels.test.ts`.
+- **Shadow maps:** request `PCFShadowMap` explicitly (`shadows="percentage"` on the R3F `<Canvas>`). `shadows={true}` asks for `PCFSoftShadowMap`, which three r187 has removed: it swaps in PCF with a console warning. The swap was verified pixel-identical on the aerial handover and the team sheet.
+
 ## 1. Library Check (Verified via npm on 2026-12-09)
 
 | Package | Verified Version | Peer / Compatibility Notes | Role |
@@ -195,8 +205,8 @@ Inserting v2's `tactical-cam` between `home-end` and `stoppage-time` requires ad
 2. **Stadium geometry:**
    - `105 x 68 m` Law 1 pitch (`law1.ts`) with `12 cm` crisp white markings, `7.32 x 2.44 m` goals with nets, and procedural mowing-stripe turf + apron (`115 x 78 m`).
    - West main stand with central press box, East stand, clean end walls, and four corner floodlight towers — low draw calls, instanced/merged static geometry, plus a `mobile` detail tier (no shadows / lower geometry density).
-   - One directional sun at the kickoff angle (`elev 24.7°`, `az 238.9°`, WSW) with soft shadows and subtle matte ambient/hemisphere fill (`BRIEF.md` 3.5).
-3. **In-scene overlays:**
+   - One directional sun at the kickoff angle (`elev 24.7°`, `az 238.9°`, WSW) with PCF shadows (`shadow-radius` 3, desktop only) and subtle matte ambient/hemisphere fill (`BRIEF.md` 3.5).
+3. **In-scene overlays** (labels through the single label layer; see Conventions):
    - **Formation board (`4-3-3`):** 3D markers and crisp HTML/SDF labels directly on the `105 x 68 m` pitch (`own goal` at `+Z`, attacking `-Z`, right-sided players at `+X`), with `27` in `RCM`, `React + Next.js` in `RW`, and `D3.js` on the bench.
    - **Passing-move component:** ordered nodes pinned to pitch coordinates with animated 3D arcs and crisp labels; guaranteed aligned from every camera preset (`main`, `high-tactical`, `reverse`, `behind-goal`).
 4. **Camera rig & preset still fallback:**

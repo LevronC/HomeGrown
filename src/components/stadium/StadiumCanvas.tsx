@@ -295,7 +295,9 @@ export function StadiumCanvas({
     >
       <Canvas
         key={toneMapping}
-        shadows={!isMobile}
+        // "percentage" is PCFShadowMap. `true` asks for PCFSoftShadowMap, which three r187 has removed and swaps
+        // for PCFShadowMap with a warning before the first shadow pass, so this renders the same.
+        shadows={isMobile ? false : "percentage"}
         dpr={isMobile ? DPR_MOBILE : DPR_DESKTOP}
         camera={CAMERA_DEFAULTS}
         gl={{
