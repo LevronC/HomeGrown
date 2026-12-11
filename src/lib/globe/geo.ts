@@ -2,7 +2,8 @@ import * as THREE from "three";
 
 export const GLOBE_RADIUS_M = 280;
 export const DELAND_COORDS = { lat: 29.0201, lon: -81.3 } as const;
-export const MOUNT_ELGON_COORDS = { lat: 1.42, lon: 34.55 } as const;
+/** Same rounded Cheminy point as KWEEN. Do not refine past 2 decimal degrees. */
+export const MOUNT_ELGON_COORDS = { lat: 1.41, lon: 34.58 } as const;
 
 const DEG = Math.PI / 180;
 

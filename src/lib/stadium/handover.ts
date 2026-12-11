@@ -1,4 +1,5 @@
 import { smootherstep } from "@/lib/globe/geo";
+import { smooth } from "@/lib/descent/path";
 
 /**
  * Section 0 handover schedule: globe to stadium without any translucency.
@@ -28,6 +29,13 @@ export const PITCH_LINES: Window = [0.861, 0.93];
 export const GOALS: Window = [0.92, 0.95];
 export const STANDS: Window = [0.915, 0.965];
 export const FLOODLIGHTS: Window = [0.95, 0.99];
+/** West roof rises after the seat tiers, once the camera has tilted enough to see them. */
+export const ROOF: Window = [0.945, 0.99];
+
+/** 1 while the aerial photo is the colour reference, 0 once it has faded to paper. */
+export function photoPalette(t: number): number {
+  return 1 - smooth((Math.max(0, Math.min(1, t)) - 0.92) / 0.06);
+}
 
 /** Reveal metric for pitch markings: m = |z| + LINE_REVEAL_X_WEIGHT * |x| (metres). */
 export const LINE_REVEAL_X_WEIGHT = 0.35;
@@ -51,6 +59,8 @@ export interface HandoverState {
   goals: number;
   stands: number;
   floodlights: number;
+  /** West roof, after the seat tiers so the steps read from above. */
+  roof: number;
 }
 
 export function sampleHandover(tRaw: number): HandoverState {
@@ -68,6 +78,7 @@ export function sampleHandover(tRaw: number): HandoverState {
     goals: globeVisible ? 0 : stage(t, GOALS),
     stands: globeVisible ? 0 : stage(t, STANDS),
     floodlights: globeVisible ? 0 : stage(t, FLOODLIGHTS),
+    roof: globeVisible ? 0 : stage(t, ROOF),
   };
 }
 

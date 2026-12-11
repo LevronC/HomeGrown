@@ -15,10 +15,10 @@ Coordinates are in **metres from the centre mark `(0, 0, 0)`** (`+X` = East, `-X
 
 ## 2. Section 0 Continuous Globe-to-Stadium Move
 
-- **Visual:** MapLibre globe of USGS imagery. Stages in `src/lib/descent/path.ts`: Kween, the great-circle arc, Florida, Volusia County, DeLand, the north-up Spec Martin aerial, then handover. Census outlines and DOM captions. The final aerial is the USDA NAIP crop in `public/aerial/spec-martin.jpg`.
-- **Arc:** Raised great-circle from Mount Elgon, Kween (`1.4200° N, 34.5500° E`) to the measured field centre (`29.020078° N, 81.300012° W`).
+- **Visual:** MapLibre globe of USGS imagery. Stages in `src/lib/descent/path.ts`: Cheminy, the great-circle arc, Florida, Volusia County, DeLand, the north-up Spec Martin aerial, then handover. Census outlines and DOM captions. The final aerial is the USDA NAIP crop in `public/aerial/spec-martin.jpg`.
+- **Arc:** Raised great-circle from Cheminy, Kween District (`1.41° N, 34.58° E`, rounded to 2 decimals on purpose) to the measured field centre (`29.020078° N, 81.300012° W`). Do not store a more precise home coordinate, and do not zoom closer than district scale over that point.
 - **Field:** Long axis `2.61°` clockwise from true north. The procedural stadium rotates to that bearing. The main stand stays on the west sideline. Centre mark at the scene origin.
-- **Handover:** At progress `0.86` the map is replaced by the same crop on the R3F ground, camera still north-up and nadir, then the map's WebGL context is released. The pitch grows from the centre spot, lines draw outward, stands extrude, lights rise (`src/lib/stadium/handover.ts`). The photo fades to the paper ground from `0.92` to `0.98` while the camera eases into the `aerial` preset. Globe and stadium geometry are not on screen together.
+- **Handover:** At progress `0.86` the map is replaced by the same crop on the R3F ground, camera still north-up, then the map's WebGL context is released. The camera then tilts toward the `aerial` preset while the pitch grows, lines draw, seat tiers extrude, the west roof follows, and the lights rise (`src/lib/stadium/handover.ts`). Grass and stands match the photo, then ease to the model palette as the photo fades to paper from `0.92` to `0.98`. Globe and stadium geometry are not on screen together.
 
 ---
 
@@ -41,7 +41,7 @@ Coordinates are in **metres from the centre mark `(0, 0, 0)`** (`+X` = East, `-X
 | `dusk` | Dusk establishing (Full time) | `(34, 18, 66)` | `(-4, 4, -10)` | `46` | FOV widened | `8` Full time |
 
 ---|---|---|---|---|---|
-| `globe-elgon` | Section 0 start (over Mount Elgon on stylised globe) | Continuous spline start over `(1.42° N, 34.55° E)` | Globe tangent toward DeLand | `42` | `0` Pre-match (scroll start) |
+| `globe-elgon` | Section 0 start (over Cheminy on the real-imagery globe) | Continuous spline start over `(1.41° N, 34.58° E)` | Globe tangent toward DeLand | `42` | `0` Pre-match (scroll start) |
 | `aerial` | Aerial / blimp establishing | `(-78, 86, 98)` | `(0, 0, 0)` | `42` | `0` Pre-match (arrival), `5` Second half, `6` Home end (pulls wide) |
 | `main` | Main camera (West halfway press box) | `(-64, 24, 0)` | `(0, 0, 0)` | `46` | `2` Team sheet, `3` First half live opening |
 | `tight` | Tight camera (beside main, ball-carrier view) | `(-46, 16, 6)` | `(4, 0, -6)` | `34` | Available in camera rig; `7` Stoppage time touchline framing |

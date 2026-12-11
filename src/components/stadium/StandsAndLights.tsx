@@ -1,9 +1,11 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
+import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { GROUND } from "@/lib/stadium/handover";
+import { GROUND, photoPalette } from "@/lib/stadium/handover";
+import { getScrollState } from "@/lib/scroll/scrollStore";
 
 const PLINTH_PLANE_ARGS: [number, number] = [480, 480];
 const SHADOW_PLANE_ARGS: [number, number] = [320, 320];
@@ -16,6 +18,7 @@ const FLOODLIGHT_TOWERS: ReadonlyArray<[number, number]> = [
 ];
 
 const ROOF_RIB_Z = [-42, -28, -14, 0, 14, 28, 42];
+const paletteScratch = new THREE.Color();
 
 function boxAt(
   size: [number, number, number],
@@ -110,6 +113,7 @@ export function StandsAndLights({ lowDetail = false }: { lowDetail?: boolean }) 
     mastsGeo,
     floodArmsGeo,
     floodHeadsGeo,
+    roofGeo,
   } = useMemo(() => {
     const westTiers = lowDetail ? [0, 1, 2] : [0, 1, 2, 3, 4];
     const eastTiers = lowDetail ? [0, 1] : [0, 1, 2, 3];
@@ -123,6 +127,7 @@ export function StandsAndLights({ lowDetail = false }: { lowDetail?: boolean }) 
     const mastParts: THREE.BufferGeometry[] = [];
     const floodArmParts: THREE.BufferGeometry[] = [];
     const floodHeadParts: THREE.BufferGeometry[] = [];
+    const roofParts: THREE.BufferGeometry[] = [];
 
     // West main stand (offset -42, 0, 0)
     const wx = -42;
@@ -138,12 +143,13 @@ export function StandsAndLights({ lowDetail = false }: { lowDetail?: boolean }) 
     }
 
     paperParts.push(boxAt([1.2, 11, 100], [wx - 14.2, 5.5, 0]));
-    whiteParts.push(boxAt([15, 0.45, 102], [wx - 8.5, 12.2, 0], [0, 0, -0.08]));
+    // Roof is its own stage so the seat tiers read from above before it covers them.
+    roofParts.push(boxAt([15, 0.45, 102], [wx - 8.5, 12.2, 0], [0, 0, -0.08]));
     green1Parts.push(boxAt([0.25, 0.45, 102], [wx - 1.05, 11.6, 0]));
 
     if (!lowDetail) {
       for (const rz of ROOF_RIB_Z) {
-        warmParts.push(boxAt([14.4, 0.28, 0.25], [wx - 8.5, 11.88, rz], [0, 0, -0.08]));
+        roofParts.push(boxAt([14.4, 0.28, 0.25], [wx - 8.5, 11.88, rz], [0, 0, -0.08]));
       }
       for (const mz of [-7.5, 0, 7.5]) {
         warmParts.push(boxAt([0.14, 1.55, 0.24], [wx - 12.2 + 2.66, 10.8, mz]));
@@ -214,8 +220,48 @@ export function StandsAndLights({ lowDetail = false }: { lowDetail?: boolean }) 
       mastsGeo: mergeBatch(mastParts),
       floodArmsGeo: mergeBatch(floodArmParts),
       floodHeadsGeo: mergeBatch(floodHeadParts),
+      roofGeo: mergeBatch(roofParts),
     };
   }, [lowDetail]);
+
+  const warmMat = useRef<THREE.MeshStandardMaterial>(null);
+  const paperMat = useRef<THREE.MeshStandardMaterial>(null);
+  const green1Mat = useRef<THREE.MeshStandardMaterial>(null);
+  const green2Mat = useRef<THREE.MeshStandardMaterial>(null);
+  const roofMat = useRef<THREE.MeshStandardMaterial>(null);
+  const modelWarm = useMemo(() => new THREE.Color("#ece7de"), []);
+  const modelPaper = useMemo(() => new THREE.Color("#f5f1ec"), []);
+  const modelGreen1 = useMemo(() => new THREE.Color("#095540"), []);
+  const modelGreen2 = useMemo(() => new THREE.Color("#0b5e47"), []);
+  const modelRoof = useMemo(() => new THREE.Color("#f8f6f2"), []);
+  // Sampled from the 2025-10-30 NAIP crop: concrete bleachers and a darker tread.
+  const photoWarm = useMemo(() => new THREE.Color("#b7bdb4"), []);
+  const photoPaper = useMemo(() => new THREE.Color("#d5d8d0"), []);
+  const photoGreen1 = useMemo(() => new THREE.Color("#c5c9be"), []);
+  const photoGreen2 = useMemo(() => new THREE.Color("#8f968c"), []);
+  const photoRoof = useMemo(() => new THREE.Color("#e4e6df"), []);
+  useFrame(() => {
+    const k = photoPalette(getScrollState().globe);
+    const paint = (
+      mat: THREE.MeshStandardMaterial | null,
+      model: THREE.Color,
+      photo: THREE.Color,
+    ) => {
+      if (!mat) return;
+      paletteScratch.copy(model).lerp(photo, k);
+      mat.color.copy(paletteScratch);
+      const graded = k === 0;
+      if (mat.toneMapped !== graded) {
+        mat.toneMapped = graded;
+        mat.needsUpdate = true;
+      }
+    };
+    paint(warmMat.current, modelWarm, photoWarm);
+    paint(paperMat.current, modelPaper, photoPaper);
+    paint(green1Mat.current, modelGreen1, photoGreen1);
+    paint(green2Mat.current, modelGreen2, photoGreen2);
+    paint(roofMat.current, modelRoof, photoRoof);
+  });
 
   // Handover stages (lib/stadium/handover.ts) drive the named groups; every material is opaque.
   return (
@@ -245,22 +291,29 @@ export function StandsAndLights({ lowDetail = false }: { lowDetail?: boolean }) 
       {/* Stands, press box and end walls (extrude up from the ground) */}
       <group name="stands">
         <mesh geometry={concreteWarmGeo} castShadow={!lowDetail} receiveShadow={!lowDetail}>
-          <meshStandardMaterial color="#ece7de" roughness={0.92} metalness={0} />
+          <meshStandardMaterial ref={warmMat} color="#ece7de" roughness={0.92} metalness={0} />
         </mesh>
         <mesh geometry={concretePaperGeo} castShadow={!lowDetail} receiveShadow={!lowDetail}>
-          <meshStandardMaterial color="#f5f1ec" roughness={0.92} metalness={0} />
+          <meshStandardMaterial ref={paperMat} color="#f5f1ec" roughness={0.92} metalness={0} />
         </mesh>
         <mesh geometry={whiteTrimGeo} castShadow={!lowDetail}>
           <meshStandardMaterial color="#f8f6f2" roughness={0.9} metalness={0} />
         </mesh>
         <mesh geometry={greenPrimaryGeo} castShadow={!lowDetail} receiveShadow={!lowDetail}>
-          <meshStandardMaterial color="#095540" roughness={0.92} metalness={0} />
+          <meshStandardMaterial ref={green1Mat} color="#095540" roughness={0.92} metalness={0} />
         </mesh>
         <mesh geometry={greenSecondaryGeo} castShadow={!lowDetail} receiveShadow={!lowDetail}>
-          <meshStandardMaterial color="#0b5e47" roughness={0.92} metalness={0} />
+          <meshStandardMaterial ref={green2Mat} color="#0b5e47" roughness={0.92} metalness={0} />
         </mesh>
         <mesh geometry={darkInkGeo}>
           <meshStandardMaterial color="#1b201d" roughness={0.7} metalness={0} />
+        </mesh>
+      </group>
+
+      {/* West roof, after the seat tiers so the steps are what you see from above. */}
+      <group name="stand-roof">
+        <mesh geometry={roofGeo}>
+          <meshStandardMaterial ref={roofMat} color="#f8f6f2" roughness={0.9} metalness={0} />
         </mesh>
       </group>
 

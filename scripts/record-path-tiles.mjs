@@ -7,7 +7,7 @@ const srv=createServer((req,res)=>{
  if(req.url==='/map.js'){res.setHeader('Content-Type','application/javascript');res.end(fs.readFileSync('node_modules/maplibre-gl/dist/maplibre-gl.js'));return;}
  res.setHeader('Content-Type','text/html');res.end(`<html><body style="margin:0"><div id="map" style="width:100vw;height:100vh"></div><script src="/map.js"></script><script>
  window.requests={};window.progress=0;
- window.map=new maplibregl.Map({container:'map',interactive:false,attributionControl:false,pixelRatio:1,fadeDuration:0,center:[34.55,1.42],zoom:1.1,style:{version:8,projection:{type:'globe'},sources:{usgs:{type:'raster',bounds:[-125,-30,65,55],tiles:['http://127.0.0.1:${port}/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:16}},layers:[{id:'r',type:'raster',source:'usgs',paint:{'raster-fade-duration':0}}]},transformRequest:(url)=>{if(url.includes('/tile/'))window.requests[url.split('/tile/')[1]]=Math.min(window.requests[url.split('/tile/')[1]]??1,window.progress);return {url};}});
+ window.map=new maplibregl.Map({container:'map',interactive:false,attributionControl:false,pixelRatio:1,fadeDuration:0,center:[34.58,1.41],zoom:1.1,style:{version:8,projection:{type:'globe'},sources:{usgs:{type:'raster',bounds:[-125,-30,65,55],tiles:['http://127.0.0.1:${port}/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:16}},layers:[{id:'r',type:'raster',source:'usgs',paint:{'raster-fade-duration':0}}]},transformRequest:(url)=>{if(url.includes('/tile/'))window.requests[url.split('/tile/')[1]]=Math.min(window.requests[url.split('/tile/')[1]]??1,window.progress);return {url};}});
  </script></body></html>`);
 }).listen(port,'127.0.0.1');
 const browser=await chromium.launch({args:['--use-gl=angle','--use-angle=metal']});

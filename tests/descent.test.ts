@@ -1,5 +1,7 @@
 import {describe,it,expect,vi} from 'vitest';
-import {cameraAt,STAGES,HANDOVER,groundMpp,FIELD,FIELD_BEARING_DEG,travel,greatCircle,KWEEN} from '@/lib/descent/path';
+import {cameraAt,STAGES,HANDOVER,groundMpp,FIELD,FIELD_BEARING_DEG,KWEEN,KWEEN_MAX_ZOOM,travel,greatCircle} from '@/lib/descent/path';
+import { resolveCameraShot } from '@/lib/stadium/cameraShots';
+import { MATCH_SECTIONS } from '@/lib/sections/registry';
 import {groundOffset,aerialHeight,imageGroundBounds} from '@/lib/descent/alignment';
 import {releaseMap} from '@/lib/descent/mapLifecycle';
 import aerialMeta from '../public/aerial/metadata.json';
@@ -15,6 +17,23 @@ describe('Real geography descent',()=>{
   for(let i=501;i<1000;i++){const x=i/1000,v=(travel(x+d)-travel(x-d))/(2*d);expect(v).toBeLessThanOrEqual(last+1e-8);expect(v).toBeGreaterThan(.1);last=v;}
  });
  it('ends the great circle at the continuity marker',()=>{greatCircle(0).forEach((v,i)=>expect(v).toBeCloseTo(KWEEN[i],8));greatCircle(1).forEach((v,i)=>expect(v).toBeCloseTo(FIELD[i],8));});
+ it('keeps Cheminy at two decimal degrees and district scale',()=>{
+  expect(KWEEN).toEqual([34.58,1.41]);
+  for (const [w,h] of [[1440,900],[390,844]] as const) {
+    for (let i=0;i<=80;i++) {
+      const c=cameraAt(i/400,w,h);
+      const near=Math.hypot(c.center[0]-KWEEN[0], c.center[1]-KWEEN[1])<0.5;
+      if (near) expect(c.zoom).toBeLessThanOrEqual(KWEEN_MAX_ZOOM);
+    }
+  }
+ });
+ it('tilts off overhead once the stadium starts to assemble',()=>{
+  const over=resolveCameraShot(MATCH_SECTIONS,HANDOVER,{},16/10);
+  const rising=resolveCameraShot(MATCH_SECTIONS,0.92,{},16/10);
+  expect(over.position.x).toBeCloseTo(0,2);
+  expect(Math.hypot(rising.position.x, rising.position.z)).toBeGreaterThan(40);
+  expect(rising.position.y).toBeLessThan(over.position.y);
+ });
  it.each([[1440,900,.32],[390,844,.40]])('sharp north-up final frame at %i', (w,h,mpp)=>{
   const c=cameraAt(HANDOVER,w,h);expect(c.center[0]).toBeCloseTo(FIELD[0],8);expect(c.center[1]).toBeCloseTo(FIELD[1],8);
   expect(groundMpp(FIELD[1],c.zoom)).toBeCloseTo(mpp,8);expect(.3/mpp).toBeLessThanOrEqual(1.5);

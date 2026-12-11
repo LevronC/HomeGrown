@@ -25,12 +25,12 @@ Rules:
 
 ### Section 0: Pre-match
 
-Facts: from Kween, Uganda (Mount Elgon); studies in DeLand, Florida. <!-- src: Levi, stated; [CONFIRM: wording of origin line] -->
+Facts: home is in Cheminy, Kween District, Uganda, below Mount Elgon; studies in DeLand, Florida. The map point is `1.41° N, 34.58° E`, rounded to 2 decimals on purpose. Do not store or ship a more precise coordinate, and do not zoom closer than district scale on it. <!-- src: Levi, 2026-12-10 -->
 Match date & kickoff (solar-computed for Spec Martin, Oct 24, 2026 EDT, so full time lands ~11 min before 6:46 p.m. EDT sunset): `4:40 p.m. EDT`, Saturday, October 24, 2026. <!-- src: Levi Section E + NOAA solar calculation -->
 
 Draft copy:
-- Line 1 (over Mount Elgon): "Kween, Uganda."
-- Line 2 (settling over Spec Martin): "DeLand, Florida. Home ground."
+- Over Cheminy: "Cheminy, Kween District, Uganda." Subline: "Below Mount Elgon."
+- Settling over Spec Martin, two lines: "Spec Martin Stadium." / "Home ground."
 - Kickoff line: "Kickoff 4:40 p.m. EDT. Spec Martin Stadium."
 
 ---
@@ -132,7 +132,7 @@ Player stats (broadcast stat strip under the card): <!-- src: ~/Cheptoyek_Levi_P
 ### Section 4: Half-time
 
 Facts:
-- From Kween, Uganda; first-generation college student. <!-- src: Levi, stated -->
+- From Cheminy, Kween District, Uganda; first-generation college student. <!-- src: Levi, 2026-12-10 -->
 - `[CONFIRM: include family athletic heritage? Your call, and your wording]`
 - `[CONFIRM: 2 to 4 sentences, in your own words, on why software and how you work. Placeholder draft below for Levi to rewrite]`
 
@@ -145,9 +145,9 @@ Parent club: Stetson University (joined Sep 2024). Airtel Uganda (May to Aug 202
 
 | Window | Club | Role | Type | One line (from `content.ts`) |
 |---|---|---|---|---|
-| May to Aug 2024 | Airtel Uganda (Remote / Kampala) | Data Engineering Intern | First club (Uganda) -> Transfer to Stetson | Automated SQL pipelines tracking 10 KPIs, cutting manual reporting by `[CONFIRM: 10 hrs/week (content.ts) vs 22 hrs/week (resume.pdf)]`; Python Bluetooth/serial tools cutting device setup time by 60% across 50+ devices |
-| May to Aug 2025 | `[CONFIRM: The Salvation Army / AdventHealth Enterprise IT / both]` | `[CONFIRM: IT Intern / Enterprise IT Intern]` | Loan | `content.ts`: The Salvation Army, authentication, access management, website maintenance and donation-tracking system reliability. `resume.pdf`: AdventHealth Enterprise IT Intern, supported nurses and hospital staff, designed RAG framework for troubleshooting guides |
-| Jun to Aug 2026 | AdventHealth (DeLand, FL) | Software Engineering Intern | Loan | RAG assistant inside ServiceNow for 5 to 10 IT staff across a 50+ hospital system, cutting resolution from 30 to 12 minutes; raised test coverage from 10% to 60%; HIPAA-oriented role checks |
+| May to Aug 2024 | Airtel Uganda (Remote / Kampala) | Data Engineering Intern | First club (Uganda) -> Transfer to Stetson | Automated SQL pipelines tracking 10 KPIs, cutting manual reporting by 22 hrs/week; Python Bluetooth/serial tools cutting device setup time by 60% across 50+ devices <!-- src: Levi, 2026-12-10. content.ts still says 10 hours a week --> |
+| May to Aug 2025 | The Salvation Army | IT Intern | Loan | Authentication, access management, website maintenance and donation-tracking system reliability. No 2025 AdventHealth entry. <!-- src: Levi, 2026-12-10; matches content.ts --> |
+| Jun to Aug 2026 | AdventHealth (DeLand, FL) | Software Engineering Intern, 40 hrs/week | Loan | RAG assistant inside ServiceNow for 5 to 10 IT staff across a 50+ hospital system, cutting resolution from 30 to 12 minutes; raised test coverage from 10% to 60%; HIPAA-oriented role checks <!-- src: Levi, 2026-12-10 for 40 hrs/week; role and dates match content.ts --> |
 | Sep 2024 to present | Stetson Honors Scholarship Program | Senior Digital Media & IT Manager | First team | Built and run the student portal (Honors Nexus) for 100+ honors students; trained 20+ students in web development and deployment |
 
 Also played for (client and web work, compact list): <!-- src: ~/Cheptoyek_Levi_Portfolio/src/content.ts#L374-390 -->
@@ -199,12 +199,9 @@ Armband (leadership; captain's armband graphic on the left arm): <!-- src: ~/Che
 
 ### Open `[CONFIRM]` items remaining for Levi
 
-1. Summer 2025 internship: The Salvation Army (`content.ts`), AdventHealth Enterprise IT (`resume.pdf`), or both?
-2. Airtel Uganda hours saved: `10 hours a week` (`content.ts`) vs `22 hrs/week` (`resume.pdf`).
-3. Leadership titles: keep `content.ts` titles as listed above, and clarify `AI Council and Stetson Honor Council (President)`?
-4. Algoverse AI Research Program (2026) current status.
-5. Section 0 origin line wording (`Kween, Uganda.` / `DeLand, Florida. Home ground.`).
-6. Section 4 Half-time copy (2 to 4 sentences in your own words on why software and how you work) and whether family athletic heritage is included.
-7. Section 6 Bonner Program one-liner and Home End tone (`"Work done for people in this town, not for a grade."`).
-8. Section 7 Stoppage time: what you are working on right now.
-9. CivicPulse AI visibility: stays off (`SHOW_CIVIC_PULSE_AI = false` in `content.ts`) unless you want it toggled on.
+1. Leadership titles: keep `content.ts` titles as listed above, and clarify `AI Council and Stetson Honor Council (President)`?
+2. Algoverse AI Research Program (2026) current status.
+3. Section 4 Half-time copy (2 to 4 sentences in your own words on why software and how you work) and whether family athletic heritage is included.
+4. Section 6 Bonner Program one-liner and Home End tone (`"Work done for people in this town, not for a grade."`).
+5. Section 7 Stoppage time: what you are working on right now.
+6. CivicPulse AI visibility: stays off (`SHOW_CIVIC_PULSE_AI = false` in `content.ts`) unless you want it toggled on.

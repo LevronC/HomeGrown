@@ -1,10 +1,13 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
+import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { buildLaw1Markings, PITCH_DIMENSIONS } from "@/lib/pitch/law1";
 import { applyLineReveal } from "./groundBlend";
+import { photoPalette } from "@/lib/stadium/handover";
+import { getScrollState } from "@/lib/scroll/scrollStore";
 
 /** Shared reveal radius for the markings (metres of the |z| + w|x| metric). */
 export const markingsReveal = { value: 1e6 };
@@ -40,6 +43,32 @@ function createMowingStripeTexture(): THREE.DataTexture {
   return tex;
 }
 
+/** Light mowing stripes sampled from the NAIP turf (#95a377 / #8c9a70), untonemapped so the value matches the photo. */
+function createPhotoTurfTexture(): THREE.DataTexture {
+  const stripeCount = 18;
+  const width = stripeCount * 4;
+  const height = 4;
+  const data = new Uint8Array(width * height * 4);
+  const dark = [140, 154, 112];
+  const light = [149, 163, 119];
+  for (let x = 0; x < width; x++) {
+    const rgb = Math.floor(x / 4) % 2 === 0 ? dark : light;
+    for (let y = 0; y < height; y++) {
+      const idx = (y * width + x) * 4;
+      data[idx] = rgb[0];
+      data[idx + 1] = rgb[1];
+      data[idx + 2] = rgb[2];
+      data[idx + 3] = 255;
+    }
+  }
+  const tex = new THREE.DataTexture(data, width, height, THREE.RGBAFormat);
+  tex.magFilter = THREE.NearestFilter;
+  tex.minFilter = THREE.LinearFilter;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
 function transformGeo(
   geo: THREE.BufferGeometry,
   pos: [number, number, number],
@@ -64,6 +93,18 @@ function mergeBatch(geos: THREE.BufferGeometry[]): THREE.BufferGeometry {
 
 export function PitchMesh({ lowDetail = false }: { lowDetail?: boolean }) {
   const stripeTexture = useMemo(() => createMowingStripeTexture(), []);
+  const photoStripe = useMemo(() => createPhotoTurfTexture(), []);
+  const photoTurf = useRef<THREE.MeshBasicMaterial>(null);
+  const photoApron = useRef<THREE.MeshBasicMaterial>(null);
+  useFrame(() => {
+    const k = photoPalette(getScrollState().globe);
+    for (const mat of [photoTurf.current, photoApron.current]) {
+      if (!mat) continue;
+      mat.opacity = k;
+      mat.depthWrite = k > 0.98;
+      mat.visible = k > 0.001;
+    }
+  });
 
   const { markingsGeo, postsGeo, stanchionsGeo, netsGeo } = useMemo(() => {
     const markings = buildLaw1Markings();
@@ -229,6 +270,15 @@ export function PitchMesh({ lowDetail = false }: { lowDetail?: boolean }) {
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow={!lowDetail}>
           <planeGeometry args={turfPlaneArgs} />
           <meshStandardMaterial map={stripeTexture} roughness={0.95} metalness={0} />
+        </mesh>
+        {/* Photo-matched turf. Fades out as the photo fades, leaving the model stripes. */}
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0]}>
+          <planeGeometry args={apronPlaneArgs} />
+          <meshBasicMaterial ref={photoApron} color="#7f8d68" toneMapped={false} transparent opacity={0} depthWrite={false} />
+        </mesh>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}>
+          <planeGeometry args={turfPlaneArgs} />
+          <meshBasicMaterial ref={photoTurf} map={photoStripe} toneMapped={false} transparent opacity={0} depthWrite={false} />
         </mesh>
       </group>
 

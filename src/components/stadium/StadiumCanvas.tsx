@@ -87,7 +87,7 @@ function checkWebGLClient(): boolean {
   }
 }
 
-type StageNames = "ground" | "pitch-surface" | "pitch-markings" | "goals" | "stands" | "floodlights";
+type StageNames = "ground" | "pitch-surface" | "pitch-markings" | "goals" | "stands" | "stand-roof" | "floodlights";
 
 /** Sets a stage's scale; a zero stage is hidden so it never renders degenerate geometry. */
 function setStage(obj: THREE.Object3D | undefined, value: number, axes: "y" | "xz") {
@@ -129,7 +129,7 @@ function HandoverSync({
     lastT.current = t;
 
     const s = stages.current;
-    for (const name of ["ground", "pitch-surface", "pitch-markings", "goals", "stands", "floodlights"] as const) {
+    for (const name of ["ground", "pitch-surface", "pitch-markings", "goals", "stands", "stand-roof", "floodlights"] as const) {
       s[name] ??= root.getObjectByName(name);
     }
     const h = globeState().handover;
@@ -139,6 +139,7 @@ function HandoverSync({
     if (s["pitch-markings"]) s["pitch-markings"].visible = h.lineRadiusM > 0;
     setStage(s.goals, h.goals, "y");
     setStage(s.stands, h.stands, "y");
+    setStage(s["stand-roof"], h.roof, "y");
     setStage(s.floodlights, h.floodlights, "y");
   });
 

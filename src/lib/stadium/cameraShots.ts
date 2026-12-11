@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { aerialHeight } from "@/lib/descent/alignment";
-import { smooth } from "@/lib/descent/path";
+import { clamp, HANDOVER } from "@/lib/descent/path";
 import { sampleGlobeToStadiumTransition, smootherstep } from "@/lib/globe/geo";
 import type { CameraPresetId, MatchSectionDefinition } from "@/lib/sections/registry";
 import { CAMERA_PRESETS, getPresetFrame } from "./presets";
@@ -36,9 +36,12 @@ export function resolveCameraShot(
   const aerial = getPresetFrame("aerial", aspect);
   const height = typeof window === "undefined" ? 900 : window.innerHeight;
   const mpp = aspect < 1 ? 0.40 : 0.32;
-  const blend = smooth((globeProgress - 0.93) / 0.07);
+  // Overhead at the swap, then an ease-out tilt so stand extrusion and the
+  // floodlights are seen from the side while they rise. Settled on the aerial
+  // preset by 0.96, as the photo finishes fading.
+  const tilt = 1 - (1 - clamp((globeProgress - HANDOVER) / 0.1)) ** 3;
   const pose: ResolvedShot = {
-    position: new THREE.Vector3(0, aerialHeight(height, mpp, aerial.fov), 0.00001).lerp(new THREE.Vector3(...aerial.position), blend),
+    position: new THREE.Vector3(0, aerialHeight(height, mpp, aerial.fov), 0.00001).lerp(new THREE.Vector3(...aerial.position), tilt),
     target: new THREE.Vector3(...aerial.target),
     fov: aerial.fov,
     presetId: globeProgress < 0.86 ? "globe-elgon" : "aerial",

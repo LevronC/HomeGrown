@@ -33,7 +33,7 @@ describe("Globe-to-stadium handover (no translucency, no overlap)", () => {
     let prev = sampleHandover(0);
     for (const t of ts.slice(1)) {
       const h = sampleHandover(t);
-      for (const key of ["globeBlend", "pitchSurface", "goals", "stands", "floodlights"] as const) {
+      for (const key of ["globeBlend", "pitchSurface", "goals", "stands", "roof", "floodlights"] as const) {
         expect(h[key]).toBeGreaterThanOrEqual(prev[key]);
         expect(h[key] - prev[key]).toBeLessThan(0.02);
       }
@@ -47,7 +47,7 @@ describe("Globe-to-stadium handover (no translucency, no overlap)", () => {
     expect(start.globeVisible).toBe(true);
     expect(start.globeBlend).toBe(0);
     const end = sampleHandover(1);
-    expect([end.pitchSurface, end.goals, end.stands, end.floodlights]).toEqual([1, 1, 1, 1]);
+    expect([end.pitchSurface, end.goals, end.stands, end.roof, end.floodlights]).toEqual([1, 1, 1, 1, 1]);
     expect(end.lineRadiusM).toBeCloseTo(LINE_REVEAL_MAX_M, 6);
   });
 });

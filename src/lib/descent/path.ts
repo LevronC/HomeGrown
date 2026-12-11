@@ -1,19 +1,26 @@
 /** Shared by the renderer, tile-cover recorder and numerical tests. No browser dependencies. */
 export const EARTH_CIRCUMFERENCE = 40075016.68557849;
-export const KWEEN: [number, number] = [34.55, 1.42];
+/**
+ * Cheminy, rounded to 2 decimal degrees on purpose.
+ * Do not store or ship a more precise coordinate for this point.
+ * While the camera is over it, stay at district scale or wider (see KWEEN_MAX_ZOOM).
+ */
+export const KWEEN: [number, number] = [34.58, 1.41];
+/** District scale. Do not zoom closer than this over KWEEN. */
+export const KWEEN_MAX_ZOOM = 9;
 /** Centre mark measured on the 2025-10-30 NAIP crop. Brief figure was 29.0201 N, 81.3000 W. */
 export const FIELD: [number, number] = [-81.300012, 29.020078];
 /** Long axis, clockwise from true north, toward the north end. Main stand is west. */
 export const FIELD_BEARING_DEG = 2.61;
 export const HANDOVER = 0.86;
 export const STAGES = [
-  { id: 'kween', caption: 'Kween, Uganda.', start: 0, end: 0.17, capture: 0.035 },
-  { id: 'arc', caption: 'Kween to DeLand.', start: 0.17, end: 0.32, capture: 0.24 },
+  { id: 'kween', caption: 'Cheminy, Kween District, Uganda.', sub: 'Below Mount Elgon.', start: 0, end: 0.17, capture: 0.035 },
+  { id: 'arc', caption: 'Cheminy to DeLand.', start: 0.17, end: 0.32, capture: 0.24 },
   { id: 'florida', caption: 'Florida.', start: 0.32, end: 0.49, capture: 0.39 },
   { id: 'volusia', caption: 'Volusia County.', start: 0.49, end: 0.64, capture: 0.55 },
   { id: 'deland', caption: 'DeLand.', start: 0.64, end: 0.76, capture: 0.69 },
-  { id: 'spec-martin', caption: 'Spec Martin Stadium. Home ground.', start: 0.76, end: HANDOVER, capture: 0.85 },
-  { id: 'handover', caption: 'Spec Martin Stadium. Home ground.', start: HANDOVER, end: 1, capture: 0.93 },
+  { id: 'spec-martin', caption: 'Spec Martin Stadium.', sub: 'Home ground.', pair: true, start: 0.76, end: HANDOVER, capture: 0.85 },
+  { id: 'handover', caption: 'Spec Martin Stadium.', sub: 'Home ground.', pair: true, start: HANDOVER, end: 1, capture: 0.93 },
 ] as const;
 export function clamp(x: number) { return Math.max(0, Math.min(1, x)); }
 export function smooth(x: number) { const t = clamp(x); return t*t*t*(t*(6*t-15)+10); }
