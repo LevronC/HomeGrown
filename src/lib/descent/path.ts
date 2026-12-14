@@ -16,8 +16,11 @@ export const FIELD: [number, number] = [-81.300012, 29.020078];
 export const FIELD_BEARING_DEG = 2.61;
 export const HANDOVER = 0.86;
 export const STAGES = [
-  { id: 'kween', caption: 'Cheminy, Kween District, Uganda.', sub: 'Below Mount Elgon.', start: 0, end: 0.17, capture: 0.035 },
-  { id: 'arc', caption: 'Cheminy to DeLand.', start: 0.17, end: 0.32, capture: 0.24 },
+  { id: 'kween', caption: 'Cheminy, Kween District, Uganda.', sub: 'Below Mount Elgon.', start: 0, end: 0.068, capture: 0.035 },
+  { id: 'uganda', caption: 'Uganda.', start: 0.068, end: 0.135, capture: 0.103 },
+  { id: 'africa', caption: 'Africa.', start: 0.135, end: 0.199, capture: 0.175 },
+  { id: 'arc', caption: 'Across the Atlantic.', start: 0.199, end: 0.264, capture: 0.234 },
+  { id: 'usa', caption: 'United States.', start: 0.264, end: 0.32, capture: 0.295 },
   { id: 'florida', caption: 'Florida.', start: 0.32, end: 0.49, capture: 0.39 },
   { id: 'volusia', caption: 'Volusia County.', start: 0.49, end: 0.64, capture: 0.55 },
   { id: 'deland', caption: 'DeLand.', start: 0.64, end: 0.76, capture: 0.69 },
@@ -60,9 +63,13 @@ export function cameraAt(tRaw: number, width: number, height: number) {
   const nearZ=openZ-Math.log2(1.15);
   const keys: {t:number; c:[number,number]; z:number}[]=[
     {t:0,c:KWEEN,z:openZ},
-    {t:0.07,c:KWEEN,z:nearZ},
-    {t:0.12,c:KWEEN,z:mobile?0.5:1.6},
-    {t:0.16,c:greatCircle(0.22),z:mobile?0.35:1.3},
+    {t:0.049,c:KWEEN,z:nearZ},
+    {t:0.088,c:[32.4,1.4],z:zoomForShortSide(1.4,width,height,930000)},
+    {t:0.118,c:[32.4,1.4],z:zoomForShortSide(1.4,width,height,1000000)},
+    {t:0.166,c:[20,3],z:mobile?0.38:1.45},
+    {t:0.192,c:[18,4],z:mobile?0.35:1.4},
+    {t:0.234,c:greatCircle(0.5),z:mobile?0.3:1.2},
+    {t:0.284,c:[-95,37],z:mobile?1.8:2.65},
     {t:0.31,c:[-77,30],z:mobile?2.6:3.2},
     {t:0.42,c:[-83.2,28.3],z:mobile?4.7:5.2},
     {t:0.56,c:[-81.18,29.05],z:mobile?7.4:8.0},

@@ -148,6 +148,7 @@ export function DescentMap({ onUnavailable }: { onUnavailable: () => void }) {
       m.on('error', (e) => console.error('Map imagery:', e.error.message));
       m.once('load', async () => {
         if (cancelled) return;
+        host.current?.setAttribute('data-ready', 'true');
         m.addLayer(createArc(() => getScrollState().globe));
         // Pre-filtered copies for every plate, plus the wider plates themselves, once their bytes are here.
         if (handovers && district && heroUrl) {
@@ -207,7 +208,7 @@ export function DescentMap({ onUnavailable }: { onUnavailable: () => void }) {
             (window as unknown as { __platesReady?: boolean }).__platesReady = true;
           })().catch((error) => console.error('Kween plates', error));
         }
-        for (const name of ['florida', 'volusia', 'deland']) {
+        for (const name of ['uganda', 'florida', 'volusia', 'deland']) {
           m.addSource(name, { type: 'geojson', data: `/geo/${name}.json`, lineMetrics: true });
           for (const halo of [true, false]) {
             m.addLayer({
@@ -251,7 +252,7 @@ export function DescentMap({ onUnavailable }: { onUnavailable: () => void }) {
             });
             m.addLayer({ id: 'ortho', type: 'raster', source: 'ortho', minzoom: 14, paint: { 'raster-fade-duration': 0 } }, 'marker');
           }
-          for (const s of STAGES.filter((s) => ['florida', 'volusia', 'deland'].includes(s.id))) {
+          for (const s of STAGES.filter((s) => ['uganda', 'florida', 'volusia', 'deland'].includes(s.id))) {
             const p = clamp((t - s.start) / 0.045);
             const opacity = t < s.start ? 0 : 1 - clamp((t - (s.end - 0.025)) / 0.025);
             for (const suffix of ['halo', 'line']) {

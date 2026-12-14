@@ -158,7 +158,13 @@ function MoveGroup({ moment, forced }: { moment: Moment; forced: boolean | null 
       if (mode === "live") pointOnMove(curves, ballT, tmp);
       else pointOnMove(curves, drawn, tmp);
       vis.ball.position.copy(tmp);
-      vis.ball.position.y += 0.35;
+      if (mode === "live") {
+        vis.ball.scale.setScalar(.37);
+        vis.ball.position.y = .23 + (tmp.y - .25) * .24;
+      } else {
+        vis.ball.scale.setScalar(1);
+        vis.ball.position.y += .35;
+      }
     }
   });
 

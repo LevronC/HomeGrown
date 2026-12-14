@@ -152,6 +152,14 @@ export function Scorebug({ forceVisible = false }: ScorebugProps) {
               );
             })}
           </ul>
+          <button className="w-full border-t border-black/15 px-3 py-3 text-left text-sm" onClick={() => {
+            setOpen(false);
+            const settings = document.querySelector<HTMLDetailsElement>("#match-settings");
+            if (settings) {
+              settings.open = true;
+              settings.querySelector("select")?.focus({preventScroll:true});
+            }
+          }}>Appearance and crowd sound</button>
         </div>
       )}
     </nav>

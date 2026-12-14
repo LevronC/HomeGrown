@@ -38,7 +38,7 @@ try {
   for (const [width, height] of [[1440, 900], [390, 844]]) {
     // Stills.
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
-    await page.goto(base, { waitUntil: "networkidle" });
+    await page.goto(new URL("/?story=1",base).href, { waitUntil: "networkidle" });
     await page.waitForFunction(() => window.__descentMap?.loaded?.() ?? true, null, { timeout: 30_000 }).catch(() => {});
     await page.waitForTimeout(1500);
     const files = [];
@@ -64,7 +64,7 @@ try {
     await fs.rm(dir, { recursive: true, force: true });
     const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, recordVideo: { dir, size: { width, height } } });
     const vp = await ctx.newPage();
-    await vp.goto(base, { waitUntil: "networkidle" });
+    await vp.goto(new URL("/?story=1",base).href, { waitUntil: "networkidle" });
     await vp.waitForTimeout(2000);
     const lead = await vp.evaluate(() => performance.now());
     await vp.evaluate((ms) => new Promise((resolve) => {

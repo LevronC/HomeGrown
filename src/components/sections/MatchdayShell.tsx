@@ -4,8 +4,10 @@ import dynamic from "next/dynamic";
 import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react";
 import { DuskPaper } from "@/components/chrome/DuskPaper";
 import { DebugOverlay, type DebugTelemetry } from "@/components/chrome/DebugOverlay";
+import { MatchSettings } from "@/components/chrome/MatchSettings";
 import { QuickViewLink } from "@/components/chrome/QuickViewLink";
 import { Scorebug } from "@/components/chrome/Scorebug";
+import {playRun} from "@/components/stadium/warmup";
 import { LineupCard } from "@/components/overlays/LineupCard";
 import { Eyebrow, Panel } from "@/components/overlays/primitives";
 import { DescentCaptions } from "@/components/descent/DescentCaptions";
@@ -199,7 +201,7 @@ export function MatchdayShell({
   const reducedMotion = useReducedMotion();
   const [noWebGL, setNoWebGL] = useState(false);
   const globe = useScrollSelector((s) => s.globe, 0);
-  const prepareStadium = useScrollSelector(s => s.globe > 0.72, false);
+  const prepareStadium = useScrollSelector(s => s.globe > 0.58, false);
   const arrived = useScrollSelector(s => s.globe >= HANDOVER, false);
   const stillRoute = reducedMotion || noWebGL;
   const mapVisible = !initialPreset && (stillRoute ? globe < 0.999 : !arrived || !sceneReady);
@@ -280,7 +282,7 @@ export function MatchdayShell({
 
       {!initialPreset && <DuskPaper />}
       <Scorebug forceVisible={!scrollDriven} />
-      <QuickViewLink />
+      <QuickViewLink /><MatchSettings />
       {debugEnabled && <DebugOverlay telemetry={telemetry} />}
 
       <main id="main-content" className="relative z-10">
@@ -289,20 +291,25 @@ export function MatchdayShell({
           id="pre-match"
           tabIndex={-1}
           aria-labelledby="pre-match-heading"
-          className="relative h-[750svh] focus:outline-none"
+          className="relative h-[1120svh] focus:outline-none"
         >
           <div className="sticky top-0 h-svh"><DescentCaptions /></div>
         </section>
 
+        <div aria-hidden="true" className="h-[55svh]" />
         {/* Section 1: Team news */}
         <section
           id="team-news"
           tabIndex={-1}
           aria-labelledby="team-news-heading"
-          className="mx-auto flex min-h-svh max-w-7xl items-center px-4 py-20 focus:outline-none sm:px-6"
+          className="mx-auto flex min-h-[148svh] max-w-7xl items-center px-4 py-20 focus:outline-none sm:px-6"
         >
-          <div className="w-full max-w-4xl">
+          <div className="w-full max-w-lg">
             <LineupCard portraitMode="photo" portraitSrc={portraitSrc} />
+            {!stillRoute && <div className="run-controls" role="group" aria-label="Warm up as Levi">
+              <button onClick={()=>playRun(1)}>↖ Dribble left</button>
+              <button onClick={()=>playRun(-1)}>Dribble right ↗</button>
+            </div>}
           </div>
         </section>
 
@@ -328,7 +335,7 @@ export function MatchdayShell({
           </Panel>
 
           {/* Open pitch window so the in-scene 4-3-3 reads before the printed team sheet */}
-          <div className="pointer-events-none h-[62svh] sm:h-[58svh]" aria-hidden="true" />
+          <div className="pointer-events-none h-[95svh] sm:h-[96svh]" aria-hidden="true" />
 
           <Panel variant="quiet" className="p-5 sm:p-6">
             <TeamSheetList />

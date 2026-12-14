@@ -23,7 +23,7 @@ export function DescentCaptions() {
   return (
     <div ref={ref} className="descent-captions">
       <h1 id="pre-match-heading" className="sr-only">From Cheminy to the home ground.</h1>
-      {STAGES.filter((s) => s.id !== 'arc').map((s) => {
+      {STAGES.map((s) => {
         const sub = 'sub' in s ? s.sub : '';
         const pair = 'pair' in s && s.pair;
         return (

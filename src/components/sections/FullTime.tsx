@@ -21,7 +21,7 @@ export function FullTime() {
       className="relative focus:outline-none"
     >
       {/* The lights come up over this stretch before the card arrives. */}
-      <div className="h-[80svh]" aria-hidden="true" />
+      <div className="flex h-[105svh] items-end pb-[20svh]"><p className="closing-line">Cheminy, Uganda.<br />DeLand, Florida.<br /><strong>Two places I call home.</strong></p></div>
       {/* On phones the card sits at the bottom of its block, so at the very end of the page, with the
           footer in view, it still clears the fixed scorebug and Quick view (check:transitions asserts it). */}
       <div className="mx-auto flex min-h-svh max-w-7xl items-end px-4 pt-24 pb-8 sm:items-center sm:px-6 sm:pb-24">
@@ -104,7 +104,7 @@ export function MatchFooter() {
           Imagery: USGS The National Map (NASA Blue Marble, Landsat, USDA NAIP), public domain. Stadium aerial: USDA
           NAIP, October 2025, public domain. Kween: Sentinel-2 cloudless 2024 (s2maps.eu) by EOX IT Services GmbH
           (contains modified Copernicus Sentinel data 2024), CC BY 4.0, colour-matched to the globe. Boundaries: US Census
-          Bureau TIGER/Line (Florida, Volusia County, DeLand; simplified, not an official Census product).
+          Bureau TIGER/Line (Florida, Volusia County, DeLand; simplified, not an official Census product). Uganda outline: Natural Earth via world-atlas.
         </p>
         <p className="font-medium">Built by Levi Cheptoyek.</p>
       </div>

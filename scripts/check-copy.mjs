@@ -43,7 +43,7 @@ try {
   for (const [width, height] of [[1440, 900], [390, 844]]) {
     for (const reducedMotion of ["no-preference", "reduce"]) {
       const page = await browser.newPage({ viewport: { width, height }, reducedMotion });
-      await page.goto(base, { waitUntil: "networkidle" });
+      await page.goto(new URL("/?story=1",base).href, { waitUntil: "networkidle" });
       // Self-test (CHECK_COPY_SELFTEST=1): plant banned copy to prove the check catches it.
       if (process.env.CHECK_COPY_SELFTEST) await page.evaluate(() => { const p = document.createElement("p"); p.textContent = "A seamless journey \u2014 we harness AI \u2728 Kampala \u2192 DeLand"; document.querySelector("main").append(p); });
       const total = await page.evaluate(() => document.documentElement.scrollHeight);

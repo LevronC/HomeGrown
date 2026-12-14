@@ -12,29 +12,32 @@ import { getScrollState } from "@/lib/scroll/scrollStore";
 /** Shared reveal radius for the markings (metres of the |z| + w|x| metric). */
 export const markingsReveal = { value: 1e6 };
 
-function createMowingStripeTexture(): THREE.DataTexture {
+function createMowingStripeTexture(rich:boolean): THREE.DataTexture {
   const stripeCount = 18;
-  const width = stripeCount * 4;
-  const height = 4;
+  const width = rich ? 1024 : stripeCount * 4;
+  const height = rich ? 1024 : 4;
+  let seed = 27;
   const data = new Uint8Array(width * height * 4);
 
-  const darkTurf = [48, 92, 52];
-  const lightTurf = [53, 100, 57];
+  const darkTurf = rich ? [13,72,46] : [48, 92, 52];
+  const lightTurf = rich ? [19,86,51] : [53, 100, 57];
 
   for (let x = 0; x < width; x++) {
-    const stripeIdx = Math.floor(x / 4);
+    const stripeIdx = Math.floor(x * stripeCount / width);
     const rgb = stripeIdx % 2 === 0 ? darkTurf : lightTurf;
     for (let y = 0; y < height; y++) {
       const idx = (y * width + x) * 4;
-      data[idx] = rgb[0];
-      data[idx + 1] = rgb[1];
-      data[idx + 2] = rgb[2];
+      seed = (seed * 16807) % 2147483647;
+      const variation = rich ? (seed / 2147483647 - .5)*17 + 2*Math.sin(.4*x) + 1.6*Math.cos(.13*y) : 0;
+      data[idx] = rgb[0]+variation;
+      data[idx + 1] = rgb[1]+variation;
+      data[idx + 2] = rgb[2]+variation;
       data[idx + 3] = 255;
     }
   }
 
   const tex = new THREE.DataTexture(data, width, height, THREE.RGBAFormat);
-  tex.magFilter = THREE.NearestFilter;
+  tex.magFilter = rich ? THREE.LinearFilter : THREE.NearestFilter;
   tex.minFilter = THREE.LinearMipmapLinearFilter;
   tex.generateMipmaps = true;
   tex.anisotropy = 4;
@@ -91,8 +94,8 @@ function mergeBatch(geos: THREE.BufferGeometry[]): THREE.BufferGeometry {
   return merged;
 }
 
-export function PitchMesh({ lowDetail = false }: { lowDetail?: boolean }) {
-  const stripeTexture = useMemo(() => createMowingStripeTexture(), []);
+export function PitchMesh({ lowDetail = false,richTurf=false }: { lowDetail?: boolean;richTurf?:boolean }) {
+  const stripeTexture = useMemo(() => createMowingStripeTexture(richTurf), [richTurf]);
   const photoStripe = useMemo(() => createPhotoTurfTexture(), []);
   const photoTurf = useRef<THREE.MeshBasicMaterial>(null);
   const photoApron = useRef<THREE.MeshBasicMaterial>(null);

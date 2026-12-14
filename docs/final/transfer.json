@@ -1,10 +1,10 @@
 {
- "base": "http://127.0.0.1:3111",
+ "base": "http://localhost:3129",
  "runs": {
   "mobile-390-dpr3": {
-   "totalMB": 8.37,
+   "totalMB": 8.38,
    "bySectionMB": {
-    "pre-match": 8.24,
+    "pre-match": 8.25,
     "team-news": 0.01,
     "team-sheet": 0,
     "first-half": 0.12,
@@ -26,7 +26,7 @@
   "mobile-390-dpr1": {
    "totalMB": 8.37,
    "bySectionMB": {
-    "pre-match": 8.24,
+    "pre-match": 8.25,
     "team-news": 0,
     "team-sheet": 0,
     "first-half": 0.12,
@@ -48,7 +48,7 @@
   "desktop-1440": {
    "totalMB": 15.53,
    "bySectionMB": {
-    "pre-match": 15.4,
+    "pre-match": 15.41,
     "team-news": 0.01,
     "team-sheet": 0,
     "first-half": 0.12,
@@ -70,9 +70,9 @@
  },
  "initialJs": {
   "scripts": 10,
-  "rawKB": 573.8,
-  "gzipKB": 174,
-  "inlineGzipKB": 2.2,
+  "rawKB": 581,
+  "gzipKB": 176.3,
+  "inlineGzipKB": 2.4,
   "heavyLibsInInitial": [],
   "budgetKB": 200,
   "pass": true
@@ -90,7 +90,7 @@
   }
  },
  "mobileFullScroll": {
-  "MB": 8.37,
+  "MB": 8.38,
   "budgetMB": 25,
   "pass": true
  }

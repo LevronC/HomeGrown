@@ -8,7 +8,7 @@ export function createArc(progress:()=>number): CustomLayerInterface {
   return {id:'flight-arc',type:'custom',renderingMode:'3d',
     onAdd(_map,gl){buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,points,gl.STATIC_DRAW);},
     render(raw,input:CustomRenderMethodInput){
-      const t=progress();if(t>.36)return;
+      const t=progress();if(t<.192 || t>.36)return;
       const gl=raw as WebGL2RenderingContext,{shaderData:s,defaultProjectionData:d}=input;
       let p=programs.get(s.variantName);
       if(!p){
@@ -23,7 +23,7 @@ export function createArc(progress:()=>number): CustomLayerInterface {
       gl.uniform4fv(gl.getUniformLocation(p,'u_projection_tile_mercator_coords'),d.tileMercatorCoords);
       gl.uniform4fv(gl.getUniformLocation(p,'u_projection_clipping_plane'),d.clippingPlane);
       gl.uniform1f(gl.getUniformLocation(p,'u_projection_transition'),d.projectionTransition);
-      gl.enable(gl.DEPTH_TEST);gl.depthMask(false);gl.lineWidth(1.5);gl.drawArrays(gl.LINE_STRIP,0,Math.max(2,Math.floor(clamp(t/.30)*257)));gl.depthMask(true);
+      gl.enable(gl.DEPTH_TEST);gl.depthMask(false);gl.lineWidth(1.5);gl.drawArrays(gl.LINE_STRIP,0,Math.max(2,Math.floor(clamp((t-.192)/.094)*257)));gl.depthMask(true);
     },onRemove(_map,gl){if(buffer)gl.deleteBuffer(buffer);for(const p of programs.values())gl.deleteProgram(p);programs.clear();}
   };
 }

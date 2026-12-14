@@ -1,5 +1,6 @@
 "use client";
 
+import { subscribeAppearance } from "@/components/chrome/MatchSettings";
 import Image from "next/image";
 import { useState, useSyncExternalStore } from "react";
 import { MOMENTS_BY_ID } from "@/content/firstHalf";
@@ -35,14 +36,18 @@ function useViewport(): { width: number; height: number } {
  * text placed with the same camera frame the still was rendered with.
  */
 export function ShotStill() {
-  const shot = useLiveShot((s) => `${s.presetId}|${s.replay && s.moveId ? s.moveId : ""}`, "aerial|");
-  const [presetId, moveId] = shot.split("|");
+  const shot = useLiveShot((s) => `${s.presetId}|${s.replay && s.moveId ? s.moveId : ""}|${s.shotId}`, "aerial||");
+  const [presetId, moveId, shotId] = shot.split("|");
   const view = useViewport();
   const portrait = view.width < view.height;
   const stillSize = portrait ? MOVE_STILL_SIZES.portrait : MOVE_STILL_SIZES.landscape;
-  const src = moveId
+  const night = useSyncExternalStore(subscribeAppearance, () => document.documentElement.dataset.match === "night", () => false);
+  const playerView = ["team-news","home-end","full-time"].includes(shotId);
+  const daySrc = playerView ? `/stills/player/${shotId}-${stillSize.width}.webp` : moveId
     ? `/stills/moves/${moveId}-${stillSize.width}.webp`
     : stillSrc(presetId as CameraPresetId, portrait);
+
+  const src = night ? daySrc.replace("/stills/", "/stills/night/").replace(/\.png$/, ".webp") : daySrc;
 
   // Crossfade: keep the previous still underneath while the new one fades in (derived state).
   const [layers, setLayers] = useState({ current: src, previous: src });

@@ -12,7 +12,7 @@ const views = [
   { w: 1440, h: 900, bp: '1440' },
   { w: 390, h: 844, bp: '390' },
 ] as const;
-/** The pull-out runs from the opening frame to its widest view at t = 0.16, inside the Kween stage. */
+/** The pull-out runs from the opening frame to its widest view at t = 0.16, before the Atlantic crossing. */
 const PULL_OUT_END = 0.16;
 
 describe('Kween pull-out plates', () => {
@@ -72,8 +72,8 @@ describe('Kween pull-out plates', () => {
         }
       });
 
-      it('crosses each handover once, in order, inside the Kween stage, with no closer view', () => {
-        expect(PULL_OUT_END).toBeLessThan(STAGES[0].end);
+      it('crosses each handover once, in order, before the Atlantic crossing, with no closer view', () => {
+        expect(PULL_OUT_END).toBeLessThan(STAGES.find(s => s.id === "arc")!.start);
         const crossings: number[][] = pull.plates.map(() => []);
         let last = cameraAt(0, w, h).zoom;
         for (let i = 1; i <= 4000; i++) {

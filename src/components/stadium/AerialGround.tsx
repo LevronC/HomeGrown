@@ -32,9 +32,9 @@ export function AerialGround({ onReady }: { onReady?: () => void }) {
           }
           setImage({ texture: t, bounds: meta.handoverBounds });
           ready.current?.();
-        });
+        }, undefined, () => { if (!cancelled) ready.current?.(); });
       })
-      .catch((error) => console.error('Aerial crop', error));
+      .catch(() => { if (!cancelled) ready.current?.(); });
     return () => {
       cancelled = true;
       texture?.dispose();

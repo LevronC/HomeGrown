@@ -14,7 +14,7 @@ try{for(const [width,height] of [[1440,900],[390,844]]){
   window.__contexts=[];window.__peakContexts=0;const original=HTMLCanvasElement.prototype.getContext;
   HTMLCanvasElement.prototype.getContext=function(...args){const gl=original.apply(this,args);if(gl&&String(args[0]).startsWith('webgl')&&!window.__contexts.includes(gl)){window.__contexts.push(gl);window.__peakContexts=Math.max(window.__peakContexts,window.__contexts.filter(g=>!g.isContextLost()).length);}return gl;};
  });
- await page.goto(base,{waitUntil:'networkidle'});await page.waitForFunction(()=>window.__descentMap?.loaded());
+ await page.goto(new URL("/?story=1",base).href,{waitUntil:'networkidle'});await page.waitForFunction(()=>window.__descentMap?.loaded());
  const range=await page.evaluate(()=>document.getElementById('pre-match').offsetHeight-innerHeight),samples=[];
  for(let i=0;i<=180;i++){
   const t=i/180;await page.evaluate(y=>window.scrollTo(0,y),Math.round(range*t));

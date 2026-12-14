@@ -14,7 +14,7 @@ try{for(const [width,height] of [[1440,900],[390,844]]){
  });
  const cdp=await ctx.newCDPSession(page);await cdp.send('Network.enable');
  let bytes=0;cdp.on('Network.loadingFinished',e=>{bytes+=e.encodedDataLength;});
- await page.goto(base,{waitUntil:'networkidle'});await page.waitForFunction(()=>window.__descentMap?.loaded());
+ await page.goto(new URL("/?story=1",base).href,{waitUntil:'networkidle'});await page.waitForFunction(()=>window.__descentMap?.loaded());
  await page.screenshot({path:`${out}/stills/kween-${width}.png`});
  const range=await page.evaluate(()=>document.getElementById('pre-match').offsetHeight-innerHeight);
  // Animation uses one browser rAF clock; no accumulated Playwright wheel overhead.
@@ -23,7 +23,7 @@ try{for(const [width,height] of [[1440,900],[390,844]]){
  const measured={bytes,MB:bytes/1e6,contexts:await page.evaluate(()=>window.__contexts.map(g=>({lost:g.isContextLost()}))),errors};
  const video=page.video();await ctx.close();await video.saveAs(`${out}/after-${width}.webm`);
  execFileSync('ffmpeg',['-y','-loglevel','error','-i',`${out}/after-${width}.webm`,'-vf',`fps=1,scale=${width===390?195:360}:-2,tile=6x4:padding=4:margin=4:color=white`,'-frames:v','1','-q:v','3',`${out}/after-${width}-contact.jpg`]);
- const c=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,reducedMotion:'no-preference'}),p=await c.newPage();await p.goto(base,{waitUntil:'networkidle'});
+ const c=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,reducedMotion:'no-preference'}),p=await c.newPage();await p.goto(new URL("/?story=1",base).href,{waitUntil:'networkidle'});
  for(const s of STAGES){await p.evaluate(t=>window.scrollTo(0,t*(document.getElementById('pre-match').offsetHeight-innerHeight)),s.capture);await p.waitForTimeout(1000);
   await p.screenshot({path:`${out}/stills/${s.id}-${width}.png`});
   const canvas=p.locator(s.capture<HANDOVER?'[data-map] canvas':'canvas').last();const buf=await canvas.screenshot();await sharp(buf).webp({quality:85}).toFile(`public/stills/descent/${s.id}-${width}.webp`);

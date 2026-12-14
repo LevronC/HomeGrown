@@ -72,13 +72,13 @@ export function LineupCard({ portraitMode = "photo", portraitSrc = null }: Lineu
             className="col-span-2 border-t border-black/10 pt-4 md:col-span-1 md:col-start-2"
           >
             <p className="text-base leading-relaxed text-black sm:text-lg">
-              Backend, AI retrieval and fintech systems.
+              From Cheminy in Kween District to Stetson University in DeLand.
             </p>
           </RevealItem>
         </div>
 
         <RevealItem index={4}>
-          <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-4 sm:mt-6 sm:grid-cols-3 lg:grid-cols-5">
+          <details><summary className="cursor-pointer py-3 text-sm font-medium">Engineering figures</summary><dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-4 sm:mt-6 sm:grid-cols-3 lg:grid-cols-5">
             {HEADLINE_METRICS.map((item, i) => (
               <div
                 key={item.label}
@@ -98,7 +98,7 @@ export function LineupCard({ portraitMode = "photo", portraitSrc = null }: Lineu
                 </dd>
               </div>
             ))}
-          </dl>
+          </dl></details>
         </RevealItem>
       </Panel>
     </Reveal>

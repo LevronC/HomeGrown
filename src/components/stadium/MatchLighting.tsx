@@ -44,16 +44,18 @@ export function MatchLighting({ forcedDusk = null, castShadow }: { forcedDusk?: 
   const day = useMemo(() => new THREE.Vector3(...KICKOFF_SUN_POSITION), []);
   const dusk = useMemo(() => new THREE.Vector3(...DUSK_SUN_POSITION), []);
   useFrame(() => {
-    const d = forcedDusk ?? duskProgress(getScrollState().enter["full-time"] ?? 0);
-    if (Math.abs(d - last.current) < 1e-4) return;
-    last.current = d;
+    const night = document.documentElement.dataset.match === "night";
+    const d = night ? 1 : document.documentElement.dataset.preference === "day" ? 0 : forcedDusk ?? duskProgress(getScrollState().enter["full-time"] ?? 0);
+    const key = night ? 2 : d;
+    if (Math.abs(key - last.current) < 1e-4) return;
+    last.current = key;
     // Read by scripts/check-match-transitions.mjs (dusk and floodlight levels on screen).
     (window as unknown as { __matchLight?: unknown }).__matchLight = { dusk: d, towers: TOWERS.map((_, i) => towerLevel(d, i)) };
 
     if (sun.current) {
       sunPos.copy(day).lerp(dusk, d);
       sun.current.position.copy(sunPos);
-      sun.current.intensity = THREE.MathUtils.lerp(1.32, 0.3, d);
+      sun.current.intensity = night ? 0 : THREE.MathUtils.lerp(1.32, 0.3, d);
       sun.current.color.copy(SUN_DAY).lerp(SUN_DUSK, d);
     }
     if (hemi.current) {
@@ -64,7 +66,7 @@ export function MatchLighting({ forcedDusk = null, castShadow }: { forcedDusk?: 
 
     // Background, fog and the paper plinth dim together so the horizon keeps no seam.
     // Same sRGB mix as the page's --paper (DuskPaper), so canvas and page agree at every step.
-    scratch.set(paperAt(d));
+    scratch.set(night ? "#121e26" : paperAt(d));
     if (scene.background instanceof THREE.Color) scene.background.copy(scratch);
     if (scene.fog) scene.fog.color.copy(scratch);
     const plinth = scene.getObjectByName("plinth") as THREE.Mesh | undefined;
@@ -121,9 +123,10 @@ export function Floodlights({ forcedDusk = null }: { forcedDusk?: number | null 
     []
   );
   useFrame(() => {
-    const d = forcedDusk ?? duskProgress(getScrollState().enter["full-time"] ?? 0);
+    const night = document.documentElement.dataset.match === "night";
+    const d = night ? 1 : document.documentElement.dataset.preference === "day" ? 0 : forcedDusk ?? duskProgress(getScrollState().enter["full-time"] ?? 0);
     spots.current.forEach((s, i) => {
-      if (s) s.intensity = towerLevel(d, i) * 9000;
+      if (s) { s.castShadow = night && i === 0; s.intensity = towerLevel(d, i) * (night ? 14500 : 9000); }
     });
   });
   return (

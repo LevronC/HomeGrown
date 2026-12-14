@@ -1,0 +1,149 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import { mkdir } from "node:fs/promises";
+const browser = await chromium.launch({
+  args: ["--use-gl=angle", "--use-angle=metal"],
+});
+const base = process.env.BASE_URL || "http://localhost:3000";
+await mkdir(".cache/review", { recursive: true });
+try {
+  for (const width of [1440, 390]) {
+    const page = await browser.newPage({
+      viewport: { width, height: width === 390 ? 844 : 900 },
+    });
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (m) => {
+      if (
+        /Shader Error|synchronously unmount a root|removeChild/.test(m.text())
+      )
+        errors.push(m.text());
+    });
+    await page.goto(base, { waitUntil: "networkidle" });
+    await page.locator("canvas").first().waitFor();
+    await page.waitForTimeout(3300);
+    await page.screenshot({ path: ".cache/review/kickoff" + width + ".jpg" });
+    const click = (label) =>
+      page.getByRole("button", { name: label, exact: true }).first().click();
+    await click("Guided tour");
+    for (const zone of [
+      "about",
+      "projects",
+      "experience",
+      "leadership",
+      "skills",
+      "contact",
+    ]) {
+      await page.waitForURL("**/#" + zone);
+      await page.locator(".panel h2").waitFor();
+      if (zone === "about") {
+        for (const [label, slug] of [
+          ["Close-up", "/close"],
+          ["Side", "/side"],
+          ["Back", "/back"],
+          ["Full player", "/field"],
+          ["Front", ""],
+        ]) {
+          await click(label);
+          await page.waitForURL("**/#about" + slug);
+          await page
+            .getByRole("button", { name: label, exact: true, pressed: true })
+            .waitFor();
+          assert.equal(
+            await page.locator(".playerViews [aria-pressed=true]").innerText(),
+            label,
+          );
+        }
+        await page.locator(".chapters27 button").nth(1).click();
+        await page
+          .getByText("DeLand · September 2024", { exact: true })
+          .waitFor();
+        await page.locator(".chapters27 button").last().click();
+        await page.getByText("Central Florida", { exact: true }).waitFor();
+      }
+      if (zone === "experience") {
+        await page.getByRole("heading", { name: "AdventHealth" }).waitFor();
+        await click("Airtel Uganda");
+        await page.waitForURL("**/#experience/airtel");
+        await page.keyboard.press("ArrowRight");
+        await page
+          .getByRole("heading", { name: "Stetson University" })
+          .waitFor();
+        await click("The Salvation Army");
+        await page
+          .locator(".timeline button[aria-pressed=true]")
+          .getAttribute("aria-label")
+          .then((label) => assert.equal(label, "The Salvation Army"));
+      }
+      if (zone === "leadership") {
+        await page.locator(".captains button").nth(1).click();
+        await page.waitForURL("**/#leadership/1");
+        await page
+          .getByText("VP, ColorStack", { exact: true })
+          .first()
+          .waitFor();
+      }
+      if (zone === "skills") {
+        await click("FastAPI");
+        await page.waitForURL("**/#skills/FastAPI");
+        await page
+          .locator(".panel .playrow")
+          .filter({ hasText: "Gripper" })
+          .waitFor();
+      }
+      if (zone === "projects") {
+        await page.locator(".panel .playrow").nth(1).click();
+        await page
+          .getByRole("region", { name: "Mukwano match simulation" })
+          .waitFor();
+        await click("Step");
+        await page.getByText("Reads 1").first().waitFor();
+      }
+      if (zone !== "contact")
+        await page.locator(".panel footer .primary").click();
+    }
+    await click("Left");
+    await click("Show field");
+    await click("Show panel ↑");
+    await page.keyboard.press("Escape");
+    await page.locator(".marker").first().waitFor();
+    assert.equal(await page.locator(".marker").count(), 6);
+    await click("DeLand view");
+    await page.waitForURL("**/#field/deland");
+    await page.locator(".marker").first().waitFor({ state: "detached" });
+    await page.waitForTimeout(2650);
+    await page.screenshot({ path: ".cache/review/deland-" + width + ".jpg" });
+    await click("Back to pitch");
+    await page.waitForURL("**/#field");
+    await page.locator(".marker").first().waitFor({ state: "visible" });
+    await page.locator(".marker").first().press("Enter");
+    await page.waitForURL("**/#about");
+    await page.keyboard.press("Escape");
+    await page.locator(".marker").first().waitFor();
+    await page.keyboard.press("n");
+    await page.waitForFunction(
+      () => document.documentElement.dataset.match === "day",
+    );
+    await page.keyboard.press("c");
+    await page.getByLabel("Search portfolio").fill("Prisma");
+    await page.locator(".panel .playrow").first().click();
+    await page.waitForURL("**/#projects/mukwano");
+    await page.keyboard.press("q");
+    await click("Python");
+    assert.equal(
+      await page
+        .locator(".programme summary")
+        .filter({ hasText: "Mukwano" })
+        .count(),
+      0,
+    );
+    await page.locator(".programme .primary").last().click();
+    await page.locator(".scored").waitFor();
+    assert.equal(await page.locator("video").count(), 0);
+    assert.deepEqual(errors, []);
+    console.log(width, "passed");
+    await page.close();
+  }
+} finally {
+  await browser.close();
+}

@@ -79,7 +79,7 @@ const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=me
 try {
   for (const [width, height] of [[1440, 900], [390, 844]]) {
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
-    await page.goto(base, { waitUntil: "networkidle" });
+    await page.goto(new URL("/?story=1",base).href, { waitUntil: "networkidle" });
     await page.waitForTimeout(1200);
     const files = [];
     for (const [name, expr, wait] of BEATS[section]) {
@@ -109,7 +109,7 @@ try {
 
     // Reduced motion: the still route on each replay.
     const rm = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: "reduce" });
-    await rm.goto(base, { waitUntil: "networkidle" });
+    await rm.goto(new URL("/?story=1",base).href, { waitUntil: "networkidle" });
     for (const [m, expr] of REDUCED[section]) {
       await rm.evaluate((y) => window.scrollTo(0, y), await rm.evaluate(expr));
       await rm.waitForTimeout(900);

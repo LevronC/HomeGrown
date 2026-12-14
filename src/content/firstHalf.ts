@@ -139,8 +139,8 @@ export const MOMENTS: readonly Moment[] = [
       { id: "map", label: "MAP floor path estimate", x: 0, z: -35 },
     ],
     embed: {
-      src: `${PORTFOLIO}/projects/floor-localization/`,
-      title: "Floor-Level Localization simulator",
+      src: "/simulations/stand-level.html",
+      title: "Seating tier simulator",
     },
   },
 ];

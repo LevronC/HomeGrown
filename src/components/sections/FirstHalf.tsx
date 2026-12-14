@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { FIRST_HALF_ADDED_MINUTES, MOMENTS, type Moment } from "@/content/firstHalf";
+import { SubstitutionReplay } from "./SubstitutionReplay";
 import { Eyebrow, Panel, Reveal, RevealItem } from "@/components/overlays/primitives";
 
 /**
@@ -20,7 +21,7 @@ export function FirstHalf() {
             Three moments from the first half.
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
-            Each one live from the main camera, then the replay, with the build drawn on the pitch as a passing move.
+            Follow No. 27 through midfield. Each replay traces a project from the first pass to the result.
           </p>
         </Panel>
       </div>
@@ -38,7 +39,7 @@ function MomentBlock({ moment: m }: { moment: Moment }) {
   return (
     <article aria-labelledby={`moment-${m.id}-heading`} data-moment={m.id}>
       {/* Live play: the ball runs the move (main camera pans with it). */}
-      <div id={`shot-${m.id}-live`} data-shot className="relative h-[105svh]" aria-hidden="true">
+      <div id={`shot-${m.id}-live`} data-shot className="relative h-[170svh]" aria-hidden="true">
         {/*
          * Clock keyframes: the minute starts at the live cut (this beat's top at 67.5% of the viewport,
          * so the marker sits 17.5svh above it, reaching the centre at the cut) and runs to 59 s at the
@@ -48,8 +49,9 @@ function MomentBlock({ moment: m }: { moment: Moment }) {
         <div data-clock-seconds={m.minute * 60 + 59} className="absolute left-0 top-[calc(100%-17.5svh)] h-px w-px" />
       </div>
       {/* Replay: freeze-frame, the move drawn as telestration. */}
-      <div id={`shot-${m.id}-replay`} data-shot className="h-[150svh]" aria-hidden="true" />
+      <div id={`shot-${m.id}-replay`} data-shot className="h-[195svh]" aria-hidden="true" />
       <div className="mx-auto max-w-7xl px-4 pb-[30svh] sm:px-6">
+        {m.id === "mukwano" && <SubstitutionReplay />}
         <MomentPanel moment={m} />
       </div>
     </article>
@@ -71,6 +73,7 @@ function MomentPanel({ moment: m }: { moment: Moment }) {
           <p className="mt-3 text-base leading-relaxed text-muted">{m.summary}</p>
         </RevealItem>
 
+        <details className="mt-4"><summary className="cursor-pointer py-2 font-medium">My role, stack and results</summary>
         <RevealItem index={1}>
           <dl className="mt-5 grid gap-x-6 gap-y-4 border-t border-black/10 pt-5 text-sm leading-relaxed sm:grid-cols-[8.5rem_1fr] sm:text-base">
             <dt className="font-medium text-black">What it is</dt>
@@ -117,6 +120,7 @@ function MomentPanel({ moment: m }: { moment: Moment }) {
           </div>
         </RevealItem>
 
+        </details>
         {m.embed ? (
           <RevealItem index={3}>
             <SimulatorEmbed src={m.embed.src} title={m.embed.title} />
@@ -149,8 +153,7 @@ function MomentPanel({ moment: m }: { moment: Moment }) {
 }
 
 /**
- * The bare simulator, mounted only once the panel is close to the viewport (nothing loads before).
- * The host sends no X-Frame-Options or CSP frame-ancestors (checked 2026-12-10), so it can be framed.
+ * The local seating-tier simulation mounts when its panel approaches the viewport.
  *
  * A "Click to interact" shield sits over the frame so the page scrolls normally across it. Clicking,
  * tapping or pressing Enter/Space on the shield hands input to the simulator; moving the pointer out
@@ -240,7 +243,7 @@ export function SimulatorEmbed({ src, title }: { src: string; title: string }) {
             className="h-full w-full"
             style={{ pointerEvents: active ? "auto" : "none" }}
             referrerPolicy="no-referrer"
-            sandbox="allow-scripts allow-same-origin"
+            sandbox="allow-scripts"
           />
         ) : (
           <div className="flex h-full items-center justify-center text-sm text-muted">Loading the simulator</div>
@@ -262,7 +265,7 @@ export function SimulatorEmbed({ src, title }: { src: string; title: string }) {
       </div>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
         <p>
-          The live simulator from the case study.{" "}
+          A fictional stadium example using the nearest tier by height.{" "}
           <a href={src} target="_blank" rel="noopener noreferrer" className="font-medium text-stetson underline underline-offset-2">
             Open it full screen<span className="sr-only"> (opens in a new tab)</span>
           </a>

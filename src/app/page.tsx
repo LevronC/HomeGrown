@@ -1,3 +1,4 @@
+import Explore from "@/components/explore/Explore";
 import fs from "node:fs";
 import path from "node:path";
 import { MOMENTS_BY_ID } from "@/content/firstHalf";
@@ -8,6 +9,7 @@ import { CAMERA_PRESETS } from "@/lib/stadium/presets";
 
 interface PageProps {
   searchParams: Promise<{
+    story?:string;
     preset?: string;
     still?: string;
     passingMove?: string;
@@ -19,6 +21,7 @@ interface PageProps {
 
 export default async function HomePage({ searchParams }: PageProps) {
   const params = await searchParams;
+  if (!params.story && !params.preset && !params.still && !params.debug && !params.move && !params.passingMove) return <Explore/>;
   const presetCandidate = params.preset as CameraPresetId | undefined;
   const validPreset =
     presetCandidate && presetCandidate in CAMERA_PRESETS

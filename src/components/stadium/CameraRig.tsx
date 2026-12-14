@@ -1,12 +1,13 @@
 "use client";
 
+import {warmup} from "./warmup";
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import * as THREE from "three";
 import type { CameraPresetId } from "@/lib/sections/registry";
 import { getScrollState } from "@/lib/scroll/scrollStore";
 import { resolveForcedShot } from "@/lib/stadium/cameraShots";
-import { CUT_SHOT_IDS, resolveLiveShot } from "@/lib/stadium/liveShot";
+import { CUT_SHOT_IDS, resolveLiveShot, walkToHomeEnd } from "@/lib/stadium/liveShot";
 import { applyDrift, DRIFT_EASE_RATE } from "@/lib/stadium/drift";
 
 interface CameraRigProps {
@@ -42,6 +43,25 @@ export function CameraRig({ forcedPreset = null, onPresetChange }: CameraRigProp
       ? resolveForcedShot(forcedPreset, aspect)
       : resolveLiveShot(aspect);
 
+    const tracking = !forcedPreset && shot.shotId === "second-half" && aspect >= 1.35;
+    if (tracking) {
+      const x = walkToHomeEnd(scroll);
+      shot.position.set(x + 5.2, 1.85, x * .0455);
+      shot.target.set(x, .98, x * .0455);
+      shot.fov = 39;
+    }
+    // A low reverse view looks over the midfielder's shoulder toward the west stand.
+    if (!forcedPreset && ["team-news", "home-end", "full-time"].includes(shot.shotId)) {
+      const home = shot.shotId === "home-end";
+      const run=warmup();
+      const x = shot.shotId === "team-news" ? -run.distance : -23;
+      const distance = aspect < 1 ? 4.3 : home ? 4.8 : 3.75;
+      const offsetZ = (shot.shotId==="team-news"?run.z:0)+(aspect < 1 ? 0 : (home ? -1 : 1) * distance * Math.min(.29, aspect * .16));
+      shot.position.set(x + distance, 1.24, offsetZ + x * .0455);
+      shot.target.set(x, aspect < 1 ? .57 : 1.08, offsetZ + x * .0455);
+      shot.fov = 42;
+    }
+
     if (shot.presetId !== lastPreset.current) {
       lastPreset.current = shot.presetId;
       onPresetChange?.(shot.presetId);
@@ -50,7 +70,7 @@ export function CameraRig({ forcedPreset = null, onPresetChange }: CameraRigProp
     // Live cuts and replay wipes switch in one frame; scrub sections ease.
     const shotCut =
       lastShotId.current !== shot.shotId &&
-      (CUT_SHOT_IDS.has(shot.shotId) || (lastShotId.current !== null && CUT_SHOT_IDS.has(lastShotId.current)));
+      (tracking || lastShotId.current === "second-half" || CUT_SHOT_IDS.has(shot.shotId) || (lastShotId.current !== null && CUT_SHOT_IDS.has(lastShotId.current)));
     if (lastShotId.current !== shot.shotId) {
       // Read by `npm run check:transitions` (section 3 camera grammar); written only on change.
       (window as unknown as { __liveShot?: unknown }).__liveShot = { shotId: shot.shotId, presetId: shot.presetId, replay: shot.replay, moveId: shot.moveId };
@@ -59,6 +79,7 @@ export function CameraRig({ forcedPreset = null, onPresetChange }: CameraRigProp
     const isCut =
       !current.current ||
       shotCut ||
+      (shot.shotId === "team-news" && current.current.pos.y > 10) ||
       Boolean(forcedPreset) ||
       scroll.globe < 1 ||
       lastResolvedPos.current.distanceTo(shot.position) > CUT_DISTANCE_M;

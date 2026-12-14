@@ -48,3 +48,10 @@ export function resolveLiveShot(aspect: number): ResolvedShot {
   const s = getScrollState();
   return resolveShotFor(s, aspect, shownWipes(passedWipeCount(s.enter, MATCH_SECTIONS)));
 }
+
+/** Keep the broadcast camera and No. 27 on the same path to the west stand. */
+export function walkToHomeEnd(scroll: Readonly<ScrollState>) {
+  const progress = scroll.activeSectionId === "second-half" ? scroll.phaseProgress :
+    scroll.activeSectionId === "home-end" ? 1 : 0;
+  return -15 - 8 * progress;
+}

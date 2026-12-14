@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Eyebrow, Panel, Reveal, RevealItem } from "@/components/overlays/primitives";
 import { HOME_END, HOME_END_COPY } from "@/content/secondHalf";
 import { SECOND_HALF_HANDOFF_MINUTE } from "./SecondHalf";
@@ -10,6 +11,15 @@ import { SECOND_HALF_HANDOFF_MINUTE } from "./SecondHalf";
  * Community work in DeLand. The clock runs on to 90:00.
  */
 export function HomeEnd() {
+  const [singing,setSinging]=useState(false);
+  useEffect(()=>{
+    const song=document.getElementById("stand-chant") as HTMLAudioElement|null;
+    if(!song)return;
+    const update=()=>setSinging(!song.paused);
+    song.addEventListener("play",update);
+    song.addEventListener("pause",update);
+    return ()=>{song.removeEventListener("play",update);song.removeEventListener("pause",update)};
+  },[]);
   return (
     <section
       id="home-end"
@@ -21,8 +31,11 @@ export function HomeEnd() {
       <div data-clock-seconds={90 * 60} className="absolute bottom-0 left-0 h-px w-px" aria-hidden="true" />
 
       {/* Open view of the stand as the camera turns. */}
-      <div className="h-[70svh]" aria-hidden="true" />
+      <div className="h-[100svh]" aria-hidden="true" />
 
+      <figure className="home-quote"><blockquote>{HOME_END_COPY.bonner}</blockquote><figcaption>Levi Cheptoyek · Bonner Program at Stetson</figcaption>
+        <button className="chant mt-5" onClick={()=>window.dispatchEvent(new Event("hatters-call"))}>{singing?"Stop the chant":"Lead the chant · Go Hatters!"}</button>
+        <p className="mt-2 text-sm">Plays a simulated crowd for seven seconds.</p></figure>
       <div className="mx-auto flex max-w-7xl justify-end px-4 pb-[45svh] sm:px-6">
         <Reveal className="w-full max-w-lg">
           <Panel className="p-5 sm:p-7">
@@ -44,11 +57,11 @@ export function HomeEnd() {
                       {c.role} · <span className="font-broadcast tabular-nums-broadcast">{c.dates}</span>
                     </p>
                     {c.lead ? <p className="mt-1.5 text-sm font-medium leading-relaxed text-black sm:text-base">{c.lead}</p> : null}
-                    <ul className="mt-1.5 space-y-1.5 text-sm leading-relaxed text-black sm:text-base">
+                    <details open={c.id !== "hhi"}><summary className="cursor-pointer py-3 text-sm font-medium">Work in the community</summary><ul className="mt-1.5 space-y-1.5 text-sm leading-relaxed text-black sm:text-base">
                       {c.impact.map((line) => (
                         <li key={line}>{line}</li>
                       ))}
-                    </ul>
+                    </ul></details>
                     {c.link ? (
                       <a
                         href={c.link.href}
@@ -62,11 +75,7 @@ export function HomeEnd() {
                     ) : null}
                   </li>
                 ))}
-                <li>
-                  <h3 className="text-lg font-medium text-black">Bonner Program at Stetson</h3>
-                  <p className="text-sm text-muted">Community service</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-black sm:text-base">{HOME_END_COPY.bonner}</p>
-                </li>
+
               </ul>
             </RevealItem>
           </Panel>

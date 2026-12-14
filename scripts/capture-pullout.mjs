@@ -34,7 +34,7 @@ const report = {};
 try {
   for (const [width, height] of [[1440, 900], [390, 844]]) {
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: 'no-preference' });
-    await page.goto(base, { waitUntil: 'networkidle' });
+    await page.goto(new URL("/?story=1",base).href, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => window.__descentMap?.loaded() && window.__platesReady, null, { timeout: 30_000 });
     const { range, pullOut } = await page.evaluate(() => ({
       range: document.getElementById('pre-match').offsetHeight - innerHeight,

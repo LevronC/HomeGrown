@@ -7,9 +7,9 @@ import {releaseMap} from '@/lib/descent/mapLifecycle';
 import aerialMeta from '../public/aerial/metadata.json';
 describe('Real geography descent',()=>{
  it('visits every stage in order with contiguous caption reading windows',()=>{
-  expect(STAGES.map(s=>s.id)).toEqual(['kween','arc','florida','volusia','deland','spec-martin','handover']);
+  expect(STAGES.map(s=>s.id)).toEqual(['kween','uganda','africa','arc','usa','florida','volusia','deland','spec-martin','handover']);
   STAGES.slice(1).forEach((s,i)=>expect(s.start).toBe(STAGES[i].end));
-  STAGES.forEach(s=>expect(s.end-s.start).toBeGreaterThanOrEqual(.09-1e-8));
+  STAGES.forEach(s=>expect(s.end-s.start).toBeGreaterThanOrEqual(.055));
  });
  it('has one speed rise and fall per travel segment, without a stationary pause',()=>{
   const d=1e-4;let last=0;

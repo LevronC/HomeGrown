@@ -43,7 +43,7 @@ export function SecondHalf() {
         </Panel>
       </div>
 
-      <ol aria-label="Career, in order" className="mx-auto max-w-7xl space-y-[38svh] px-4 pb-[30svh] sm:px-6">
+      <ol aria-label="Career, in order" className="mx-auto max-w-7xl space-y-[18svh] px-4 pb-[30svh] sm:px-6">
         {SPELLS.map((spell, i) => (
           <li key={spell.id} data-spell={spell.id} className={i % 2 ? "flex justify-end" : "flex justify-start"}>
             <TransferGraphic spell={spell} />

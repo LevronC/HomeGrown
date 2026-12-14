@@ -51,9 +51,10 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en" suppressHydrationWarning
       className={`${hankenGrotesk.variable} ${barlowCondensed.variable} h-full`}
     >
+      <head><script dangerouslySetInnerHTML={{__html: `(function(){var m="system";try{m=localStorage.getItem("match-mode")||m}catch(e){}document.documentElement.dataset.match=(m==="night"||(m==="system"&&matchMedia("(prefers-color-scheme:dark)").matches))?"night":"day"})()`}} /></head>
       <body className="min-h-full bg-background text-foreground antialiased">
         <a href="#main-content" className="skip-link">
           Skip to main content

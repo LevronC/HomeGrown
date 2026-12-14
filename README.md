@@ -1,14 +1,16 @@
 # Matchday 27
 
-A private, art-directed portfolio told as one home matchday at a stylised Spec Martin Stadium in DeLand, Florida. The visitor scrolls from a real-imagery globe over Kween, Uganda, down to the home ground. Then the match runs from kickoff to full time, and each phase carries part of the work: team news, the team sheet (skills as a 4-3-3), three projects in the first half with replays drawn as passing moves, half-time, transfer history, the home end, stoppage time and full time.
+The default view opens at midfield with Levi Cheptoyek, No. 27. Explore six zones or take the guided tour. Keys 1–6 open zones, Esc returns to the pitch, K shoots, C opens the local coach, M opens the menu, N changes lighting and Q opens the one-page programme. Try `/#projects/mukwano` for the substitution replay. Run `node scripts/check-explore.mjs` against the dev server to test desktop and phone navigation.
 
-It is not the recruiter portfolio, which stays separate and is linked from every screen as "Quick view". The site is private: `noindex, nofollow` in the page and in an `X-Robots-Tag` header, `robots.txt` disallows everything, and there is no sitemap, no social preview image and no analytics.
+The original scroll story is available via the menu or `/?story=1`. The visitor scrolls from a real-imagery globe over Kween, Uganda, down to the home ground. Then the match runs from kickoff to full time, and each phase carries part of the work: team news, the team sheet (skills as a 4-3-3), three projects in the first half with replays drawn as passing moves, half-time, transfer history, the home end, stoppage time and full time.
+
+The scroll story also links to the separate recruiter portfolio. The site is private: `noindex, nofollow` in the page and in an `X-Robots-Tag` header, `robots.txt` disallows everything, and there is no sitemap, no social preview image and no analytics.
 
 The standing brief is `docs/BRIEF.md`. The build plan and conventions are in `docs/PLAN.md`, the camera presets in `docs/SHOTLIST.md`, the copy and its sources in `docs/CONTENT.md`, and the design tokens in `docs/DESIGN_TOKENS.md`.
 
 ## Stack
 
-Next.js 16 (App Router), TypeScript strict, Tailwind CSS 4, React Three Fiber 9 with drei and three.js 0.187 for the stadium, MapLibre GL 5 for the section 0 globe, Lenis for smooth scroll, Spark for the splat harness, and Vitest and Playwright for tests and checks. The stadium is procedural: there are no downloaded models.
+Next.js 16 (App Router), TypeScript strict, Tailwind CSS 4, React Three Fiber 9 with drei and three.js 0.187 for the stadium, MapLibre GL 5 for the section 0 globe, Lenis for smooth scroll, Spark for the splat harness, and Vitest and Playwright for tests and checks. The stadium is procedural. The player uses a local GLB and retargeted motion data, with credits in [the media notes](docs/matchday-media.md).
 
 ## Run it
 
@@ -69,6 +71,12 @@ After running the checks, restore the files they regenerate: `git checkout -- do
 Every imagery and boundary credit appears in the site footer. Provenance details (tile manifests, URLs, acquisition dates, simplification tolerances) are in `docs/PLAN.md`, `public/aerial/metadata.json`, `public/aerial/kween.json` and `public/tiles/path-manifest.json`.
 
 The home location in Kween is stored at two decimal places only (1.41 N, 34.58 E), and the opening never zooms closer than district scale over it.
+
+## Match appearance, sound and replay
+
+Match settings is available throughout the route and through the matchday programme. System follows the device appearance. Day match and Night match are saved locally. Crowd sound starts with a visitor gesture and is synthesised in the browser. The supporters are procedural figures. The Mukwano substitution board uses fictional match state local to the portfolio.
+
+With the local server running, run `BASE_URL=http://localhost:3000 node scripts/check-match-atmosphere.mjs` to exercise both rules, playback, appearance and audio in Chromium and WebKit. Install the matching Playwright browser binaries first. Run `BASE_URL=http://localhost:3000 node scripts/render-match-atmosphere.mjs` to regenerate the route images and both sets of stadium stills. The Uganda boundary in `public/geo/uganda.json` comes from the Natural Earth 1:110m country geometry distributed by world-atlas.
 
 ## Regenerating assets
 

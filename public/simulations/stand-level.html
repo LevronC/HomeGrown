@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Find the seating tier</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:clamp(.8rem,4vw,2rem);font:1rem/1.4 system-ui;background:light-dark(#e9eee5,#14251f);color:light-dark(#102e23,#f2f4e9)}h1{font-size:clamp(1.2rem,4vw,2rem);margin:0}p{margin:.45rem 0}ol{list-style:none;padding:0;display:flex;gap:.4rem}li{flex:1;border-bottom:4px solid #849a86;padding:.5rem 0}li[aria-current=true]{border-color:#368050;font-weight:bold}label{display:grid;gap:.3rem}input{width:100%;accent-color:#388656}output{display:block;font-variant-numeric:tabular-nums}</style>
+</head><body><h1>Find the seating tier</h1><p>A supporter stands on the middle tier. Add sensor drift to their phone’s height reading.</p>
+<ol><li>Lower</li><li>Middle</li><li>Upper</li></ol>
+<label>Sensor drift<input type="range" min="-5" max="5" step=".5" value="0" id="drift"></label>
+<output for="drift" aria-live="polite"></output>
+<script>
+const drift=document.querySelector('input'),tiers=[0,4,8],names=['Lower','Middle','Upper'];
+function draw(){
+ const height=4+Number(drift.value);
+ const closest=tiers.reduce((best,v,i)=>Math.abs(v-height)<Math.abs(tiers[best]-height)?i:best,0);
+ document.querySelectorAll('li').forEach((tier,i)=>tier.setAttribute('aria-current',String(i===closest)));
+ document.querySelector('output').textContent='Reading '+height.toFixed(1)+' m · Estimated tier: '+names[closest]+'.';
+}
+drift.addEventListener('input',draw);draw();
+</script></body></html>

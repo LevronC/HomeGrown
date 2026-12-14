@@ -100,7 +100,7 @@ try {
     const where = `${width}`;
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: "no-preference" });
     const done = watchConsole(page, `${where} step-through`);
-    await page.goto(base, { waitUntil: "networkidle" });
+    await page.goto(new URL("/?story=1",base).href, { waitUntil: "networkidle" });
     const range = await page.evaluate(() => {
       const s = document.getElementById("first-half");
       return [s.offsetTop - innerHeight, s.offsetTop + s.offsetHeight - innerHeight * 0.4];
@@ -237,7 +237,7 @@ try {
     const where = "resize across 768";
     const page = await browser.newPage({ viewport: { width: 900, height: 860 } });
     const done = watchConsole(page, where);
-    await page.goto(base, { waitUntil: "networkidle" });
+    await page.goto(new URL("/?story=1",base).href, { waitUntil: "networkidle" });
     await page.evaluate((y) => window.scrollTo(0, y), await shotY(page, "gripper-replay", 0.8));
     await page.waitForTimeout(2200);
     const seq = [];
@@ -258,7 +258,7 @@ try {
     const where = `${width} reduced motion`;
     const page = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
     const done = watchConsole(page, where);
-    await page.goto(base, { waitUntil: "networkidle" });
+    await page.goto(new URL("/?story=1",base).href, { waitUntil: "networkidle" });
     for (const move of ["gripper", "mukwano", "floor"]) {
       await page.evaluate((y) => window.scrollTo(0, y), await shotY(page, `${move}-replay`, 0.5));
       await page.waitForTimeout(900);
@@ -307,7 +307,7 @@ try {
     const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, permissions: ["clipboard-read", "clipboard-write"] });
     const page = await ctx.newPage();
     const done = watchConsole(page, where);
-    await page.goto(base, { waitUntil: "networkidle" });
+    await page.goto(new URL("/?story=1",base).href, { waitUntil: "networkidle" });
     const range = await page.evaluate(() => {
       const a = document.getElementById("half-time"), b = document.getElementById("full-time");
       return [a.offsetTop - innerHeight, b.offsetTop + b.offsetHeight - innerHeight];
@@ -434,7 +434,7 @@ try {
     const where = "sections 4-8 resize across 768";
     const page = await browser.newPage({ viewport: { width: 900, height: 860 } });
     const done = watchConsole(page, where);
-    await page.goto(base, { waitUntil: "networkidle" });
+    await page.goto(new URL("/?story=1",base).href, { waitUntil: "networkidle" });
     await page.evaluate(() => { const s = document.getElementById("full-time"); window.scrollTo(0, s.offsetTop - innerHeight / 2 + 0.45 * s.offsetHeight); });
     await page.waitForTimeout(2000);
     const seq = [];
@@ -455,7 +455,7 @@ try {
     const where = "embed shield";
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     const done = watchConsole(page, where);
-    await page.goto(base, { waitUntil: "networkidle" });
+    await page.goto(new URL("/?story=1",base).href, { waitUntil: "networkidle" });
     const shield = page.locator("[data-embed-shield]").first();
     await shield.scrollIntoViewIfNeeded();
     await page.waitForTimeout(1500);
@@ -505,7 +505,7 @@ try {
     const where = `${width} reduced motion sections 4-8`;
     const page = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
     const done = watchConsole(page, where);
-    await page.goto(base, { waitUntil: "networkidle" });
+    await page.goto(new URL("/?story=1",base).href, { waitUntil: "networkidle" });
     for (const id of LATER) {
       await page.evaluate((y) => window.scrollTo(0, y), await sectionY(page, id, 0.45));
       await page.waitForTimeout(900);

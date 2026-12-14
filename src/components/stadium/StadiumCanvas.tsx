@@ -18,6 +18,10 @@ import { FIELD_BEARING_DEG } from "@/lib/descent/path";
 import { PitchMesh } from "./PitchMesh";
 import { StandsAndLights } from "./StandsAndLights";
 import { Floodlights, MatchLighting } from "./MatchLighting";
+import { Outfield } from "./Outfield";
+import { Number27 } from "./Number27";
+import {Terraces} from "./Terraces";
+import { StandCrowd } from "./StandCrowd";
 import { Supporters } from "./Supporters";
 import { StillFallback } from "./StillFallback";
 
@@ -339,10 +343,12 @@ export function StadiumCanvas({
         {!forcedPreset && <AerialGround onReady={onSceneReady} />}
 
         <group ref={stadiumGroupRef} name="stadium-root" rotation={[0, (-FIELD_BEARING_DEG * Math.PI) / 180, 0]}>
-          <MemoPitchMesh lowDetail={isMobile} />
+          <MemoPitchMesh lowDetail={isMobile} richTurf/>
           <MemoStandsAndLights lowDetail={isMobile} />
           <InSceneFormation mode={formation} />
           <Telestration forced={forcedPreset ? forcedMove ?? "" : null} />
+          {!forcedPreset && <><Number27 /><Outfield /></>}
+          <Terraces story={!forcedPreset}/><StandCrowd ends compact={isMobile} preview={Boolean(forcedPreset)} />
           <Supporters lowDetail={isMobile} forcedOn={forcedPreset === "home-end" || forcedPreset === "dusk"} />
           <Floodlights forcedDusk={forcedDusk} />
         </group>

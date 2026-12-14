@@ -19,7 +19,7 @@ try {
   for (const [width, height] of [[1440, 900], [390, 844]]) {
     for (const reducedMotion of ["no-preference", "reduce"]) {
       const page = await browser.newPage({ viewport: { width, height }, reducedMotion });
-      await page.goto(base, { waitUntil: "networkidle" });
+      await page.goto(new URL("/?story=1",base).href, { waitUntil: "networkidle" });
       const total = await page.evaluate(() => document.documentElement.scrollHeight);
       for (let y = 0; y <= total; y += Math.round(height * 0.6)) {
         await page.evaluate((y) => window.scrollTo(0, y), y);
