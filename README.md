@@ -2,9 +2,7 @@
 
 The default view opens at midfield with Levi Cheptoyek, No. 27. Explore six zones or take the guided tour. Keys 1–6 open zones, Esc returns to the pitch, K shoots, C opens the local coach, M opens the menu, N changes lighting and Q opens the one-page programme. Try `/#projects/mukwano` for the substitution replay. Run `node scripts/check-explore.mjs` against the dev server to test desktop and phone navigation.
 
-The original scroll story is available via the menu or `/?story=1`. The visitor scrolls from a real-imagery globe over Kween, Uganda, down to the home ground. Then the match runs from kickoff to full time, and each phase carries part of the work: team news, the team sheet (skills as a 4-3-3), three projects in the first half with replays drawn as passing moves, half-time, transfer history, the home end, stoppage time and full time.
-
-The scroll story also links to the separate recruiter portfolio. The site is private: `noindex, nofollow` in the page and in an `X-Robots-Tag` header, `robots.txt` disallows everything, and there is no sitemap, no social preview image and no analytics.
+The site is private: `noindex, nofollow` in the page and in an `X-Robots-Tag` header, `robots.txt` disallows everything, and there is no sitemap, no social preview image and no analytics.
 
 The standing brief is `docs/BRIEF.md`. The build plan and conventions are in `docs/PLAN.md`, the camera presets in `docs/SHOTLIST.md`, the copy and its sources in `docs/CONTENT.md`, and the design tokens in `docs/DESIGN_TOKENS.md`.
 

@@ -54,12 +54,7 @@ try {
             label,
           );
         }
-        await page.locator(".chapters27 button").nth(1).click();
-        await page
-          .getByText("DeLand · September 2024", { exact: true })
-          .waitFor();
-        await page.locator(".chapters27 button").last().click();
-        await page.getByText("Central Florida", { exact: true }).waitFor();
+        await page.locator(".profile27").getByText("Levi Cheptoyek").waitFor();
       }
       if (zone === "experience") {
         await page.getByRole("heading", { name: "AdventHealth" }).waitFor();
@@ -104,7 +99,10 @@ try {
     }
     await click("Left");
     await click("Show field");
-    await click("Show panel ↑");
+    await page
+      .getByRole("button", { name: "Show panel ↑", exact: true })
+      .press("Enter");
+    await page.getByRole("heading", { name: "Take a penalty" }).waitFor();
     await page.keyboard.press("Escape");
     await page.locator(".marker").first().waitFor();
     assert.equal(await page.locator(".marker").count(), 6);
@@ -137,8 +135,11 @@ try {
         .count(),
       0,
     );
-    await page.locator(".programme .primary").last().click();
-    await page.locator(".scored").waitFor();
+    await page
+      .getByRole("navigation", { name: "Quick view sections" })
+      .getByRole("button", { name: "Contact", exact: true })
+      .click();
+    await page.locator("#quick-contact").waitFor();
     assert.equal(await page.locator("video").count(), 0);
     assert.deepEqual(errors, []);
     console.log(width, "passed");

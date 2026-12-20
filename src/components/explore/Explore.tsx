@@ -2,8 +2,7 @@
 import { clubs, drills } from "./lineup";
 import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
-import { Roots } from "./Home";
+import { PlayerProfile } from "./Home";
 import { MOMENTS } from "@/content/firstHalf";
 import {
   SPELLS,
@@ -205,54 +204,42 @@ function Coach() {
   );
 }
 function Quick({ go }: { go: (s: string) => void }) {
-  const drag = useRef(0);
-  const [filter, set] = useState(""),
-    [minute, time] = useState(0),
-    [goal, kick] = useState(false);
-  const period = minute === 90 ? 2 : minute >= 45 ? 1 : 0;
-  useEffect(() => {
-    if (period) window.dispatchEvent(new Event("match-whistle"));
-  }, [period]);
+  const programme = useRef<HTMLDivElement>(null);
+  const [filter, set] = useState("");
+  const sections = [
+    "Overview",
+    "Skills",
+    "Experience",
+    "Projects",
+    "Leadership",
+    "Contact",
+  ];
   return (
-    <div
-      className="programme"
-      data-lenis-prevent
-      onScroll={(e) => {
-        const el = e.currentTarget;
-        time(
-          Math.round(
-            (el.scrollTop / Math.max(1, el.scrollHeight - el.clientHeight)) *
-              90,
-          ),
-        );
-      }}
-    >
-      <div className="clock">
-        {minute}′ ·{" "}
-        {minute === 90
-          ? "Full time"
-          : minute < 45
-            ? "First half"
-            : "Second half"}
-        <progress max={90} value={minute} />
-        {minute > 9 && minute < 84 && (
-          <>
-            <a href={"mailto:" + CONTACT.email}>Email</a>
-            <button
-              onClick={() => navigator.clipboard.writeText(CONTACT.email)}
-            >
-              Copy email
-            </button>
-          </>
-        )}
-        <button onClick={() => go("field")}>Back to field</button>
+    <div className="programme" ref={programme} data-lenis-prevent>
+      <div className="clock" role="navigation" aria-label="Quick view sections">
+        {sections.map((label) => (
+          <button
+            key={label}
+            onClick={() =>
+              programme.current
+                ?.querySelector("#quick-" + label.toLowerCase())
+                ?.scrollIntoView({ block: "start" })
+            }
+          >
+            {label}
+          </button>
+        ))}
+        <button onClick={() => go("field")}>Explore pitch ⚽</button>
       </div>
       <section>
-        <h1>Levi Cheptoyek</h1>
-        <p>Stetson University · Computer Science · 2028</p>
-        {links()}
-        <p>{HALF_TIME.paragraph}</p>
-        <h2>Skills</h2>
+        <div className="quickLead" id="quick-overview">
+          <small>MATCHDAY 27 · RECRUITER QUICK VIEW</small>
+          <h1>Levi Cheptoyek</h1>
+          <p>Stetson University · Computer Science · Class of 2028</p>
+          <p>{FULL_TIME_LINE}</p>
+          {links()}
+        </div>
+        <h2 id="quick-skills">Technical skills</h2>
         <div className="links">
           {skills.map((s) => (
             <button
@@ -269,7 +256,7 @@ function Quick({ go }: { go: (s: string) => void }) {
             Clear {filter} filter ×
           </button>
         )}
-        <h2>Experience</h2>
+        <h2 id="quick-experience">Experience</h2>
         {SPELLS.slice()
           .reverse()
           .map((s, i) => (
@@ -289,7 +276,7 @@ function Quick({ go }: { go: (s: string) => void }) {
               ))}
             </details>
           ))}
-        <h2>Playbook</h2>
+        <h2 id="quick-projects">Project playbook</h2>
         {MOMENTS.map((m, i) =>
           !filter || m.stack.includes(filter) ? (
             <details key={m.id}>
@@ -300,7 +287,7 @@ function Quick({ go }: { go: (s: string) => void }) {
             </details>
           ) : null,
         )}
-        <h2>Leadership</h2>
+        <h2 id="quick-leadership">Leadership</h2>
         {ARMBAND.map((a) => (
           <p key={a}>{a}</p>
         ))}
@@ -309,36 +296,8 @@ function Quick({ go }: { go: (s: string) => void }) {
             {c.club} · {c.role}
           </p>
         ))}
-        <h2>Full time</h2>
-        <p>{FULL_TIME_LINE}</p>
+        <h2 id="quick-contact">Contact</h2>
         {links()}
-        <button
-          className="primary"
-          onClick={() => {
-            kick(!goal);
-            window.dispatchEvent(new Event("match-cheer"));
-          }}
-        >
-          {goal ? "Goal! Reset" : "Kick for me ⚽"}
-        </button>
-        <div className={"mini " + (goal ? "scored" : "")}>
-          <button
-            aria-label="Drag down and release to shoot"
-            style={{ touchAction: "none" }}
-            onPointerDown={(e) => {
-              drag.current = e.clientY;
-              e.currentTarget.setPointerCapture(e.pointerId);
-            }}
-            onPointerUp={(e) => {
-              if (e.clientY > drag.current + 16) {
-                kick(true);
-                window.dispatchEvent(new Event("match-cheer"));
-              }
-            }}
-          >
-            ⚽
-          </button>
-        </div>
       </section>
     </div>
   );
@@ -366,6 +325,7 @@ export default function Explore() {
   function go(s: string) {
     if (s === "shoot") {
       kick((n) => n + 1);
+      if (page === "contact") return;
       s = "contact";
     }
     if (s === "trophy") award(Math.floor(Math.random() * HONOURS.length));
@@ -509,7 +469,7 @@ export default function Explore() {
           <a href={CONTACT.resume.href}>Resume ↗</a>
           <button onClick={() => go("contact")}>Contact</button>
           <button onClick={() => go(quick ? "field" : "quick")}>
-            {quick ? "Stadium" : "One page"}
+            {quick ? "Stadium" : "Quick view"}
           </button>
           <button onClick={() => go("coach")} aria-label="The coach">
             Coach
@@ -545,10 +505,7 @@ export default function Explore() {
             <strong>
               Computer Science · Stetson University · Class of 2028
             </strong>
-            <p>
-              From Kween, Uganda. Seeking Summer 2027 software engineering
-              internships.
-            </p>
+            <p>Seeking Summer 2027 software engineering internships.</p>
             <div className="actions">
               <button className="primary" onClick={() => go("projects")}>
                 See my work →
@@ -587,7 +544,11 @@ export default function Explore() {
       ) : (
         <>
           {hidden ? (
-            <button className="restore" onClick={() => hide(false)}>
+            <button
+              type="button"
+              className="restore"
+              onClick={() => hide(false)}
+            >
               Show panel ↑
             </button>
           ) : (
@@ -630,7 +591,7 @@ export default function Explore() {
                         </button>
                       ))}
                     </div>
-                    <Roots go={go} />
+                    <PlayerProfile />
                     <button className="back" onClick={() => go("trophy")}>
                       Honours ↗
                     </button>
@@ -748,7 +709,7 @@ export default function Explore() {
                       ))}
                     </div>
                     <p>Pick a corner or press K to shoot.</p>
-                    <h4>From Kween to the home end</h4>
+                    <h4>The home end</h4>
                     <p>{HOME_END_COPY.subline}</p>
                     <button className="back" onClick={() => go("leadership")}>
                       My Stetson community →
@@ -807,9 +768,6 @@ export default function Explore() {
                     <Row title="One page" on={() => go("quick")} />
                     <Row title="The coach" on={() => go("coach")} />
                     <Row title="Career highlights" on={() => go("scores")} />
-                    <Link className="back" href="/?story=1">
-                      Kween to DeLand · Scroll story →
-                    </Link>
                     <p>
                       1–6 Sections · 0 Field · N Lighting · K Shoot · Q One page
                       · C Coach · M Menu

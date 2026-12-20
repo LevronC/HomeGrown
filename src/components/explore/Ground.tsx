@@ -344,7 +344,9 @@ function Scene({
         ? selection === "back"
           ? 0
           : Math.PI + (selection === "side" ? 1.17 : 0.255 + 0.65 * turn)
-        : yaw;
+        : intro
+          ? Math.PI + 0.235
+          : yaw;
     a.yaw +=
       Math.atan2(Math.sin(heading - a.yaw), Math.cos(heading - a.yaw)) *
       Math.min(1, k * 2);
