@@ -2,11 +2,11 @@
 import { clubs, drills } from "./lineup";
 import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
-import { PlayerProfile } from "./Home";
+import { QuickView } from "./QuickView";
+import { PlayerProfile, profileIntro } from "./Home";
 import { MOMENTS } from "@/content/firstHalf";
 import {
   SPELLS,
-  HALF_TIME,
   CONTACT,
   ARMBAND,
   HOME_END,
@@ -126,7 +126,7 @@ function Coach() {
       "experience/" + s.id,
     ]),
     ["Contact", FULL_TIME_LINE + " " + CONTACT.email, "contact"],
-    ["About", HALF_TIME.paragraph, "about"],
+    ["About", profileIntro, "about"],
     ["Leadership", ARMBAND.join(" · "), "leadership"],
   ];
   const prompts = [
@@ -203,105 +203,6 @@ function Coach() {
     </>
   );
 }
-function Quick({ go }: { go: (s: string) => void }) {
-  const programme = useRef<HTMLDivElement>(null);
-  const [filter, set] = useState("");
-  const sections = [
-    "Overview",
-    "Skills",
-    "Experience",
-    "Projects",
-    "Leadership",
-    "Contact",
-  ];
-  return (
-    <div className="programme" ref={programme} data-lenis-prevent>
-      <div className="clock" role="navigation" aria-label="Quick view sections">
-        {sections.map((label) => (
-          <button
-            key={label}
-            onClick={() =>
-              programme.current
-                ?.querySelector("#quick-" + label.toLowerCase())
-                ?.scrollIntoView({ block: "start" })
-            }
-          >
-            {label}
-          </button>
-        ))}
-        <button onClick={() => go("field")}>Explore pitch ⚽</button>
-      </div>
-      <section>
-        <div className="quickLead" id="quick-overview">
-          <small>MATCHDAY 27 · RECRUITER QUICK VIEW</small>
-          <h1>Levi Cheptoyek</h1>
-          <p>Stetson University · Computer Science · Class of 2028</p>
-          <p>{FULL_TIME_LINE}</p>
-          {links()}
-        </div>
-        <h2 id="quick-skills">Technical skills</h2>
-        <div className="links">
-          {skills.map((s) => (
-            <button
-              aria-pressed={s === filter}
-              key={s}
-              onClick={() => set(s === filter ? "" : s)}
-            >
-              {s}
-            </button>
-          ))}
-        </div>
-        {filter && (
-          <button className="clear" onClick={() => set("")}>
-            Clear {filter} filter ×
-          </button>
-        )}
-        <h2 id="quick-experience">Experience</h2>
-        {SPELLS.slice()
-          .reverse()
-          .map((s, i) => (
-            <details
-              key={s.id}
-              open={!i}
-              className={
-                filter && !s.impact.join(" ").includes(filter) ? "dim" : ""
-              }
-            >
-              <summary>
-                {s.club} · {s.dates}
-              </summary>
-              <strong>{s.role}</strong>
-              {s.impact.map((r) => (
-                <p key={r}>{r}</p>
-              ))}
-            </details>
-          ))}
-        <h2 id="quick-projects">Project playbook</h2>
-        {MOMENTS.map((m, i) =>
-          !filter || m.stack.includes(filter) ? (
-            <details key={m.id}>
-              <summary>
-                {m.title} · {m.kicker}
-              </summary>
-              <Project i={i} />
-            </details>
-          ) : null,
-        )}
-        <h2 id="quick-leadership">Leadership</h2>
-        {ARMBAND.map((a) => (
-          <p key={a}>{a}</p>
-        ))}
-        {HOME_END.map((c) => (
-          <p key={c.id}>
-            {c.club} · {c.role}
-          </p>
-        ))}
-        <h2 id="quick-contact">Contact</h2>
-        {links()}
-      </section>
-    </div>
-  );
-}
 export default function Explore() {
   const route = useSyncExternalStore(
     subscribe,
@@ -312,7 +213,7 @@ export default function Explore() {
   const zone = ids.indexOf(page);
   const [tour, guide] = useState(false),
     [hidden, hide] = useState(false),
-    [night, light] = useState(true),
+    [preference, light] = useState<boolean | null>(null),
     [sound, mute] = useState(false),
     [shot, kick] = useState(0),
     [aim, choose] = useState(2.4),
@@ -321,6 +222,7 @@ export default function Explore() {
     [fact, award] = useState(0);
   const audio = useRef<ReturnType<typeof createStandSound> | null>(null);
   const quick = page === "quick" || (fallback && (!page || page === "field"));
+  const night = preference ?? !quick;
   const intro = !route;
   function go(s: string) {
     if (s === "shoot") {
@@ -349,7 +251,6 @@ export default function Explore() {
   }
   function theme(value: boolean) {
     light(value);
-    document.documentElement.dataset.match = value ? "night" : "day";
     localStorage.setItem("match-mode", value ? "night" : "day");
   }
   useEffect(() => {
@@ -358,8 +259,8 @@ export default function Explore() {
       reduce(media.matches);
       if (!document.createElement("canvas").getContext("webgl2")) fail(true);
       const mode = localStorage.getItem("match-mode");
-      light(mode !== "day");
-      document.documentElement.dataset.match = mode === "day" ? "day" : "night";
+      if (mode === "day" || mode === "night") light(mode === "night");
+      else if (matchMedia("(prefers-color-scheme: dark)").matches) light(true);
     };
     const frame = requestAnimationFrame(setup);
     const whistle = () => audio.current?.cue();
@@ -367,7 +268,7 @@ export default function Explore() {
     const strike = () => audio.current?.cue(true);
     window.addEventListener("strike", strike);
     const restore = (e: PointerEvent) => {
-      if ((e.target as Element).closest("[aria-pressed]")) return;
+      if ((e.target as Element).closest("[aria-pressed], .programme")) return;
       if (!audio.current && localStorage.getItem("ground-sound") === "on")
         toggle();
     };
@@ -390,6 +291,10 @@ export default function Explore() {
     }
   }, [zone]);
   useEffect(() => {
+    document.documentElement.dataset.match = night ? "night" : "day";
+  }, [night]);
+  useEffect(() => {
+    if (quick) return;
     const keys = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === "Escape") return go("field");
@@ -444,15 +349,27 @@ export default function Explore() {
           : zone === 3
             ? "Captain’s armband"
             : item;
+  if (quick)
+    return (
+      <QuickView
+        go={go}
+        stadiumAvailable={!fallback}
+        night={night}
+        toggleTheme={() => theme(!night)}
+        sound={sound}
+        toggleSound={toggle}
+      />
+    );
   return (
     <main
       id="main-content"
       className={"explore " + (night ? "afterdark" : "sunlight")}
     >
-      {!quick && !fallback && (
+      {!fallback && (
         <Ground
           zone={zone}
           intro={intro}
+          field={page === "field"}
           night={night}
           go={go}
           shot={shot}
@@ -468,9 +385,7 @@ export default function Explore() {
         <nav>
           <a href={CONTACT.resume.href}>Resume ↗</a>
           <button onClick={() => go("contact")}>Contact</button>
-          <button onClick={() => go(quick ? "field" : "quick")}>
-            {quick ? "Stadium" : "Quick view"}
-          </button>
+          <button onClick={() => go("quick")}>Quick view</button>
           <button onClick={() => go("coach")} aria-label="The coach">
             Coach
           </button>
@@ -491,9 +406,7 @@ export default function Explore() {
           </button>
         </nav>
       </header>
-      {quick ? (
-        <Quick go={go} />
-      ) : intro ? (
+      {intro ? (
         <div className="intro">
           <div>
             <small>SPEC MARTIN STADIUM &nbsp; / &nbsp; DELAND, FL</small>
@@ -552,7 +465,7 @@ export default function Explore() {
               Show panel ↑
             </button>
           ) : (
-            <aside className="panel" key={route}>
+            <aside className="panel" key={zone === 0 ? page : route}>
               <h3>
                 {zone >= 0
                   ? (tour ? "Tour · " : "") +
@@ -571,7 +484,13 @@ export default function Explore() {
                     ← All {names[zone]}
                   </button>
                 )}
-                {zone >= 0 && zone !== 2 && <h2>{title}</h2>}
+                {zone >= 0 && zone !== 2 && (
+                  <h2
+                    className={zone === 0 ? "max-[760px]:sr-only" : undefined}
+                  >
+                    {title}
+                  </h2>
+                )}
                 {zone === 0 && (
                   <>
                     <div className="links playerViews">
@@ -593,7 +512,7 @@ export default function Explore() {
                     </div>
                     <PlayerProfile />
                     <button className="back" onClick={() => go("trophy")}>
-                      Honours ↗
+                      Trophy cabinet ↗
                     </button>
                   </>
                 )}
@@ -768,6 +687,10 @@ export default function Explore() {
                     <Row title="One page" on={() => go("quick")} />
                     <Row title="The coach" on={() => go("coach")} />
                     <Row title="Career highlights" on={() => go("scores")} />
+                    <p>
+                      Scroll or pinch over the pitch to zoom. Drag to orbit the
+                      camera.
+                    </p>
                     <p>
                       1–6 Sections · 0 Field · N Lighting · K Shoot · Q One page
                       · C Coach · M Menu

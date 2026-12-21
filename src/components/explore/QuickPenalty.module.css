@@ -1,0 +1,313 @@
+.card {
+  --ink: #102f27;
+  --pitch: #086148;
+  width: 100%;
+  margin-top: 2rem;
+  padding: clamp(12px, 2.2vw, 24px);
+  border: 1px solid #cdd9d2;
+  border-radius: 16px;
+  background: #fdfefc;
+  color: var(--ink);
+  box-shadow: 0 6px 22px #1236270a;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.title {
+  display: block;
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.2;
+}
+.hint {
+  margin-top: 4px;
+  color: #486058;
+  font-size: 14px;
+}
+.score {
+  font-weight: 650;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pitch {
+  position: relative;
+  isolation: isolate;
+  --grass: #126945;
+  --stripe: #147149;
+  --sky: #104036;
+  --lights: #f8ffe780;
+  container-type: size;
+  height: clamp(218px, 27vw, 300px);
+  margin-block: 16px 10px;
+  overflow: hidden;
+  border-radius: 9px;
+  background:
+    radial-gradient(ellipse at 50% 64%, #96dc6536, transparent 68%),
+    linear-gradient(#041d1c 0%, var(--sky) 19%, #082820 30%, transparent 30%),
+    repeating-conic-gradient(
+      from -4deg at 50% -53%,
+      var(--grass) 0 8deg,
+      var(--stripe) 8deg 16deg
+    );
+}
+.pitch::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 60%;
+  background:
+    linear-gradient(180deg, transparent 75%, #0a3229a3 75%, transparent 98%),
+    radial-gradient(ellipse at left top, var(--lights), transparent 39%),
+    radial-gradient(ellipse at right top, var(--lights), transparent 39%);
+  border-bottom: 2px solid #effff7c9;
+}
+/* A distant stand behind the net, with a narrow strip of pitch-side boards. */
+.stand {
+  position: absolute;
+  inset: 5% 0 70%;
+  background:
+    linear-gradient(
+      to top,
+      #0b322b 0 16%,
+      #e2ecbc77 16% 17%,
+      transparent 17% 54%,
+      #0f3028 54% 59%,
+      transparent 59%
+    ),
+    radial-gradient(ellipse at center, #fbffdc99 0 1px, transparent 2px) 2px 0 /
+      31px 13px,
+    radial-gradient(ellipse at center, #e8cb8380 0 1px, transparent 2px) 5px
+      4px / 21px 15px,
+    radial-gradient(ellipse at center, #98d8a168 0 1px, transparent 3px) 0 1px /
+      12px 9px,
+    radial-gradient(ellipse at center, #17906caa 0 2px, transparent 3px) 3px
+      4px / 11px 7px;
+  mask-image: linear-gradient(transparent, #0009 35%, black 100%);
+}
+.stand::after {
+  content: "";
+  position: absolute;
+  inset: 84% 0 0;
+  background: repeating-linear-gradient(
+    115deg,
+    #c2ff872b 0 32px,
+    transparent 32px 40px,
+    #c2ff872b 40px 48px,
+    transparent 48px 126px
+  );
+}
+.pitch::after {
+  content: "";
+  position: absolute;
+  top: 74%;
+  left: 50%;
+  width: 16px;
+  height: 9px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #fff;
+  z-index: -1;
+}
+.box {
+  position: absolute;
+  left: 50%;
+  width: min(89%, 150cqh);
+  height: 18%;
+  border: 2px solid #ffffffa6;
+  border-top: 0;
+  transform: translateX(-50%) perspective(220px) rotateX(31deg);
+  transform-origin: top center;
+  top: 40%;
+}
+.net {
+  position: absolute;
+  bottom: 60%;
+  left: 50%;
+  translate: -50%;
+  width: min(62%, 88cqh);
+  aspect-ratio: 3;
+  border: 4px solid #fffcf4;
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  background:
+    repeating-linear-gradient(79deg, transparent 0 10px, #fff5 10px 11px),
+    repeating-linear-gradient(-79deg, transparent 0 10px, #fff5 10px 11px),
+    repeating-linear-gradient(0deg, transparent 0 10px, #fff4 10px 11px);
+  box-shadow:
+    inset 0 7px 12px #001f228c,
+    0 5px 6px #06221957;
+}
+.target {
+  position: absolute;
+  top: 74%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  translate: calc(-50% + var(--shot-x)) calc(-50% + var(--shot-y));
+  background: radial-gradient(#e0ff65 0 2px, transparent 3px);
+  border: 2px solid #e0ff65;
+  border-radius: 50%;
+}
+.card button.ball {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  top: 74%;
+  left: 50%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  transform: translate(
+    calc(-50% + var(--pull-x, 0px)),
+    calc(-50% + min(var(--pull-y, 0px), 25cqh - 22px))
+  );
+  box-shadow: 0 4px 7px #032920aa;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.card button.ball:active {
+  cursor: grabbing;
+}
+.ball span {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 20%, #fff2, #11332c00 50%, #00281b66),
+    radial-gradient(circle at 50% 0%, #14262b 5.5px, transparent 6px),
+    radial-gradient(circle at 96% 35%, #14262b 5.5px, transparent 6px),
+    radial-gradient(circle at 79% 91%, #14262b 5.5px, transparent 6px),
+    radial-gradient(circle at 21% 91%, #14262b 5.5px, transparent 6px),
+    radial-gradient(circle at 4% 35%, #14262b 5.5px, transparent 6px),
+    repeating-conic-gradient(from -1deg, #384244 0 2deg, #fff 2deg 72deg);
+}
+.ball span::before {
+  content: "";
+  position: absolute;
+  inset: 32%;
+  background: #122227;
+  clip-path: polygon(50% 0, 100% 38%, 81% 100%, 19% 100%, 0 38%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .net[data-goal="true"] {
+    animation: ripple 300ms 500ms var(--ease-out-expo);
+  }
+}
+@keyframes ripple {
+  40% {
+    background-position:
+      4px -3px,
+      -4px -3px,
+      center -3px;
+    box-shadow:
+      inset 0 0 16px #c5ffbc40,
+      0 0 18px #e7ffbe88;
+  }
+}
+.ball[data-flying="true"] {
+  animation: shot 500ms var(--ease-out-expo) forwards;
+}
+@keyframes shot {
+  52% {
+    transform: translate(
+        calc(-50% + var(--shot-x) * 0.56),
+        calc(-50% + var(--shot-y) * 0.56 - 9cqh)
+      )
+      scale(0.69) rotate(110deg);
+    box-shadow: none;
+  }
+  to {
+    transform: translate(calc(-50% + var(--shot-x)), calc(-50% + var(--shot-y)))
+      scale(0.39) rotate(220deg);
+    box-shadow: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ball[data-flying="true"] {
+    animation: none;
+  }
+}
+.card button.reset,
+.card button.kick {
+  min-height: 44px;
+  border-radius: 7px;
+  padding-inline: 12px;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.card button.reset {
+  color: var(--pitch);
+}
+.card button.reset:disabled {
+  color: #587064;
+  background: transparent;
+  cursor: default;
+}
+.card button.reset:enabled:hover {
+  background: #e2eee6;
+}
+.card button.kick {
+  color: #fff;
+  background: #086148;
+}
+.card button.kick:hover {
+  background: #10382c;
+}
+.result {
+  color: var(--pitch);
+  text-align: center;
+}
+
+.card button:focus-visible {
+  outline: 3px solid var(--pitch);
+  outline-offset: 3px;
+}
+.card button.ball:focus-visible {
+  outline-color: #efff9f;
+}
+:global(.programme[data-night="true"]) .card {
+  --ink: #f6fff9;
+  --pitch: #a1e7c7;
+  border-color: #31584a;
+  background: #112e26;
+}
+:global(.programme[data-night="true"]) .hint,
+:global(.programme[data-night="true"]) .reset:disabled {
+  color: #bccfc6;
+}
+:global(.programme[data-night="true"]) .reset:enabled:hover {
+  background: #245442;
+}
+@media (max-width: 420px) {
+  .card button.reset,
+  .card button.kick {
+    padding-inline: 6px;
+  }
+  .result {
+    font-size: 14px;
+    line-height: 1.15;
+  }
+}
+
+:global(.programme[data-night="true"]) .pitch {
+  --grass: #074738;
+  --stripe: #095440;
+  --sky: #081c29;
+  --lights: #ddf6ffb8;
+}
+@media (min-width: 971px) and (max-height: 830px) {
+  .card {
+    margin-top: 20px;
+    padding: 16px 20px;
+  }
+  .pitch {
+    height: clamp(200px, 100dvh - 480px, 300px);
+  }
+}

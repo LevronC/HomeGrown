@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export const QUICK_VIEW_URL = "https://cheptoyek-levi-portfolio.vercel.app/";
+export const QUICK_VIEW_URL = "/#quick";
 
 export function QuickViewLink() {
   return (

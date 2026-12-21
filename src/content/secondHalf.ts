@@ -199,7 +199,7 @@ export const CONTACT = {
   email: "kweritlevi@gmail.com",
   linkedin: { label: "LinkedIn", href: "https://linkedin.com/in/levi-cheptoyek" },
   github: { label: "GitHub", href: "https://github.com/LevronC" },
-  resume: { label: "Resume (PDF)", href: "https://cheptoyek-levi-portfolio.vercel.app/resume.pdf" },
+  resume: { label: "Resume (PDF)", href: "/resume.pdf" },
 } as const;
 
 export const FULL_TIME_LINE = "Full time. Looking for Summer 2027 software engineering internships.";

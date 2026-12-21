@@ -15,7 +15,20 @@ import {
   LabelProjector,
   SceneLabel,
 } from "../overlays/sceneLabels";
-import { useState, useMemo, useRef, useEffect } from "react";
+import {
+  useState,
+  useMemo,
+  useRef,
+  useEffect,
+  useLayoutEffect,
+  type RefObject,
+} from "react";
+import {
+  StadiumCamera,
+  STADIUM_FOV,
+  type CameraSubject,
+} from "./stadiumCamera";
+import { useCameraGestures } from "./useCameraGestures";
 import * as T from "three";
 import { setScrollState } from "@/lib/scroll/scrollStore";
 import { PitchMesh } from "../stadium/PitchMesh";
@@ -34,6 +47,7 @@ import { SPELLS, ARMBAND } from "@/content/secondHalf";
 type Props = {
   zone: number;
   intro: boolean;
+  field: boolean;
   night: boolean;
   go: (id: string) => void;
   shot: number;
@@ -157,6 +171,50 @@ function EndBoards() {
     </>
   );
 }
+const signWidth = (zone: number) => (zone === 1 ? 3.15 : 2.7);
+const signSpacing = (zone: number) => (zone === 1 ? 3.45 : 2.86);
+const signDepth = (zone: number) => (zone === 3 ? 12 : 8);
+const signHeight = (zone: number) => (zone === 3 ? 2.85 : 2.15);
+
+function cameraSubject(zone: number, selection: string): CameraSubject {
+  if (zone === 2) {
+    // Career boards sit 3.5 m behind and 1.5 m to the right of the runner.
+    return {
+      across: 1.5,
+      depth: 3.5,
+      height: 3,
+      nearest: 7.8,
+      runnerPan: 0.078,
+      board: { width: 2.5, height: 5.2 },
+    };
+  }
+  if (zone === 1 || zone === 3 || zone === 4) {
+    const items = zone === 1 ? MOMENTS : zone === 3 ? clubs : drills;
+    const index =
+      zone === 1
+        ? MOMENTS.findIndex((m) => m.id === selection)
+        : zone === 3
+          ? Number(selection || 0)
+          : drills.findIndex((group) => group.includes(selection));
+    const center = (items.length - 1) / 2;
+    const active = index >= 0 && index < items.length;
+    return {
+      across:
+        ((active ? index : Math.floor(center)) - center) * signSpacing(zone),
+      depth: signDepth(zone),
+      height: signHeight(zone),
+      nearest: 4.1,
+      board: { width: signWidth(zone) * 1.09, height: 1 },
+    };
+  }
+  return {
+    across: 0,
+    depth: 0,
+    height: zone === 5 ? 1.1 : 1.63,
+    nearest: zone === 5 ? 3.1 : 0.68,
+  };
+}
+
 function Scene({
   zone,
   intro,
@@ -166,10 +224,16 @@ function Scene({
   selection,
   night,
   reduced,
-}: Props) {
+  controls,
+}: Props & { controls: RefObject<StadiumCamera> }) {
+  const subject = useMemo(
+    () => cameraSubject(zone, selection),
+    [zone, selection],
+  );
   const runner = useRef<T.Group>(null),
     ball = useRef<T.Group>(null);
   const shade = useRef<T.Mesh>(null);
+  const markerGroup = useRef<T.Group>(null);
   const fill = useRef<T.PointLight>(null);
   const [print] = useState(kitPrint),
     rig = usePlayer(print);
@@ -468,7 +532,7 @@ function Scene({
       portrait || intro || overview
         ? 0
         : Math.min(0.32, (0.405 * panelWidth) / size.height);
-    a.pan = T.MathUtils.lerp(a.fromPan, shift + (id === 2 ? 0.078 : 0), ease);
+    a.pan = T.MathUtils.lerp(a.fromPan, shift + (subject.runnerPan ?? 0), ease);
     const viewYaw = intro ? 0.235 : yaw;
     const deltaYaw = Math.atan2(
       Math.sin(viewYaw - a.fromYaw),
@@ -521,16 +585,18 @@ function Scene({
         a.target = T.MathUtils.lerp(a.target, 1.21, celebrate);
       }
     }
-    const cx = a.x + a.pan * a.d * Math.cos(a.orbit),
-      cz = a.z - a.pan * a.d * Math.sin(a.orbit);
+    const frame = controls.current.frame(
+      a,
+      subject,
+      size,
+      overview,
+      town,
+      reduced ? 1 : 1 - Math.exp(-dt * 18),
+    );
     const settle =
       reduced || !a.ready ? 1 : 1 - Math.exp(-dt * (overview ? 8 : 6.6));
     const breathe = reduced || overview ? 0 : 0.024 * Math.sin(t * 0.87);
-    a.view.set(
-      cx + Math.sin(a.orbit) * a.d,
-      a.h + breathe,
-      cz + Math.cos(a.orbit) * a.d,
-    );
+    a.view.set(frame.cameraX, frame.cameraY + breathe, frame.cameraZ);
     // Allow the lens to trail the runner while the operator looks into the turn.
     camera.position.lerp(a.view, settle);
     const lead =
@@ -538,9 +604,9 @@ function Scene({
         ? 0
         : Math.min(0.48, (step / Math.max(0.001, dt)) * 0.035) / step;
     a.view.set(
-      cx + (a.x - oldX) * lead,
-      a.target + breathe * 0.38,
-      cz + (a.z - oldZ) * lead,
+      frame.x + (a.x - oldX) * lead,
+      frame.y + breathe * 0.38,
+      frame.z + (a.z - oldZ) * lead,
     );
     a.focus.lerp(a.view, reduced || !a.ready ? 1 : 1 - Math.exp(-dt * 8.5));
     // At neighbourhood scale, a portrait near plane loses the depth
@@ -552,6 +618,8 @@ function Scene({
       camera.updateProjectionMatrix();
     }
     camera.lookAt(a.focus);
+    if (markerGroup.current)
+      markerGroup.current.visible = camera.position.y > 12;
     a.ready = true;
   });
   const labels = [
@@ -619,11 +687,13 @@ function Scene({
       >
         <Football />
       </group>
-      {overview &&
-        !town &&
-        marks.map(([mx, mz], j) => (
-          <LabelAnchor key={j} id={String(j)} position={[mx, 2, mz]} />
-        ))}
+      {overview && !town && (
+        <group ref={markerGroup}>
+          {marks.map(([mx, mz], j) => (
+            <LabelAnchor key={j} id={String(j)} position={[mx, 2, mz]} />
+          ))}
+        </group>
+      )}
       {marks.map(([mx, mz, angle], j) => (
         <group key={j} position={[mx, 0, mz]} rotation-y={angle}>
           {j === 2
@@ -644,12 +714,9 @@ function Scene({
                   labels[4],
                 ][j][i];
                 const offset =
-                  (i - (labels[j].length - 1) / 2) * (j === 1 ? 3.45 : 2.86);
+                  (i - (labels[j].length - 1) / 2) * signSpacing(j);
                 return (
-                  <group
-                    key={title}
-                    position={[offset, 0, j === 3 ? -12 : j === 2 ? -10 : -8]}
-                  >
+                  <group key={title} position={[offset, 0, -signDepth(j)]}>
                     <Sign
                       title={title}
                       tag={
@@ -662,9 +729,9 @@ function Scene({
                               j
                             ]
                       }
-                      width={j === 1 ? 3.15 : 2.7}
+                      width={signWidth(j)}
                       x={0}
-                      y={j === 3 ? 2.85 : 2.15}
+                      y={signHeight(j)}
                       z={0}
                       active={
                         zone === j &&
@@ -741,30 +808,88 @@ const destinations = [
 ];
 export default function Ground(props: Props) {
   const [bus] = useState(() => new LabelBus());
+  const controls = useRef(new StadiumCamera());
+  const enabled = props.zone >= 0 || props.intro || props.field;
+  const region = useCameraGestures(enabled, (wheel, yaw, pitch) => {
+    controls.current.adjust(wheel, yaw, pitch);
+  });
+  useLayoutEffect(() => {
+    controls.current.reset();
+  }, [props.zone, props.selection, props.intro, props.shot, enabled]);
   return (
     <LabelBusContext.Provider value={bus}>
-      <Canvas
-        shadows
-        dpr={[1, 1.5]}
-        camera={{ position: [0, 2, 6], fov: 44, near: 0.05, far: 850 }}
-      >
-        <color attach="background" args={["#08171e"]} />
-        <Scene {...props} />
-        <LabelProjector />
-      </Canvas>
-      {props.zone < 0 &&
-        props.selection !== "deland" &&
-        !props.intro &&
-        destinations.map((title, j) => (
-          <SceneLabel key={title} id={String(j)} zIndexRange={[2, 1]}>
-            <button
-              className="marker"
-              onClick={() => props.go(title.toLowerCase())}
+      <div className="stadiumViewport" ref={region} data-lenis-prevent>
+        <Canvas
+          shadows
+          dpr={[1, 1.5]}
+          camera={{
+            position: [0, 2, 6],
+            fov: STADIUM_FOV,
+            near: 0.05,
+            far: 850,
+          }}
+        >
+          <color attach="background" args={["#08171e"]} />
+          <Scene {...props} controls={controls} />
+          <LabelProjector />
+        </Canvas>
+        {props.zone < 0 &&
+          props.selection !== "deland" &&
+          !props.intro &&
+          destinations.map((title, j) => (
+            <SceneLabel key={title} id={String(j)} zIndexRange={[2, 1]}>
+              <button
+                className="marker"
+                onClick={() => props.go(title.toLowerCase())}
+              >
+                {j + 1} · {title === "Contact" ? "Penalty" : title}
+              </button>
+            </SceneLabel>
+          ))}
+      </div>
+      {enabled && (
+        <div
+          className="stadiumControls"
+          role="group"
+          aria-label="Stadium camera"
+        >
+          <button
+            aria-label="Zoom out"
+            title="Zoom out"
+            onClick={() => controls.current.adjust(165, 0, 0)}
+          >
+            −
+          </button>
+          <button
+            aria-label="Reset camera"
+            title="Reset camera"
+            onClick={() => controls.current.reset()}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="19"
+              height="19"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
             >
-              {j + 1} · {title === "Contact" ? "Penalty" : title}
-            </button>
-          </SceneLabel>
-        ))}
+              <path d="M3 9a9 9 0 1 1 .6 8M3 3v6h6" />
+              <circle cx="12" cy="12" r="2.8" />
+            </svg>
+          </button>
+          <button
+            aria-label="Zoom in"
+            title="Zoom in"
+            onClick={() => controls.current.adjust(-165, 0, 0)}
+          >
+            +
+          </button>
+          <span>Scroll to zoom · Drag to orbit</span>
+        </div>
+      )}
     </LabelBusContext.Provider>
   );
 }

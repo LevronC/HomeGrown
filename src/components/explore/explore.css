@@ -29,8 +29,7 @@
 .actions,
 .fieldNav,
 .explore .links,
-.explore footer,
-.clock {
+.explore footer {
   display: flex;
   align-items: center;
 }
@@ -283,61 +282,6 @@
   right: 3vw;
   bottom: 4vh;
 }
-.explore .programme {
-  position: absolute;
-  inset: 88px 0 0;
-  background: #f5f3e9;
-  color: #0e221d;
-  overflow: auto;
-  --lime: #087458;
-  --green: #087458;
-}
-.programme > section {
-  max-width: 900px;
-  margin: auto;
-  padding: 40px 20px 100px;
-}
-.explore .programme p {
-  color: inherit;
-}
-.explore .programme h2 {
-  margin-top: 54px;
-}
-.explore .programme button[aria-pressed="true"],
-.explore .programme .primary {
-  color: white;
-}
-.programme .dim {
-  opacity: 0.48;
-}
-.explore .clock {
-  position: sticky;
-  top: 0;
-  justify-content: center;
-  gap: 22px;
-  z-index: 1;
-  color: white;
-  background: var(--green);
-  padding: 13px;
-}
-.clock progress {
-  width: 40%;
-  accent-color: #d3ff59;
-}
-.mini {
-  border: 3px solid #167752;
-  border-bottom: none;
-  margin: 20px auto 90px;
-  text-align: center;
-  width: 185px;
-  height: 85px;
-  font-size: 38px;
-  padding-top: 95px;
-  transition: padding 0.4s;
-}
-.mini.scored {
-  padding-top: 6px;
-}
 @media (max-width: 900px) {
   .explore .brand span,
   .explore nav > :nth-child(-n + 2) {
@@ -424,13 +368,6 @@
   .explore footer {
     padding: 5px 10px max(5px, env(safe-area-inset-bottom));
   }
-  .explore .programme {
-    top: 68px;
-  }
-  .explore .clock {
-    gap: 8px;
-    font-size: 12px;
-  }
 }
 .explore .marker {
   white-space: nowrap;
@@ -450,16 +387,6 @@
     font-size: 13px;
     padding: 6px;
   }
-  .explore .clock progress {
-    max-width: 18%;
-  }
-}
-.explore .clear {
-  position: sticky;
-  top: 52px;
-  padding: 10px;
-  background: #093d32;
-  color: white;
 }
 .explore .timeline,
 .figures,
@@ -657,17 +584,88 @@
   font-size: 14px;
 }
 .profile27 strong {
+  display: block;
   font: 700 24px var(--font-barlow);
   text-transform: uppercase;
 }
 .profile27 img {
+  flex: none;
+  width: 64px;
+  height: 80px;
   object-fit: cover;
+}
+.profile27 button {
+  color: var(--lime);
+  text-align: left;
+  padding-block: 4px;
+}
+.profile27 button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.explore .playerBio {
+  line-height: 1.5;
+}
+.explore .playerBio > p {
+  line-height: 1.45;
+  margin: 12px 0;
+}
+.explore .panelBody:has(.playerBio) h2 {
+  margin-bottom: 12px;
+}
+.explore .playerBio summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-block: 13px;
+  font-size: 16px;
+  list-style: none;
+}
+.playerBio summary::-webkit-details-marker {
+  display: none;
+}
+.playerBio summary::after {
+  content: "+";
+  font: 500 21px/1 var(--font-hanken);
+  color: var(--lime);
+}
+.playerBio details[open] summary::after {
+  content: "−";
+}
+.playerBio details[open] summary,
+.playerBio summary:hover {
+  color: var(--lime);
+}
+.explore .playerBio details p {
+  margin: 0 0 12px;
+}
+.playerBio dl,
+.playerBio ul {
+  display: grid;
+  gap: 7px;
+  padding-bottom: 18px;
+  color: #e6ece9;
+}
+.playerBio dt {
+  color: #afc2bb;
+  font-size: 13px;
+}
+.playerBio ul {
+  padding-left: 20px;
+  list-style: disc;
+}
+.playerBio li::marker {
+  color: var(--lime);
+}
+.playerBio details:last-child {
+  border-bottom: 1px solid #83928b55;
 }
 .explore .chapters27 {
   margin: 20px 0 14px;
 }
-.explore .playerViews {
-  margin-bottom: 18px;
+.explore .links.playerViews {
+  margin-block: 12px;
 }
 
 .explore .links.playerViews button {
@@ -676,22 +674,82 @@
   font-size: 14px;
 }
 
-.explore .programme .clock {
-  flex-wrap: wrap;
-  gap: 4px 16px;
+/* The panel header already identifies About Me on small screens. */
+@media (max-width: 759px) {
+  .explore .links.playerViews {
+    gap: 4px;
+    margin: 0 0 12px;
+  }
+  .explore .links.playerViews button {
+    padding-inline: 5px;
+    min-height: 44px;
+    font-size: 13px;
+  }
+  .playerBio dl {
+    gap: 5px;
+  }
+  .playerBio dl > div {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    column-gap: 12px;
+    align-items: baseline;
+  }
+}
+@media (max-width: 359px) {
+  .explore .links.playerViews button {
+    padding-inline: 3px;
+    font-size: 12px;
+  }
+  .profile27 {
+    gap: 10px;
+    font-size: 13px;
+  }
 }
 
-.explore .programme [id^="quick-"] {
-  scroll-margin-top: 110px;
+.stadiumViewport {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
 }
-
-.explore .quickLead {
-  padding: 24px 26px;
-  border-left: 5px solid #087458;
-  background: #e6ebdf;
+.stadiumViewport:active {
+  cursor: grabbing;
 }
-
-.explore .programme .clock button:hover {
-  color: white;
-  text-decoration: underline;
+.stadiumControls {
+  position: absolute;
+  z-index: 3;
+  top: 82px;
+  left: 2vw;
+  display: flex;
+  align-items: center;
+  background: #081513e8;
+  border: 1px solid #ffffff36;
+  user-select: none;
+}
+.stadiumControls button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  font-size: 21px;
+  line-height: 1;
+}
+.stadiumControls button + button,
+.stadiumControls span {
+  border-left: 1px solid #ffffff26;
+}
+.stadiumControls span {
+  padding: 0 14px;
+  color: #e6efe8;
+  font-size: 13px;
+  line-height: 42px;
+}
+@media (max-width: 759px) {
+  .stadiumControls {
+    top: 66px;
+    left: 8px;
+  }
+  .stadiumControls span {
+    display: none;
+  }
 }

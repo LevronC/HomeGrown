@@ -37,7 +37,6 @@ export interface Moment {
   embed?: { src: string; title: string };
 }
 
-const PORTFOLIO = "https://cheptoyek-levi-portfolio.vercel.app";
 
 export const MOMENTS: readonly Moment[] = [
   {
@@ -61,9 +60,6 @@ export const MOMENTS: readonly Moment[] = [
       "409 tests, with integration tests on real PostgreSQL, pgvector and Redis in CI",
     ],
     links: [
-      { label: "Live", href: "https://gripper-ten.vercel.app" },
-      { label: "Demo", href: `${PORTFOLIO}/demos/gripper/` },
-      { label: "Case study", href: `${PORTFOLIO}/projects/gripper` },
       { label: "Code", href: "https://github.com/LevronC/GRIPPER" },
     ],
     // src: CONTENT.md passing move (verified against GRIPPER endpoints.py, DATABASE_SECURITY.md, LLM.md)
@@ -95,8 +91,6 @@ export const MOMENTS: readonly Moment[] = [
       "Append-only ledger enforced in the database, not only in the API",
     ],
     links: [
-      { label: "Live", href: "https://mukwano-web.vercel.app" },
-      { label: "Case study", href: `${PORTFOLIO}/projects/mukwano` },
       { label: "Code", href: "https://github.com/LevronC/Mukwano-" },
     ],
     // src: CONTENT.md passing move (verified against Mukwano- ARCHITECTURE.md)
@@ -127,7 +121,6 @@ export const MOMENTS: readonly Moment[] = [
       "38 Python unittest tests",
     ],
     links: [
-      { label: "Case study", href: `${PORTFOLIO}/projects/floor-level-localization/` },
       { label: "Code", href: "https://github.com/LevronC/Floor---Level-Localization" },
     ],
     // src: CONTENT.md passing move (verified against README.md, simulation.py, hmm_model.py)

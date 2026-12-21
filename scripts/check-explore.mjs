@@ -55,6 +55,37 @@ try {
           );
         }
         await page.locator(".profile27").getByText("Levi Cheptoyek").waitFor();
+        const body = page.locator(".panelBody");
+        const bio = await body.innerText();
+        assert.match(bio, /Uganda/i);
+        await body.getByRole("button", { name: /Summer 2027/i }).click();
+        await body.locator("#internship-areas[open] summary:focus").waitFor();
+        assert.equal(await body.locator("#internship-areas li").count(), 7);
+        for (const [title, example] of [
+          [/education/i, /College of Arts/i],
+          [/honors.*leadership/i, /Bonner Scholar/i],
+          [/coursework/i, /Discrete Mathematics/i],
+          [/technical interests/i, /Distributed Systems/i],
+          [/personal interests/i, /Learning Languages/i],
+          [/what I.*looking for/i, /Quantitative Development/i],
+        ]) {
+          const section = body.locator("details").filter({
+            has: page.locator("summary", { hasText: title }),
+          });
+          if (!(await section.evaluate((el) => el.open)))
+            await section.locator("summary").click();
+          const item = section.getByText(example).first();
+          await item.waitFor();
+          await item.scrollIntoViewIfNeeded();
+        }
+        assert.ok(await body.evaluate((el) => el.scrollTop > 0));
+        assert.ok(
+          await body.evaluate((el) => el.scrollWidth <= el.clientWidth),
+        );
+        await page
+          .locator(".panel footer")
+          .getByRole("button", { name: /Next/i })
+          .waitFor();
       }
       if (zone === "experience") {
         await page.getByRole("heading", { name: "AdventHealth" }).waitFor();
