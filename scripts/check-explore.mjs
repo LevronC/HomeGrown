@@ -91,11 +91,15 @@ try {
         await page.getByRole("heading", { name: "AdventHealth" }).waitFor();
         await click("Airtel Uganda");
         await page.waitForURL("**/#experience/airtel");
+        await page.getByRole("heading", { name: "Airtel Uganda" }).waitFor();
         await page.keyboard.press("ArrowRight");
         await page
           .getByRole("heading", { name: "Stetson University" })
           .waitFor();
         await click("The Salvation Army");
+        await page
+          .getByRole("heading", { name: "The Salvation Army" })
+          .waitFor();
         await page
           .locator(".timeline button[aria-pressed=true]")
           .getAttribute("aria-label")

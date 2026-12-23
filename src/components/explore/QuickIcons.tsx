@@ -1,4 +1,6 @@
 const marks = {
+  play: <path d="M6 4 19 12 6 20Z" />,
+  menu: <path d="M3 6h18M3 12h18M3 18h18" />,
   mail: (
     <>
       <rect x="2" y="5" width="20" height="14" rx="2" />

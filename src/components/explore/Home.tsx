@@ -7,6 +7,7 @@ export const profileIntro =
 
 const education = [
   ["Degree", "B.S. in Computer Science"],
+  ["GPA", "3.67 / 4.0"],
   ["Minor", "Civic & Social Responsibility"],
   [
     "Academic focus",

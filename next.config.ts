@@ -5,6 +5,12 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // Keep previously shared links working while giving downloaded files a useful name.
+  async rewrites() {
+    return [
+      { source: "/resume.pdf", destination: "/Levi-Cheptoyek-Resume.pdf" },
+    ];
+  },
   async headers() {
     return [
       {

@@ -29,7 +29,7 @@ export function SubstitutionReplay() {
     return () => clearTimeout(id);
   },[step,playing]);
   const [left,right,caption] = sequences[mode][step];
-  return <section className="replay-desk" aria-label="Mukwano match simulation">
+  return <section tabIndex={-1} className="replay-desk" aria-label="Mukwano match simulation">
     <p className="font-broadcast uppercase tracking-widest">Mukwano · Match simulation</p>
     <h3>Two changes. One place.</h3>
     <label>Official’s decision<select value={mode} onChange={e=>{setMode(e.target.value as keyof typeof sequences);setPlaying(false);setStep(0);}}>

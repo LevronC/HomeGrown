@@ -46,7 +46,7 @@ export const SPELLS: readonly Spell[] = [
     club: "Airtel Uganda",
     role: "Data Engineering Intern · Remote / Kampala",
     impact: [
-      "Built automated SQL pipelines tracking 10 KPIs, cutting manual reporting by 10 hours a week.",
+      "Automated weekly reporting for 10 performance indicators with SQL pipelines.",
       "Built Python tools for embedded radio hardware, cutting device setup time by 60% across 50+ devices.",
     ],
   },
@@ -197,9 +197,9 @@ export const STOPPAGE_COPY = {
 // src: content.ts L176-179, L201
 export const CONTACT = {
   email: "kweritlevi@gmail.com",
-  linkedin: { label: "LinkedIn", href: "https://linkedin.com/in/levi-cheptoyek" },
+  linkedin: { label: "LinkedIn", href: "https://www.linkedin.com/in/levi-cheptoyek/" },
   github: { label: "GitHub", href: "https://github.com/LevronC" },
-  resume: { label: "Resume (PDF)", href: "/resume.pdf" },
+  resume: { label: "Résumé (PDF)", href: "/resume.pdf" },
 } as const;
 
-export const FULL_TIME_LINE = "Full time. Looking for Summer 2027 software engineering internships.";
+export const FULL_TIME_LINE = "I’m seeking a Summer 2027 internship in software, AI or data engineering.";

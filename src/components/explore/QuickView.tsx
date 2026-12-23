@@ -1,7 +1,9 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { MOMENTS, type Moment } from "@/content/firstHalf";
-import { ARMBAND, CONTACT, HOME_END, SPELLS } from "@/content/secondHalf";
+import { CONTACT } from "@/content/secondHalf";
+import { highlights, jobs, roster, searchPortfolio } from "./coach";
+import { SubstitutionReplay } from "../sections/SubstitutionReplay";
 import { drills } from "./lineup";
 import { QuickPenalty } from "./QuickPenalty";
 import { Icon, Kit } from "./QuickIcons";
@@ -42,82 +44,10 @@ const implementation: Record<Moment["id"], string> = {
     "I wrote the baseline, garage simulator and experiment pipeline. We varied sensor noise and GPS dropouts to test when our Hidden Markov Model lost track of a car’s floor.",
 };
 
-// From docs/CONTENT.md and the local résumé. Keep roles and dates shared with the stadium.
-const highlights: Record<string, string> = {
-  adventhealth:
-    "I built a ServiceNow assistant that finds solutions in past tickets for a team of 5 to 10 technicians. I also raised test coverage on internal tools from 10% to 60%.",
-  "salvation-army":
-    "I helped staff manage sign-ins and access permissions, maintained the website and supported the donation tracking system.",
-  honors:
-    "I built and maintain a portal for 100+ honors students. I also trained 20+ students to build and deploy websites.",
-  airtel:
-    "My Python tools cut setup time by 60% across 50+ radio devices. I also automated SQL reporting for 10 performance indicators.",
-};
-
-const leadership = ARMBAND.map((entry) => {
-  const [role, club] = entry.split(", ");
-  return {
-    role: role.replace(/^VP/, "Vice President"),
-    club,
-    dates: "",
-    detail:
-      role === "President"
-        ? "I help shape Stetson’s policies on AI use and hear academic integrity cases involving AI."
-        : "",
-  };
-});
-const communityImpact: Record<string, string> = {
-  hhi: "I moved 20+ years of records into PostgreSQL and built a bilingual Next.js site. Form submissions rose 30%.",
-  raao: "I built Python and SQL dashboards, automated monthly reports and joined local HIV prevention campaigns.",
-};
-const community = HOME_END.map(({ id, role, club, dates, impact }) => ({
-  role,
-  club,
-  dates,
-  detail: communityImpact[id] ?? impact[0],
-}));
-const roster = [leadership[0], ...community, ...leadership.slice(1)];
-const jobs = SPELLS.filter((job) => job.id !== "stetson").reverse();
-
-// Keep the coach in Quick View. Only entering the stadium or trying a replay needs WebGL.
-const directory = [
-  ...MOMENTS.map((m) => ({
-    title: m.title,
-    summary: m.kicker + " " + m.stack.join(", "),
-    target: m.id,
-  })),
-  ...jobs.map((job) => ({
-    title: job.club,
-    summary: job.role + ". " + (highlights[job.id] ?? job.impact[0]),
-    target: job.id,
-  })),
-  ...roster.map((item, i) => ({
-    title: item.club,
-    summary: item.role + ". " + item.detail,
-    target: "role-" + i,
-  })),
-  {
-    title: "Stetson University",
-    summary:
-      "B.S. in Computer Science, May 2028. Finance and Civic and Social Responsibility.",
-    target: "about",
-  },
-  {
-    title: "Contact Levi",
-    summary: CONTACT.email + " · Summer 2027 software engineering internships",
-    target: "contact",
-  },
-];
-
 function CoachSearch({ visit }: { visit: (target: string) => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
-  const terms = query.toLowerCase().trim().split(/\s+/);
-  const matches = directory.filter((item) =>
-    terms.every((term) =>
-      (item.title + " " + item.summary).toLowerCase().includes(term),
-    ),
-  );
+  const matches = searchPortfolio(query);
   return (
     <>
       <button
@@ -145,24 +75,42 @@ function CoachSearch({ visit }: { visit: (target: string) => void }) {
         </div>
         <input
           type="search"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              event.preventDefault();
+              dialog.current?.close();
+            }
+          }}
           aria-label="Search portfolio"
           placeholder="Search skills, projects or roles"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
         <div className="q-matches">
-          {matches.map((item) => (
-            <button
-              key={item.target}
-              onClick={() => {
-                dialog.current?.close();
-                visit(item.target);
-              }}
-            >
-              <strong>{item.title}</strong>
-              <span>{item.summary}</span>
-            </button>
-          ))}
+          {matches.map((item) =>
+            item.quick === "resume" ? (
+              <a
+                key={item.quick}
+                href={CONTACT.resume.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <strong>{item.title} ↗</strong>
+                <span>{item.summary}</span>
+              </a>
+            ) : (
+              <button
+                key={item.quick}
+                onClick={() => {
+                  dialog.current?.close();
+                  visit(item.quick);
+                }}
+              >
+                <strong>{item.title}</strong>
+                <span>{item.summary}</span>
+              </button>
+            ),
+          )}
           {!matches.length && (
             <p role="status">
               No matches. Try Python, AdventHealth or ColorStack.
@@ -174,9 +122,48 @@ function CoachSearch({ visit }: { visit: (target: string) => void }) {
   );
 }
 
+function MukwanoDemo() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [running, setRunning] = useState(false);
+  return (
+    <>
+      <button
+        className="q-link q-demo"
+        aria-haspopup="dialog"
+        onClick={() => {
+          setRunning(true);
+          dialog.current?.showModal();
+        }}
+      >
+        <Icon name="play" /> Try the Mukwano simulation
+      </button>
+      <dialog
+        className="q-replay"
+        ref={dialog}
+        aria-label="Mukwano simulation"
+        onClose={() => setRunning(false)}
+        data-lenis-prevent
+      >
+        <div className="q-project-title">
+          <strong>Mukwano</strong>
+          <button className="q-link" onClick={() => dialog.current?.close()}>
+            Close
+          </button>
+        </div>
+        <p>
+          Can two requests spend the same balance? Try it with one substitution
+          left. Compare the two ways of checking requests.
+        </p>
+        {running && <SubstitutionReplay />}
+      </dialog>
+    </>
+  );
+}
+
 type QuickProps = {
   go: (page: string) => void;
   stadiumAvailable: boolean;
+  initialSection?: string;
   night: boolean;
   sound: boolean;
   toggleTheme: () => void;
@@ -236,7 +223,7 @@ function Actions({ visit }: { visit?: (target: string) => void }) {
       {!visit ? (
         <a
           className="q-btn"
-          href={CONTACT.resume.href}
+          href="/Levi-Cheptoyek-Resume.pdf"
           download="Levi-Cheptoyek-Resume.pdf"
         >
           <Icon name="resume" />
@@ -280,6 +267,7 @@ function jump(label: string) {
 export function QuickView({
   go,
   stadiumAvailable,
+  initialSection,
   night,
   sound,
   toggleTheme,
@@ -289,6 +277,10 @@ export function QuickView({
   const [active, setActive] = useState("About");
   const [filter, setFilter] = useState("");
   const projects = MOMENTS.filter((m) => !filter || m.stack.includes(filter));
+
+  useEffect(() => {
+    if (initialSection) jump(initialSection);
+  }, [initialSection]);
 
   function visit(target: string) {
     setFilter("");
@@ -412,12 +404,14 @@ export function QuickView({
             </div>
             <h1>Levi Cheptoyek</h1>
             <p>
-              I study computer science at Stetson University. At AdventHealth, I
-              built a search assistant that cut average IT ticket resolution
-              time from <strong>30 to 12 minutes.</strong>
+              I’m a computer science student at Stetson University, graduating
+              in <strong>May 2028.</strong> At AdventHealth, I built a search
+              assistant that cut average IT ticket resolution time from{" "}
+              <strong>30 to 12 minutes.</strong>
             </p>
             <p className="q-availability">
-              Seeking a software engineering internship for Summer 2027
+              Seeking Summer 2027 internships in software, AI and data
+              engineering
             </p>
             <Actions visit={visit} />
           </div>
@@ -450,6 +444,10 @@ export function QuickView({
                 helps student funds check investments against their own
                 policies.
               </p>
+              <p>
+                As a Bonner Scholar, I’ve also built reporting tools for two
+                Central Florida nonprofits.
+              </p>
             </div>
             <article className="q-paper q-school">
               <h3>Stetson University</h3>
@@ -458,7 +456,7 @@ export function QuickView({
                 <strong>Expected May 2028</strong> <span>·</span>{" "}
                 <strong>GPA 3.67 / 4.0</strong>
               </p>
-              <p>Minors · Finance · Civic and Social Responsibility</p>
+              <p>Minor · Civic &amp; Social Responsibility</p>
             </article>
           </div>
         </section>
@@ -532,15 +530,8 @@ export function QuickView({
                       : "How I built " + m.title}
                   </summary>
                   <p>{implementation[m.id]}</p>
-                  {m.id === "mukwano" && (
-                    <button
-                      className="q-link"
-                      onClick={() => go("projects/mukwano")}
-                    >
-                      Try the Mukwano simulation <Icon name="arrow" />
-                    </button>
-                  )}
                 </details>
+                {m.id === "mukwano" && <MukwanoDemo />}
               </article>
             ))}
           </div>
@@ -597,7 +588,8 @@ export function QuickView({
         <section className="q-contact">
           <Heading label="Contact" title="Let’s talk." />
           <p>
-            I’m looking for a software engineering internship for Summer 2027.
+            I’m looking for a Summer 2027 internship in software, AI or data
+            engineering.
           </p>
           <Actions />
           <QuickPenalty />

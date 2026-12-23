@@ -26,6 +26,7 @@ import {
 import {
   StadiumCamera,
   STADIUM_FOV,
+  usesBottomPanel,
   type CameraSubject,
 } from "./stadiumCamera";
 import { useCameraGestures } from "./useCameraGestures";
@@ -312,7 +313,7 @@ function Scene({
     const a = state.current,
       p = runner.current!,
       b = ball.current!;
-    const portrait = size.width < 760;
+    const portrait = usesBottomPanel(size);
     const t = clock.elapsedTime;
     a.now = t;
     if (!a.initialized) {
@@ -522,16 +523,30 @@ function Scene({
     a.h =
       T.MathUtils.lerp(
         a.fromH,
-        overview ? (town ? 382 : 98) : height + introZoom * 6,
+        // Allow for both touchlines on narrow screens. The bottom bar still
+        // provides every destination when the user zooms or orbits freely.
+        overview
+          ? town
+            ? 382
+            : Math.max(
+                size.height <= 500 ? 140 : size.width < 1120 ? 123 : 98,
+                (91 * size.height) / size.width,
+              )
+          : height + introZoom * 6,
         ease,
       ) +
       arch * lift;
     const panelWidth =
-      T.MathUtils.clamp(size.width * 0.32, 380, 510) + size.width * 0.02;
+      (size.height <= 500
+        ? T.MathUtils.clamp(size.width * 0.46, 300, 380)
+        : T.MathUtils.clamp(size.width * 0.32, 380, 510)) +
+      size.width * 0.02;
     const shift =
-      portrait || intro || overview
-        ? 0
-        : Math.min(0.32, (0.405 * panelWidth) / size.height);
+      intro && size.height <= 500 && !portrait
+        ? (-0.16 * size.width) / size.height
+        : portrait || intro || overview
+          ? 0
+          : Math.min(0.32, (0.405 * panelWidth) / size.height);
     a.pan = T.MathUtils.lerp(a.fromPan, shift + (subject.runnerPan ?? 0), ease);
     const viewYaw = intro ? 0.235 : yaw;
     const deltaYaw = Math.atan2(
@@ -833,13 +848,14 @@ export default function Ground(props: Props) {
           <Scene {...props} controls={controls} />
           <LabelProjector />
         </Canvas>
-        {props.zone < 0 &&
+        {props.field &&
           props.selection !== "deland" &&
           !props.intro &&
           destinations.map((title, j) => (
             <SceneLabel key={title} id={String(j)} zIndexRange={[2, 1]}>
               <button
                 className="marker"
+                data-zone={title}
                 onClick={() => props.go(title.toLowerCase())}
               >
                 {j + 1} · {title === "Contact" ? "Penalty" : title}

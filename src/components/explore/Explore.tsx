@@ -3,7 +3,9 @@ import { clubs, drills } from "./lineup";
 import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { QuickView } from "./QuickView";
-import { PlayerProfile, profileIntro } from "./Home";
+import { PlayerProfile } from "./Home";
+import { Icon } from "./QuickIcons";
+import { jobs, searchPortfolio } from "./coach";
 import { MOMENTS } from "@/content/firstHalf";
 import {
   SPELLS,
@@ -48,12 +50,12 @@ const subscribe = (fn: () => void) => {
   window.addEventListener("hashchange", fn);
   return () => window.removeEventListener("hashchange", fn);
 };
-function links() {
+function links(includeEmail = true) {
   return (
     <div className="links">
-      <a href={"mailto:" + CONTACT.email}>Email ↗</a>
+      {includeEmail && <a href={"mailto:" + CONTACT.email}>Email ↗</a>}
       {[CONTACT.linkedin, CONTACT.github, CONTACT.resume].map((l) => (
-        <a key={l.label} href={l.href}>
+        <a key={l.label} href={l.href} target="_blank" rel="noreferrer">
           {l.label} ↗
         </a>
       ))}
@@ -65,6 +67,32 @@ function Project({ i }: { i: number }) {
   return (
     <article>
       <strong>{m.kicker}</strong>
+      <div className="links">
+        {m.links.map((l) => (
+          <a
+            key={l.href}
+            href={l.href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={m.title + " source code"}
+          >
+            View code ↗
+          </a>
+        ))}
+        {m.id === "mukwano" && (
+          <button
+            onClick={() => {
+              const replay = document.querySelector<HTMLElement>(
+                ".panel .replay-desk",
+              );
+              replay?.scrollIntoView({ block: "start" });
+              replay?.focus({ preventScroll: true });
+            }}
+          >
+            Try simulation ↓
+          </button>
+        )}
+      </div>
       <p>{m.summary}</p>
       {m.results.map((r) => (
         <p className="result" key={r}>
@@ -82,14 +110,7 @@ function Project({ i }: { i: number }) {
         <p>{m.part}</p>
       </details>
       <p>{m.stack.join(" · ")}</p>
-      <div className="links">
-        {m.links.map((l) => (
-          <a key={l.href} href={l.href}>
-            {l.label} ↗
-          </a>
-        ))}
-      </div>
-      {i === 1 && <SubstitutionReplay />}
+      {m.id === "mukwano" && <SubstitutionReplay />}
     </article>
   );
 }
@@ -112,93 +133,67 @@ function Row({
     </button>
   );
 }
-function Coach() {
+function Coach({ go }: { go: (route: string) => void }) {
   const [query, set] = useState("");
-  const entries = [
-    ...MOMENTS.map((m) => [
-      m.title,
-      m.summary + " " + m.stack.join(", "),
-      "projects/" + m.id,
-    ]),
-    ...SPELLS.map((s) => [
-      s.club,
-      s.role + " · " + s.impact.join(" "),
-      "experience/" + s.id,
-    ]),
-    ["Contact", FULL_TIME_LINE + " " + CONTACT.email, "contact"],
-    ["About", profileIntro, "about"],
-    ["Leadership", ARMBAND.join(" · "), "leadership"],
-  ];
-  const prompts = [
-    "What has Levi built?",
-    "Where has he worked?",
-    "Who does he lead?",
-    "How can I reach him?",
-  ];
-  const answers = [
-    MOMENTS.map((m) => m.title).join(", ") +
-      " — open the playbook for benchmarks and code.",
-    SPELLS.map((s) => s.club).join(" · "),
-    ARMBAND.join(" · "),
-    CONTACT.email + " · " + FULL_TIME_LINE,
-  ];
-  const category = [
-    /project|built|build|playbook/,
-    /experience|intern|work|career/,
-    /lead|club|communit/,
-    /contact|email|reach|hire/,
-  ].findIndex((re) => re.test(query.toLowerCase()));
-  const terms = query
-    .toLowerCase()
-    .split(/[^a-z0-9]+/)
-    .filter((t) => t.length > 2);
-  const hits = entries
-    .map((e) => ({
-      e,
-      score: terms.filter((t) => e.join(" ").toLowerCase().includes(t)).length,
-    }))
-    .filter((o) => !terms.length || o.score)
-    .sort((a, b) => b.score - a.score);
+  const hits = searchPortfolio(query);
   return (
     <>
       <h2>The coach</h2>
       <p>Search Levi’s projects, skills and experience.</p>
       <input
+        type="search"
         aria-label="Search portfolio"
-        placeholder="Try Python or AdventHealth"
+        placeholder="Try Python, AWS or AdventHealth"
         value={query}
         onChange={(e) => set(e.target.value)}
       />
-      {category >= 0 ? (
-        <Row
-          title={prompts[category]}
-          sub={answers[category]}
-          on={() =>
-            (location.hash = [
-              "projects",
-              "experience",
-              "leadership",
-              "contact",
-            ][category])
-          }
-        />
-      ) : (
-        !query &&
-        prompts.map((p) => <Row key={p} title={p} on={() => set(p)} />)
-      )}
-      {query &&
-        hits
-          .slice(0, 4)
-          .map(({ e }) => (
+      {query.trim() ? (
+        hits.map((item) =>
+          item.stadium === "resume" ? (
+            <a
+              key="resume"
+              className="playrow"
+              href={CONTACT.resume.href}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {item.summary} ↗
+            </a>
+          ) : (
             <Row
-              key={e[0]}
-              title={e[0]}
-              sub={e[1]}
-              on={() => (location.hash = e[2])}
+              key={item.quick}
+              title={item.title}
+              sub={item.summary}
+              on={() => go(item.stadium)}
             />
-          ))}
-      {category < 0 && !hits.length && (
-        <p>No match. Try a company or technology.</p>
+          ),
+        )
+      ) : (
+        <>
+          <Row
+            title="What has Levi built?"
+            sub={MOMENTS.map((m) => m.title).join(" · ")}
+            on={() => go("projects")}
+          />
+          <Row
+            title="Where has he worked?"
+            sub={jobs.map((s) => s.club).join(" · ")}
+            on={() => go("experience")}
+          />
+          <Row
+            title="Who does he lead?"
+            sub={clubs.join(" · ")}
+            on={() => go("leadership")}
+          />
+          <Row
+            title="How can I reach him?"
+            sub={CONTACT.email}
+            on={() => go("contact")}
+          />
+        </>
+      )}
+      {!hits.length && (
+        <p role="status">No matches. Try Python, AdventHealth or ColorStack.</p>
       )}
     </>
   );
@@ -217,20 +212,46 @@ export default function Explore() {
     [sound, mute] = useState(false),
     [shot, kick] = useState(0),
     [aim, choose] = useState(2.4),
-    [fallback, fail] = useState(false),
-    [reduced, reduce] = useState(false),
-    [fact, award] = useState(0);
+    [graphics, setGraphics] = useState<"checking" | "ready" | "unavailable">(
+      "checking",
+    ),
+    [reduced, reduce] = useState(false);
   const audio = useRef<ReturnType<typeof createStandSound> | null>(null);
-  const quick = page === "quick" || (fallback && (!page || page === "field"));
+  const fallback = graphics === "unavailable";
+  const quick = page === "quick" || fallback;
   const night = preference ?? !quick;
   const intro = !route;
+  // A fragment is a stadium route. Skip links must move focus without changing it.
+  useEffect(() => {
+    if (quick) return;
+    const skip = document.querySelector("a.skip-link");
+    const moveFocus = () => {
+      const target =
+        document.querySelector<HTMLElement>(
+          ".panelBody input, .restore, .intro h1, .fieldNav",
+        ) ?? document.querySelector<HTMLElement>(".panelBody");
+      target?.focus({ preventScroll: true });
+    };
+    const skipHeader = (event: Event) => {
+      event.preventDefault();
+      moveFocus();
+    };
+    skip?.addEventListener("click", skipHeader);
+    if (
+      route &&
+      !hidden &&
+      (page === "coach" || document.activeElement === document.body)
+    )
+      moveFocus();
+    return () => skip?.removeEventListener("click", skipHeader);
+  }, [quick, route, page, hidden]);
+  useEffect(() => subscribe(() => hide(false)), []);
   function go(s: string) {
     if (s === "shoot") {
       kick((n) => n + 1);
       if (page === "contact") return;
       s = "contact";
     }
-    if (s === "trophy") award(Math.floor(Math.random() * HONOURS.length));
     if (!ids.includes(s.split("/")[0])) guide(false);
     hide(false);
     location.hash = s;
@@ -257,7 +278,8 @@ export default function Explore() {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     const setup = () => {
       reduce(media.matches);
-      if (!document.createElement("canvas").getContext("webgl2")) fail(true);
+      const supported = document.createElement("canvas").getContext("webgl2");
+      setGraphics(supported ? "ready" : "unavailable");
       const mode = localStorage.getItem("match-mode");
       if (mode === "day" || mode === "night") light(mode === "night");
       else if (matchMedia("(prefers-color-scheme: dark)").matches) light(true);
@@ -297,7 +319,11 @@ export default function Explore() {
     if (quick) return;
     const keys = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (e.key === "Escape") return go("field");
+      if (e.key === "Escape") {
+        e.preventDefault();
+        if (e.target instanceof HTMLInputElement) e.target.blur();
+        return go("field");
+      }
       if (
         e.target instanceof HTMLInputElement ||
         e.target instanceof HTMLSelectElement
@@ -312,21 +338,28 @@ export default function Explore() {
       if (key === "0") go("field");
       if (/^[1-6]$/.test(key)) go(ids[Number(key) - 1]);
       if (key === "arrowleft" || key === "arrowright") {
+        // The URL changes before a slow frame repaints the previous panel.
+        const [currentPage, currentItem = ""] = location.hash
+          .slice(1)
+          .split("/");
+        const currentZone = ids.indexOf(currentPage);
         const direction = key === "arrowleft" ? -1 : 1,
-          list = lists[zone] || [];
-        if (zone === 2)
+          list = lists[currentZone] || [];
+        if (currentZone === 2)
           go(
-            "experience/" + SPELLS[(careerIndex(item) + direction + 5) % 5].id,
+            "experience/" +
+              SPELLS[(careerIndex(currentItem) + direction + 5) % 5].id,
           );
-        else if (list.length && item)
+        else if (list.length && currentItem)
           go(
-            page +
+            currentPage +
               "/" +
               list[
-                (list.indexOf(item) + direction + list.length) % list.length
+                (list.indexOf(currentItem) + direction + list.length) %
+                  list.length
               ],
           );
-        else go(ids[(Math.max(zone, 0) + direction + 6) % 6]);
+        else go(ids[(Math.max(currentZone, 0) + direction + 6) % 6]);
       }
     };
     window.addEventListener("keydown", keys);
@@ -354,6 +387,13 @@ export default function Explore() {
       <QuickView
         go={go}
         stadiumAvailable={!fallback}
+        initialSection={
+          fallback && zone >= 0
+            ? zone === 1 && i >= 0
+              ? item
+              : page
+            : undefined
+        }
         night={night}
         toggleTheme={() => theme(!night)}
         sound={sound}
@@ -365,7 +405,7 @@ export default function Explore() {
       id="main-content"
       className={"explore " + (night ? "afterdark" : "sunlight")}
     >
-      {!fallback && (
+      {graphics === "ready" && (
         <Ground
           zone={zone}
           intro={intro}
@@ -379,30 +419,60 @@ export default function Explore() {
         />
       )}
       <header>
-        <button className="brand" onClick={() => go("field")}>
+        <button
+          className="brand"
+          aria-label="Matchday 27, explore the pitch"
+          onClick={() => go("field")}
+        >
           <b>27</b> MATCHDAY <span> / STETSON</span>
         </button>
         <nav>
-          <a href={CONTACT.resume.href}>Resume ↗</a>
-          <button onClick={() => go("contact")}>Contact</button>
-          <button onClick={() => go("quick")}>Quick view</button>
-          <button onClick={() => go("coach")} aria-label="The coach">
+          <a
+            className="resumeLink"
+            href={CONTACT.resume.href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Open résumé PDF"
+          >
+            Résumé ↗
+          </a>
+          <button className="contactLink" onClick={() => go("contact")}>
+            Contact
+          </button>
+          <button className="quickLink" onClick={() => go("quick")}>
+            Quick view
+          </button>
+          <button
+            className="coachLink"
+            onClick={() => go("coach")}
+            aria-label="The coach"
+          >
             Coach
           </button>
           <button
             onClick={() => theme(!night)}
+            className="themeToggle"
             aria-label="Toggle day and night"
+            title={night ? "Switch to day" : "Switch to night"}
           >
-            {night ? "☀" : "☾"}
+            <Icon name={night ? "sun" : "moon"} />
           </button>
-          <button aria-pressed={sound} onClick={toggle}>
-            Sound {sound ? "on" : "off"}
+          <button
+            className="soundToggle"
+            aria-pressed={sound}
+            aria-label="Crowd sound"
+            title={sound ? "Mute crowd" : "Play crowd sound"}
+            onClick={toggle}
+          >
+            <Icon name={sound ? "sound" : "mute"} />
+            <span>Sound {sound ? "on" : "off"}</span>
           </button>
           <button
             onClick={() => go(page === "menu" ? "field" : "menu")}
+            className="menuToggle"
             aria-label="Menu"
           >
-            ☰
+            <Icon name="menu" />
           </button>
         </nav>
       </header>
@@ -410,14 +480,12 @@ export default function Explore() {
         <div className="intro">
           <div>
             <small>SPEC MARTIN STADIUM &nbsp; / &nbsp; DELAND, FL</small>
-            <h1>
+            <h1 tabIndex={-1}>
               <b>27</b>Levi
               <br />
               Cheptoyek
             </h1>
-            <strong>
-              Computer Science · Stetson University · Class of 2028
-            </strong>
+            <strong>Computer Science · Stetson University · May 2028</strong>
             <p>Seeking Summer 2027 software engineering internships.</p>
             <div className="actions">
               <button className="primary" onClick={() => go("projects")}>
@@ -440,7 +508,7 @@ export default function Explore() {
           </aside>
         </div>
       ) : page === "field" ? (
-        <div className="fieldNav">
+        <div className="fieldNav" tabIndex={-1}>
           <button
             onClick={() => go(item === "deland" ? "field" : "field/deland")}
           >
@@ -478,7 +546,7 @@ export default function Explore() {
                   ✕
                 </button>
               </h3>
-              <div data-lenis-prevent className="panelBody">
+              <div data-lenis-prevent className="panelBody" tabIndex={-1}>
                 {i >= 0 && zone !== 2 && (
                   <button className="back" onClick={() => go(page)}>
                     ← All {names[zone]}
@@ -581,6 +649,10 @@ export default function Explore() {
                         )}
                       </>
                     )}
+                    <p>
+                      AWS Certified Cloud Practitioner · Algoverse AI Research
+                      Program, 2026
+                    </p>
                     {drills.map((group, j) => (
                       <div key={j}>
                         <h4>
@@ -611,8 +683,13 @@ export default function Explore() {
                 {zone === 5 && (
                   <>
                     <p>{FULL_TIME_LINE}</p>
-                    <a href={"mailto:" + CONTACT.email}>{CONTACT.email}</a>
-                    {links()}
+                    <a
+                      className="contactEmail"
+                      href={"mailto:" + CONTACT.email}
+                    >
+                      {CONTACT.email} ↗
+                    </a>
+                    {links(false)}
                     <h4>Take a penalty</h4>
                     <div className="links">
                       {[-2.5, 0, 2.5].map((v, i) => (
@@ -627,7 +704,7 @@ export default function Explore() {
                         </button>
                       ))}
                     </div>
-                    <p>Pick a corner or press K to shoot.</p>
+                    <p>Choose a direction to take a shot.</p>
                     <h4>The home end</h4>
                     <p>{HOME_END_COPY.subline}</p>
                     <button className="back" onClick={() => go("leadership")}>
@@ -635,7 +712,7 @@ export default function Explore() {
                     </button>
                   </>
                 )}
-                {page === "coach" && <Coach />}
+                {page === "coach" && <Coach go={go} />}
                 {page === "scores" && (
                   <>
                     <h2>Highlights</h2>
@@ -653,20 +730,8 @@ export default function Explore() {
                 {page === "trophy" && (
                   <>
                     <h2>Trophy cabinet</h2>
-                    <p>
-                      {
-                        [
-                          "A penalty is taken from 11 metres.",
-                          "A football goal is 7.32 metres wide.",
-                          "The centre circle has a radius of 9.15 metres.",
-                          "A team can start with eleven players.",
-                          "A standard match has two 45-minute halves.",
-                          "The crossbar stands 2.44 metres above the pitch.",
-                        ][fact]
-                      }
-                    </p>
-                    {HONOURS.map((h, j) => (
-                      <p className={j === fact ? "result" : ""} key={h}>
+                    {HONOURS.map((h) => (
+                      <p className="result" key={h}>
                         {h}
                       </p>
                     ))}
@@ -684,7 +749,10 @@ export default function Explore() {
                         on={() => go(ids[i])}
                       />
                     ))}
-                    <Row title="One page" on={() => go("quick")} />
+                    <Row
+                      title="Quick View · résumé and projects"
+                      on={() => go("quick")}
+                    />
                     <Row title="The coach" on={() => go("coach")} />
                     <Row title="Career highlights" on={() => go("scores")} />
                     <p>
@@ -692,8 +760,8 @@ export default function Explore() {
                       camera.
                     </p>
                     <p>
-                      1–6 Sections · 0 Field · N Lighting · K Shoot · Q One page
-                      · C Coach · M Menu
+                      1–6 Sections · 0 Field · N Lighting · K Shoot · Q Quick
+                      view · C Coach · M Menu
                     </p>
                     {links()}
                   </>

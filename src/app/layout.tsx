@@ -25,7 +25,7 @@ const barlowCondensed = localFont({
 export const metadata: Metadata = {
   title: "Matchday 27 · Levi Cheptoyek",
   description:
-    "Matchday portfolio for Levi Cheptoyek at Spec Martin Stadium, DeLand, Florida.",
+    "Levi Cheptoyek · Computer Science at Stetson University, May 2028. Explore my software engineering projects and internships, or open Quick View for my résumé and contact details.",
   robots: {
     index: false,
     follow: false,

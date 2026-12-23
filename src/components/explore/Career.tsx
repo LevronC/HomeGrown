@@ -9,7 +9,7 @@ const stops = [
     label: "Airtel Uganda",
     location: "Kampala · Remote",
     stats: [
-      ["10 h", "saved weekly"],
+      ["10", "KPIs tracked"],
       ["60%", "less setup time"],
       ["50+", "devices"],
     ],
@@ -100,7 +100,7 @@ export function Career({
             </div>
           ))}
         </div>
-        <h4>{index === 1 ? "The move" : "My work"}</h4>
+        <h4>{index === 1 ? "Education" : "My work"}</h4>
         {role.impact.map((p) => (
           <p key={p} className="result">
             {p}
@@ -109,8 +109,7 @@ export function Career({
         {index === 1 && (
           <p className="result">
             I was the first in my family to go to college. At Stetson I study
-            computer science with minors in finance and civic and social
-            responsibility.
+            computer science with a minor in Civic &amp; Social Responsibility.
           </p>
         )}
       </article>

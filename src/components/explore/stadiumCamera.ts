@@ -29,6 +29,17 @@ type TrackingShot = {
   pan: number;
 };
 
+// Keep the lens aligned with the right-hand panel on landscape phones.
+export function usesBottomPanel({
+  width,
+  height,
+}: {
+  width: number;
+  height: number;
+}) {
+  return width < 760 && !(width >= 568 && height <= 500);
+}
+
 export class StadiumCamera {
   private wheel = 0;
   private yaw = 0;
@@ -61,7 +72,7 @@ export class StadiumCamera {
   ) {
     const range = Math.hypot(base.d, base.h - base.target);
     const depth = subject.depth;
-    const mobile = size.width < 760;
+    const mobile = usesBottomPanel(size);
     const aspect = size.width / Math.max(size.height, 1);
     // Leave room for the current board and its border beside the panel.
     // The timeline also offsets its runner, so remove that offset as we approach.
@@ -79,7 +90,7 @@ export class StadiumCamera {
       Math.max(subject.nearest, fit, overview ? 4.5 : 0),
       range + depth,
     );
-    const far = Math.max(town ? 420 : mobile && !overview ? 320 : 195, range);
+    const far = Math.max(town ? 420 : mobile ? 320 : 195, range);
     this.nearLimit = travel(near) - travel(range + depth);
     this.farLimit = travel(far) - travel(range);
     this.wheel = clamp(this.wheel, this.nearLimit, this.farLimit);

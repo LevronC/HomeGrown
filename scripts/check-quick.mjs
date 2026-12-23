@@ -90,6 +90,26 @@ try {
       .getByRole("button", { name: /Mukwano/ })
       .click();
     await page.locator("#quick-mukwano:focus").waitFor();
+    const simulation = button("Try the Mukwano simulation");
+    await simulation.click();
+    const replay = page.getByRole("dialog", { name: "Mukwano simulation" });
+    for (const mode of ["together", "ordered"]) {
+      await replay.locator("select").selectOption(mode);
+      for (let step = 0; step < 3; step++) await button("Step").click();
+      const expected = mode === "ordered" ? "Held" : "Approved";
+      await replay
+        .locator(".bench-board span")
+        .last()
+        .filter({ hasText: expected })
+        .waitFor();
+    }
+    await button("Close").click();
+    await replay.waitFor({ state: "hidden" });
+    assert.ok(
+      await simulation.evaluate(
+        (el) => el.getBoundingClientRect().top < innerHeight,
+      ),
+    );
     assert.equal(page.url(), url.toString());
     await button("Night mode").click();
     assert.equal(await main.getAttribute("data-night"), String(width !== 390));

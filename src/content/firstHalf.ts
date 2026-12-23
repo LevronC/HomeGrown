@@ -45,7 +45,7 @@ export const MOMENTS: readonly Moment[] = [
     title: "Gripper",
     kicker: "Compliance for student investment funds.",
     // src: CONTENT.md section 3 draft copy
-    summary: "Each institution sees only its own records, and when retrieved evidence is thin, it declines rather than guessing.",
+    summary: "Gripper checks investments against fund policies and cites the rules it used. Each institution can only search its own records.",
     // src: content.ts L295-308, L474-548
     what:
       "A multi-tenant compliance and research platform for student investment funds. Tenant isolation runs in two layers: the app scopes every query to the user's institution, and PostgreSQL forces row-level security under a restricted role. Investment policy rules are evaluated deterministically with Decimal math. Research search fuses pgvector and full-text results with Reciprocal Rank Fusion, checks citations, and falls back to a plain template when the evidence is thin.",
@@ -57,7 +57,7 @@ export const MOMENTS: readonly Moment[] = [
       "111 to 130 ms p99 hybrid search latency over 50,000 synthetic chunks",
       "100% Hit@5 on a 36-query synthetic evaluation set",
       // REVIEW F7 decision rule: CI runs the integration tests on real services, so 409.
-      "409 tests, with integration tests on real PostgreSQL, pgvector and Redis in CI",
+      "Over 400 tests, including integration tests on PostgreSQL, pgvector and Redis in CI",
     ],
     links: [
       { label: "Code", href: "https://github.com/LevronC/GRIPPER" },
@@ -77,7 +77,7 @@ export const MOMENTS: readonly Moment[] = [
     minute: 31,
     title: "Mukwano",
     kicker: "Group funding for diaspora circles.",
-    summary: "Every contribution writes a new ledger row, never an edit, and a circle lock stops concurrent overspend.",
+    summary: "Groups pool money for projects back home. Each contribution adds a permanent ledger entry, and a database lock prevents two requests from spending the same balance.",
     // src: content.ts L310-331, L550-617
     what:
       "A governance-first group-funding platform: diaspora Circles pool money toward projects back home. Database triggers keep the ledger append-only, a per-circle row lock stops concurrent overspend and double-funding, contribution endpoints are idempotent, and refresh tokens rotate with reuse detection and a 5-minute TOTP step-up. The demo uses admin-verified contributions; no real money moves.",
@@ -109,7 +109,7 @@ export const MOMENTS: readonly Moment[] = [
     title: "Floor-Level Localization",
     kicker: "Which floor did you park on?",
     summary:
-      "Barometer, GPS and turn readings decoded into the most likely floor sequence with a banded Hidden Markov Model.",
+      "Our team used pressure readings, GPS and turns to track which floor a car was on in a parking garage.",
     // src: content.ts L335-344, L458-471
     what:
       "Infers which parking-garage floor a car is on at every step of a trip from noisy phone sensors (barometer, GPS with dropout, turn count), using Hidden Markov Models and the Viterbi algorithm. Team project with Cornelius Mulyokela, CSCI 311 Algorithms Analysis (Fall 2026).",

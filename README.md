@@ -1,8 +1,10 @@
 # Matchday 27
 
+[Live portfolio](https://homegrown-levi-33fe.vercel.app/) · [Recruiter Quick View](https://homegrown-levi-33fe.vercel.app/#quick) · [Résumé (PDF)](https://homegrown-levi-33fe.vercel.app/resume.pdf)
+
 The default view opens at midfield with Levi Cheptoyek, No. 27. Explore six zones or take the guided tour. Keys 1–6 open zones, Esc returns to the pitch, K shoots, C opens the local coach, M opens the menu, N changes lighting and Q opens the one-page programme. Try `/#projects/mukwano` for the substitution replay. Run `node scripts/check-explore.mjs` against the dev server to test desktop and phone navigation.
 
-The site is private: `noindex, nofollow` in the page and in an `X-Robots-Tag` header, `robots.txt` disallows everything, and there is no sitemap, no social preview image and no analytics.
+Anyone with the live link can visit without signing in. The site still requests exclusion from search results through robots.txt, page metadata and the X-Robots-Tag header.
 
 The standing brief is `docs/BRIEF.md`. The build plan and conventions are in `docs/PLAN.md`, the camera presets in `docs/SHOTLIST.md`, the copy and its sources in `docs/CONTENT.md`, and the design tokens in `docs/DESIGN_TOKENS.md`.
 
@@ -29,7 +31,9 @@ npx next start -p 3111
 
 Useful URL parameters: `?debug=1` (frame-rate overlay), `?preset=<id>` (hold one camera preset, for stills), `?tonemap=aces`.
 
-With `prefers-reduced-motion` or without WebGL, the site renders pre-rendered preset stills (`public/stills`), and all text stays in the DOM.
+The stadium respects reduced motion. Browsers without WebGL 2 open Quick View automatically.
+
+For the current stadium and Quick View, run `node scripts/check-explore.mjs`, `node scripts/check-quick.mjs` and `node scripts/check-navigation.mjs`. Set `BASE_URL` to test a different host.
 
 ## Gates
 
