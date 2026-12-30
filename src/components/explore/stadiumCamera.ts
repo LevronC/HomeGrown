@@ -1,4 +1,5 @@
 import { MathUtils } from "three";
+import type { viewpoints } from "./viewpoints";
 
 const { clamp, lerp, smoothstep } = MathUtils;
 export const STADIUM_FOV = 44;
@@ -56,8 +57,10 @@ export class StadiumCamera {
     this.tilt = clamp(this.tilt + pitch, this.minTilt, this.maxTilt);
   }
 
-  reset() {
+  reset(changingView = false) {
     this.wheel = this.yaw = this.tilt = 0;
+    // The next tracking move already starts at the last orbit angle.
+    if (changingView) this.orbitOffset = 0;
   }
 
   // Compose the user's framing with the live tracking shot. Never move the
@@ -69,6 +72,7 @@ export class StadiumCamera {
     overview: boolean,
     town: boolean,
     smoothing = 1,
+    gate?: (typeof viewpoints)[number]["close"],
   ) {
     const range = Math.hypot(base.d, base.h - base.target);
     const depth = subject.depth;
@@ -87,7 +91,11 @@ export class StadiumCamera {
         ? 0.96
         : 0;
     const near = Math.min(
-      Math.max(subject.nearest, fit, overview ? 4.5 : 0),
+      Math.max(
+        subject.nearest,
+        fit,
+        gate?.radius ?? (town ? 28 : overview ? 4.5 : 0),
+      ),
       range + depth,
     );
     const far = Math.max(town ? 420 : mobile ? 320 : 195, range);
@@ -107,15 +115,23 @@ export class StadiumCamera {
 
     const angle = Math.atan2(base.h - base.target, base.d);
     const elevated = smoothstep(radius - range, 0, 80);
-    const closePitch = mobile && !overview ? 0.24 : depth ? 0.045 : 0.1;
+    const closePitch = gate
+      ? 0.15
+      : mobile && !overview
+        ? 0.24
+        : depth
+          ? 0.045
+          : 0.1;
     const pitch = lerp(
       lerp(angle, closePitch, toward),
       Math.max(angle, 1.18),
       elevated,
     );
     this.minTilt =
-      Math.max(-0.25, Math.asin(clamp((0.18 - base.target) / radius, -1, 0))) -
-      pitch;
+      Math.max(
+        town ? 0.14 : -0.25,
+        Math.asin(clamp((0.18 - base.target) / radius, -1, 0)),
+      ) - pitch;
     this.maxTilt = 1.47 - pitch;
     this.tilt = clamp(this.tilt, this.minTilt, this.maxTilt);
 
@@ -138,18 +154,22 @@ export class StadiumCamera {
     const drop = mobile && !overview ? 0.15 * radius * framing : 0;
     const back = drop * Math.sin(elevation);
     const x =
-      (1 - wide) * base.x +
+      (1 - wide) * lerp(base.x, gate?.x ?? base.x, toward) +
       toward * (subject.across * right - depth * forward) +
       pan * cos +
       back * sin;
     const z =
-      (1 - wide) * base.z -
+      (1 - wide) * lerp(base.z, gate?.z ?? base.z, toward) -
       toward * (subject.across * forward + depth * right) -
       pan * sin +
       back * cos;
     const y =
       lerp(
-        lerp(base.target, overview ? 0.89 : subject.height, toward),
+        lerp(
+          base.target,
+          gate?.height ?? (overview ? 0.89 : subject.height),
+          toward,
+        ),
         1 - wide,
         pullingBack,
       ) -
@@ -163,10 +183,24 @@ export class StadiumCamera {
       smoothstep(Math.abs(cameraX), 32, 43),
       smoothstep(Math.abs(cameraZ), 50, 61),
     );
-    const cameraY = Math.max(
-      0.22 + roof * 16,
-      y + Math.sin(elevation) * radius,
-    );
+    // Outside the gate, allow the lens to come down to the street. Keep
+    // clearance over the shelter, grandstand, ticket roofs and the live oaks
+    // when the visitor orbits around the other side of a close subject.
+    let clearance = 0.22 + roof * 16;
+    if (gate || cameraZ > 94 || cameraX < -59) {
+      const south = smoothstep(cameraZ, 94, 102);
+      const west =
+        smoothstep(-cameraX, 59, 71) *
+        (1 - smoothstep(-cameraX, 81, 91)) *
+        (1 - smoothstep(Math.abs(cameraZ), 43, 59));
+      const sidewalk = Math.max(south, west);
+      const canopy =
+        (1 - smoothstep(Math.abs(cameraX - 2), 7, 12)) *
+        smoothstep(cameraZ, 108, 113) *
+        (1 - smoothstep(cameraZ, 119, 125));
+      clearance = Math.max(lerp(clearance, 3.05, sidewalk), canopy * 6);
+    }
+    const cameraY = Math.max(clearance, y + Math.sin(elevation) * radius);
     return { x, y, z, cameraX, cameraY, cameraZ };
   }
 }

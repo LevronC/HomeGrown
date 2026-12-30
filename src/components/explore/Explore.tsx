@@ -19,6 +19,7 @@ import {
 import { createStandSound } from "../chrome/MatchSettings";
 import { SubstitutionReplay } from "../sections/SubstitutionReplay";
 import { Career, careerIndex } from "./Career";
+import { viewpoints } from "./viewpoints";
 import "./explore.css";
 const Ground = dynamic(() => import("./Ground"), { ssr: false });
 const ids = [
@@ -345,7 +346,17 @@ export default function Explore() {
         const currentZone = ids.indexOf(currentPage);
         const direction = key === "arrowleft" ? -1 : 1,
           list = lists[currentZone] || [];
-        if (currentZone === 2)
+        const shotIndex = viewpoints.findIndex(
+          (view) => view.id === currentItem,
+        );
+        if (currentPage === "field" && shotIndex >= 0) {
+          go(
+            "field/" +
+              viewpoints[
+                (shotIndex + direction + viewpoints.length) % viewpoints.length
+              ].id,
+          );
+        } else if (currentZone === 2)
           go(
             "experience/" +
               SPELLS[(careerIndex(currentItem) + direction + 5) % 5].id,
@@ -507,13 +518,33 @@ export default function Explore() {
             ))}
           </aside>
         </div>
+      ) : page === "field" && viewpoints.some((view) => view.id === item) ? (
+        <div
+          className="fieldNav outsideViews"
+          tabIndex={-1}
+          role="group"
+          aria-label="DeLand viewpoints"
+        >
+          <button
+            className="returnPitch"
+            aria-label="Back to pitch"
+            onClick={() => go("field")}
+          >
+            Back to pitch
+          </button>
+          {viewpoints.map((view) => (
+            <button
+              key={view.id}
+              aria-pressed={view.id === item}
+              onClick={() => go("field/" + view.id)}
+            >
+              {view.label}
+            </button>
+          ))}
+        </div>
       ) : page === "field" ? (
         <div className="fieldNav" tabIndex={-1}>
-          <button
-            onClick={() => go(item === "deland" ? "field" : "field/deland")}
-          >
-            {item === "deland" ? "Back to pitch" : "DeLand view"}
-          </button>
+          <button onClick={() => go("field/deland")}>DeLand view</button>
           <button onClick={start}>Guided tour →</button>
           {names.map((n, i) => (
             <button key={n} onClick={() => go(ids[i])}>
@@ -764,6 +795,15 @@ export default function Explore() {
                       view · C Coach · M Menu
                     </p>
                     {links()}
+                    <p>
+                      <a
+                        href="/scans/credits.html"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Stadium model and texture credits ↗
+                      </a>
+                    </p>
                   </>
                 )}
               </div>

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { StadiumCamera, STADIUM_FOV } from "@/components/explore/stadiumCamera";
+import { viewpoints } from "@/components/explore/viewpoints";
 
 const desktop = { width: 1440, height: 900 };
 const phone = { width: 390, height: 844 };
@@ -15,6 +16,50 @@ const base = {
 };
 
 describe("stadium camera controls", () => {
+  for (const gate of viewpoints) {
+    if (!gate.close) continue;
+    for (const [layout, size] of [
+      ["desktop", desktop],
+      ["portrait", phone],
+    ] as const) {
+      it(`frames the ${gate.label} at street level on ${layout} and retraces the approach`, () => {
+        const camera = new StadiumCamera();
+        const shot = gate[layout];
+        const read = () =>
+          camera.frame(
+            {
+              ...shot,
+              d: shot.distance,
+              h: shot.height,
+              orbit: shot.yaw,
+              pan: 0,
+            },
+            player,
+            size,
+            true,
+            true,
+            1,
+            gate.close,
+          );
+        const start = read();
+        camera.adjust(-240, 0, 0);
+        const middle = read();
+        camera.adjust(-5000, 0, 0);
+        const nearest = read();
+        expect(nearest.x).toBeCloseTo(gate.close!.x);
+        expect(nearest.z).toBeCloseTo(gate.close!.z);
+        expect(nearest.cameraY).toBeGreaterThan(3);
+        expect(nearest.cameraY).toBeLessThan(6);
+        camera.reset();
+        expect(read()).toEqual(start);
+        camera.adjust(-240, 0, 0);
+        expect(read()).toEqual(middle);
+        camera.adjust(240, 0, 0);
+        expect(read()).toEqual(start);
+      });
+    }
+  }
+
   it("keeps the original tracking shot and follows the same path in reverse", () => {
     const camera = new StadiumCamera();
     const sample = () => camera.frame(base, player, desktop, false, false);

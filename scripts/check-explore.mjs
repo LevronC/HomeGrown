@@ -12,10 +12,18 @@ try {
       viewport: { width, height: width === 390 ? 844 : 900 },
     });
     const errors = [];
+    const models = new Set();
+    page.on("response", (response) => {
+      const path = new URL(response.url()).pathname;
+      if (response.ok() && path.startsWith("/scans/") && path.endsWith(".glb"))
+        models.add(path);
+    });
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("console", (m) => {
       if (
-        /Shader Error|synchronously unmount a root|removeChild/.test(m.text())
+        /Shader Error|synchronously unmount a root|removeChild|Street detail unavailable/.test(
+          m.text(),
+        )
       )
         errors.push(m.text());
     });
@@ -141,11 +149,40 @@ try {
     await page.keyboard.press("Escape");
     await page.locator(".marker").first().waitFor();
     assert.equal(await page.locator(".marker").count(), 6);
+    assert.equal(
+      models.size,
+      0,
+      "The pitch loaded exterior scans ahead of time",
+    );
     await click("DeLand view");
     await page.waitForURL("**/#field/deland");
     await page.locator(".marker").first().waitFor({ state: "detached" });
     await page.waitForTimeout(2650);
     await page.screenshot({ path: ".cache/review/deland-" + width + ".jpg" });
+    for (const [label, slug] of [
+      ["West gate", "west"],
+      ["South gate", "south"],
+    ]) {
+      await click(label);
+      await page.waitForURL("**/#field/" + slug);
+      await page.getByRole("button", { name: label, pressed: true }).waitFor();
+      await page.waitForTimeout(2700);
+      await page.screenshot({
+        path: ".cache/review/" + slug + "-" + width + ".jpg",
+      });
+      if (width === 1440) {
+        await page.mouse.move(690, 480);
+        await page.mouse.wheel(0, -1500);
+        await page.waitForTimeout(1000);
+        await page.screenshot({ path: ".cache/review/" + slug + "-close.jpg" });
+        await click("Reset camera");
+      }
+    }
+    assert.equal(models.size, 10, "Expected six people and four cars outside");
+    await page.keyboard.press("ArrowLeft");
+    await page.waitForURL("**/#field/west");
+    await page.keyboard.press("ArrowLeft");
+    await page.waitForURL("**/#field/deland");
     await click("Back to pitch");
     await page.waitForURL("**/#field");
     await page.locator(".marker").first().waitFor({ state: "visible" });

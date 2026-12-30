@@ -1010,3 +1010,33 @@
     translate: 20% 34%;
   }
 }
+
+/* Once outside, keep the short camera strip clear of the street scene. */
+.explore .outsideViews:focus {
+  outline: none;
+}
+.explore .outsideViews button[aria-pressed="true"] {
+  background: var(--lime);
+  color: var(--black);
+}
+.explore .outsideViews button[aria-pressed="true"]:focus-visible {
+  outline-color: var(--black);
+}
+.explore .outsideViews .returnPitch::before {
+  content: "← ";
+}
+@media (max-width: 460px) {
+  .explore .outsideViews {
+    width: calc(100% - 2 * var(--left));
+    flex-wrap: nowrap;
+  }
+  .explore .outsideViews button {
+    flex: 1 1 auto;
+    white-space: nowrap;
+    font-size: clamp(11px, 3.32vw, 14px);
+    padding-inline: 4px;
+  }
+  .explore .outsideViews .returnPitch::before {
+    content: none;
+  }
+}

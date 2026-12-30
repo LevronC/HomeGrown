@@ -29,6 +29,7 @@ import {
   usesBottomPanel,
   type CameraSubject,
 } from "./stadiumCamera";
+import { viewpoints } from "./viewpoints";
 import { useCameraGestures } from "./useCameraGestures";
 import * as T from "three";
 import { setScrollState } from "@/lib/scroll/scrollStore";
@@ -256,10 +257,13 @@ function Scene({
   const dist = detail ? 0.695 : close ? 1.14 : id === 2 ? 7.25 : baseDistance;
   const height = detail ? 1.69 : close ? 1.665 : id === 2 ? 2.35 : baseHeight;
   const overview = zone < 0 && !intro;
-  const town = overview && selection === "deland";
+  const exterior = overview
+    ? viewpoints.find((view) => view.id === selection)
+    : undefined;
+  const town = !!exterior;
   const route = overview
     ? town
-      ? "deland"
+      ? selection
       : "field"
     : close
       ? "portrait" + selection
@@ -286,6 +290,10 @@ function Scene({
     orbit: yaw,
     initialized: false,
     route,
+    targetX: 0,
+    targetZ: 0,
+    fromX: 0,
+    fromZ: 0,
     originX: x,
     originZ: z,
     fromYaw: yaw,
@@ -299,6 +307,7 @@ function Scene({
     duration: 1,
     travel: 0,
     bend: 0,
+    clearGate: false,
     view: new T.Vector3(),
     focus: new T.Vector3(),
     ready: false,
@@ -326,14 +335,32 @@ function Scene({
     if (a.route !== route) {
       const travel = Math.hypot(x - a.x, z - a.z);
       const local = id === 2 && a.route.startsWith("career");
+      const leavingGate = viewpoints.some(
+        (view) => view.id === a.route && view.close,
+      );
+      if (leavingGate) {
+        // Use the actual zoomed and orbited pose, including a mid-flight
+        // position, instead of snapping back to the preset on exit.
+        a.targetX = a.focus.x - a.x;
+        a.targetZ = a.focus.z - a.z;
+        a.target = a.focus.y;
+        a.h = camera.position.y;
+        const dx = camera.position.x - a.focus.x;
+        const dz = camera.position.z - a.focus.z;
+        a.d = Math.hypot(dx, dz);
+        a.orbit = Math.atan2(dx, dz);
+      }
       Object.assign(a, {
         route,
+        clearGate: town || viewpoints.some((view) => view.id === a.route),
         local,
         travel,
         bend:
           local || overview
             ? 0
             : Math.min(3.6, travel * 0.082) * (id % 2 ? 1 : -1),
+        fromX: a.targetX,
+        fromZ: a.targetZ,
         originX: a.x,
         originZ: a.z,
         fromYaw: a.orbit,
@@ -343,11 +370,13 @@ function Scene({
         fromTarget: a.target,
         transition: t,
         arrived: false,
-        duration: overview
-          ? 1.85
-          : local
-            ? Math.min(2.4, 0.58 + travel * 0.085)
-            : Math.min(6.05, 1.07 + travel * 0.071),
+        duration: town
+          ? 2.3
+          : overview
+            ? 1.85
+            : local
+              ? Math.min(2.4, 0.58 + travel * 0.085)
+              : Math.min(6.05, 1.07 + travel * 0.071),
       });
     }
     const progress = reduced ? 1 : Math.min(1, (t - a.transition) / a.duration);
@@ -513,9 +542,12 @@ function Scene({
       : overview
         ? 0
         : Math.min(1, a.travel / 24) * [1.4, 2.75, 1.6, 1.35, 1.8, 0.5][id];
+    const cameraShot = portrait ? exterior?.portrait : exterior?.desktop;
+    a.targetX = T.MathUtils.lerp(a.fromX, cameraShot?.x ?? 0, ease);
+    a.targetZ = T.MathUtils.lerp(a.fromZ, cameraShot?.z ?? 0, ease);
     const distance = overview
-      ? town
-        ? 51
+      ? cameraShot
+        ? cameraShot.distance
         : 53
       : dist * (portrait ? (id === 2 ? 2.05 : detail ? 1.47 : 1.22) : 1) +
         introZoom * 16;
@@ -526,8 +558,8 @@ function Scene({
         // Allow for both touchlines on narrow screens. The bottom bar still
         // provides every destination when the user zooms or orbits freely.
         overview
-          ? town
-            ? 382
+          ? cameraShot
+            ? cameraShot.height
             : Math.max(
                 size.height <= 500 ? 140 : size.width < 1120 ? 123 : 98,
                 (91 * size.height) / size.width,
@@ -535,7 +567,7 @@ function Scene({
           : height + introZoom * 6,
         ease,
       ) +
-      arch * lift;
+      arch * (lift + (a.clearGate ? 29 : 0));
     const panelWidth =
       (size.height <= 500
         ? T.MathUtils.clamp(size.width * 0.46, 300, 380)
@@ -548,7 +580,7 @@ function Scene({
           ? 0
           : Math.min(0.32, (0.405 * panelWidth) / size.height);
     a.pan = T.MathUtils.lerp(a.fromPan, shift + (subject.runnerPan ?? 0), ease);
-    const viewYaw = intro ? 0.235 : yaw;
+    const viewYaw = cameraShot?.yaw ?? (intro ? 0.235 : yaw);
     const deltaYaw = Math.atan2(
       Math.sin(viewYaw - a.fromYaw),
       Math.cos(viewYaw - a.fromYaw),
@@ -571,7 +603,7 @@ function Scene({
           ? 1.405
           : 1.536
         : overview
-          ? 0
+          ? (cameraShot?.target ?? 0)
           : portrait
             ? intro
               ? 0.22
@@ -601,12 +633,21 @@ function Scene({
       }
     }
     const frame = controls.current.frame(
-      a,
+      {
+        x: a.x + a.targetX,
+        z: a.z + a.targetZ,
+        d: a.d,
+        h: a.h,
+        target: a.target,
+        orbit: a.orbit,
+        pan: a.pan,
+      },
       subject,
       size,
       overview,
       town,
       reduced ? 1 : 1 - Math.exp(-dt * 18),
+      exterior?.close,
     );
     const settle =
       reduced || !a.ready ? 1 : 1 - Math.exp(-dt * (overview ? 8 : 6.6));
@@ -627,7 +668,47 @@ function Scene({
     // At neighbourhood scale, a portrait near plane loses the depth
     // precision needed to separate turf, markings and the aerial layer.
     const near =
-      camera.position.y > 145 ? 9 : camera.position.y > 40 ? 1 : 0.05;
+      camera.position.y > 145
+        ? 9
+        : camera.position.y > 40
+          ? 1
+          : camera.position.y > 10
+            ? 0.38
+            : 0.05;
+    // Open the lens over the city so both touchlines and the surrounding
+    // approach streets fit in a tall portrait frame. Restore it before kick-off.
+    if (camera instanceof T.PerspectiveCamera) {
+      // At the west kerb, keep the nearest tyres and the sign inside the
+      // space between the navigation bars. Use range so tilting still works.
+      const kerb =
+        selection === "west" && !portrait
+          ? 1 - T.MathUtils.smoothstep(camera.position.distanceTo(a.focus), 15, 31)
+          : 0;
+      const desired =
+        town && selection !== "south"
+          ? T.MathUtils.clamp(
+              T.MathUtils.radToDeg(
+                2 *
+                  Math.atan(
+                    (selection === "deland" ? 0.295 : 0.255) / camera.aspect,
+                  ),
+              ),
+              // Keep the west sign below the controls on short phones.
+              portrait && selection === "west" && size.height <= 700
+                ? 58
+                : STADIUM_FOV + 8 * kerb,
+              68,
+            )
+          : STADIUM_FOV;
+      const fov =
+        Math.abs(camera.fov - desired) < 0.02 || reduced || !a.ready
+          ? desired
+          : T.MathUtils.lerp(camera.fov, desired, 1 - Math.exp(-dt * 4));
+      if (camera.fov !== fov) {
+        camera.fov = fov;
+        camera.updateProjectionMatrix();
+      }
+    }
     if (camera.near !== near) {
       camera.near = near;
       camera.updateProjectionMatrix();
@@ -657,7 +738,7 @@ function Scene({
       />
       <Floodlights />
       <hemisphereLight intensity={night ? 0.21 : 1.28} />
-      <City night={night} reduced={reduced} />
+      <City night={night} reduced={reduced} exterior={town} />
       <Terraces />
       <HomeFlags reduced={reduced} />
       <mesh rotation-x={-Math.PI / 2} position-y={-0.035}>
@@ -829,7 +910,7 @@ export default function Ground(props: Props) {
     controls.current.adjust(wheel, yaw, pitch);
   });
   useLayoutEffect(() => {
-    controls.current.reset();
+    controls.current.reset(true);
   }, [props.zone, props.selection, props.intro, props.shot, enabled]);
   return (
     <LabelBusContext.Provider value={bus}>
@@ -849,7 +930,7 @@ export default function Ground(props: Props) {
           <LabelProjector />
         </Canvas>
         {props.field &&
-          props.selection !== "deland" &&
+          !viewpoints.some((view) => view.id === props.selection) &&
           !props.intro &&
           destinations.map((title, j) => (
             <SceneLabel key={title} id={String(j)} zIndexRange={[2, 1]}>
